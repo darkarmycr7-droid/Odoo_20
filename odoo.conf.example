@@ -1,0 +1,7 @@
+[options]
+http_interface = 0.0.0.0
+addons_path = /home/cyber/odoo20/odoo/addons,/home/cyber/odoo20/custom_addons
+admin_passwd = CHANGE_ME
+db_user = cyber
+http_port = 8069
+dev_mode = reload,xml

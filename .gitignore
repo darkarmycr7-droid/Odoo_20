@@ -1,0 +1,18 @@
+# Odoo source (clone separately, see README)
+/odoo/
+# Python
+/venv/
+__pycache__/
+*.py[cod]
+# Large / local-only data
+/ai_models/
+/backups/
+*.log
+# Local config with passwords
+/odoo.conf
+/odoo.conf.bak*
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
