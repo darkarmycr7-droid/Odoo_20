@@ -1,0 +1,447 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_website_support
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+msgid "%(days)s, %(start)s – %(end)s"
+msgstr "%(days)s، %(start)s – %(end)s"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid ""
+"<i class=\"oi oi-filled\" data-icon=\"phone\" aria-hidden=\"true\"/>\n"
+"                        <span>Call Now</span>"
+msgstr ""
+"<i class=\"oi oi-filled\" data-icon=\"phone\" aria-hidden=\"true\"/>\n"
+"                        <span>اتصل الآن</span>"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid ""
+"<i class=\"oi\" data-icon=\"oi_whatsapp\" aria-hidden=\"true\"/>\n"
+"                        <span>Start WhatsApp Chat</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"oi_whatsapp\" aria-hidden=\"true\"/>\n"
+"                        <span>ابدأ محادثة واتساب</span>"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid ""
+"<span class=\"afk_support_status afk_support_status_open d-none\">We're available now</span>\n"
+"                <span class=\"afk_support_status afk_support_status_closed d-none\">We're closed right now</span>"
+msgstr ""
+"<span class=\"afk_support_status afk_support_status_open d-none\">نحن متاحون الآن</span>\n"
+"                <span class=\"afk_support_status afk_support_status_closed d-none\">نحن خارج أوقات العمل الآن</span>"
+
+#. module: afkary_website_support
+#: model:ir.model.fields.selection,name:afkary_website_support.selection__website__afk_support_visibility__all
+msgid "All devices"
+msgstr "جميع الأجهزة"
+
+#. module: afkary_website_support
+#: model:ir.model.fields.selection,name:afkary_website_support.selection__website__afk_support_position__left
+msgid "Bottom left"
+msgstr "أسفل اليسار"
+
+#. module: afkary_website_support
+#: model:ir.model.fields.selection,name:afkary_website_support.selection__website__afk_support_position__right
+msgid "Bottom right"
+msgstr "أسفل اليمين"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid "Call Our Support Team"
+msgstr "اتصل بفريق الدعم"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_call
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_call
+msgid "Call Support"
+msgstr "الدعم عبر الاتصال"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid "Chat with Us"
+msgstr "تحدث معنا"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: afkary_website_support
+#: model:ir.model.fields.selection,name:afkary_website_support.selection__website__afk_support_visibility__desktop
+msgid "Computers only"
+msgstr "أجهزة الكمبيوتر فقط"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid "Contact support"
+msgstr "تواصل مع الدعم"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_phone
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_phone
+msgid "Customer Support Phone"
+msgstr "هاتف دعم العملاء"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Customer Support Popup"
+msgstr "نافذة دعم العملاء"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid "Description"
+msgstr "الوصف"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+msgid "Every day"
+msgstr "كل يوم"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Floating Button"
+msgstr "الزر العائم"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Fri"
+msgstr "الجمعة"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "From"
+msgstr "من"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid "Get instant assistance from our support team through WhatsApp."
+msgstr "احصل على مساعدة فورية من فريق الدعم عبر واتساب."
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid "Heading"
+msgstr "العنوان"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid ""
+"Heading, description and WhatsApp welcome message. Leave empty to use the "
+"standard texts."
+msgstr ""
+"العنوان والوصف ورسالة واتساب الترحيبية. اتركها فارغة لاستخدام النصوص "
+"الافتراضية."
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid ""
+"Hello Afkary Expo Support Team, I need assistance. Can you please help me?"
+msgstr ""
+"مرحبًا فريق دعم معرض أفكاري، أحتاج إلى مساعدة. هل يمكنكم مساعدتي من فضلكم؟"
+
+#. module: afkary_website_support
+#: model:ir.model.fields.selection,name:afkary_website_support.selection__website__afk_support_visibility__hidden
+msgid "Hidden"
+msgstr "مخفي"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid "How Can We Help You?"
+msgstr "كيف يمكننا مساعدتك؟"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid ""
+"Leave a text empty to use the standard one. Use the language button at the end\n"
+"                of a field to write it in each language."
+msgstr ""
+"اترك النص فارغًا لاستخدام النص الافتراضي. استخدم زر اللغة في نهاية الحقل "
+"لكتابته بكل لغة."
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Let visitors call your team"
+msgstr "اسمح للزوار بالاتصال بفريقك"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Let visitors start a WhatsApp chat with your team"
+msgstr "اسمح للزوار ببدء محادثة واتساب مع فريقك"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Mon"
+msgstr "الاثنين"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Not shown on the website until you enter a number."
+msgstr "لن يظهر في الموقع حتى تُدخل رقمًا."
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Number"
+msgstr "الرقم"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid ""
+"Our support team is here to assist you. Choose your preferred way to contact"
+" us."
+msgstr "فريق الدعم لدينا هنا لمساعدتك. اختر طريقة التواصل التي تفضلها."
+
+#. module: afkary_website_support
+#: model:ir.model.fields.selection,name:afkary_website_support.selection__website__afk_support_visibility__mobile
+msgid "Phones and tablets only"
+msgstr "الهواتف والأجهزة اللوحية فقط"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Popup Texts"
+msgstr "نصوص النافذة"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Position"
+msgstr "الموضع"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Sat"
+msgstr "السبت"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+msgid "Select at least one support working day."
+msgstr "اختر يوم عمل واحدًا على الأقل للدعم."
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Show your working hours and whether support is available now"
+msgstr "اعرض ساعات العمل وما إذا كان الدعم متاحًا الآن"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.support_popup
+msgid "Speak directly with our customer support team."
+msgstr "تحدث مباشرة مع فريق دعم العملاء."
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Sun"
+msgstr "الأحد"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_position
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_position
+msgid "Support Button Position"
+msgstr "موضع زر الدعم"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_visibility
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_visibility
+msgid "Support Button Visibility"
+msgstr "ظهور زر الدعم"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_hour_to
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_hour_to
+msgid "Support Closes At"
+msgstr "ينتهي الدعم عند"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_hour_from
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_hour_from
+msgid "Support Opens At"
+msgstr "يبدأ الدعم عند"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_description
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_description
+msgid "Support Popup Description"
+msgstr "وصف نافذة الدعم"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_heading
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_heading
+msgid "Support Popup Heading"
+msgstr "عنوان نافذة الدعم"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid "Support Popup Texts"
+msgstr "نصوص نافذة الدعم"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_tz
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_tz
+msgid "Support Timezone"
+msgstr "المنطقة الزمنية للدعم"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_hours
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_hours
+msgid "Support Working Hours"
+msgstr "ساعات عمل الدعم"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+msgid ""
+"Support hours must be between 00:00 and 24:00, with different opening and "
+"closing times."
+msgstr ""
+"يجب أن تكون ساعات الدعم بين 00:00 و24:00، مع اختلاف وقت البدء عن وقت "
+"الانتهاء."
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_fri
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_fri
+msgid "Support on Friday"
+msgstr "الدعم يوم الجمعة"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_mon
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_mon
+msgid "Support on Monday"
+msgstr "الدعم يوم الاثنين"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_sat
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_sat
+msgid "Support on Saturday"
+msgstr "الدعم يوم السبت"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_sun
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_sun
+msgid "Support on Sunday"
+msgstr "الدعم يوم الأحد"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_thu
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_thu
+msgid "Support on Thursday"
+msgstr "الدعم يوم الخميس"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_tue
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_tue
+msgid "Support on Tuesday"
+msgstr "الدعم يوم الثلاثاء"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_wed
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_wed
+msgid "Support on Wednesday"
+msgstr "الدعم يوم الأربعاء"
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+msgid ""
+"The WhatsApp number must be a full international number with its country "
+"code, for example +965 1234 5678."
+msgstr ""
+"يجب أن يكون رقم واتساب رقمًا دوليًا كاملًا مع رمز الدولة، مثل ‎+965 1234 "
+"5678."
+
+#. module: afkary_website_support
+#. odoo-python
+#: code:addons/afkary_website_support/models/website.py:0
+msgid ""
+"The support phone number can only contain digits, spaces and a leading +, "
+"for example +965 1234 5678."
+msgstr ""
+"يمكن أن يحتوي رقم هاتف الدعم على أرقام ومسافات وعلامة + في البداية فقط، مثل "
+"‎+965 1234 5678."
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Thu"
+msgstr "الخميس"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Timezone"
+msgstr "المنطقة الزمنية"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "To"
+msgstr "إلى"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Translate texts"
+msgstr "ترجمة النصوص"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Tue"
+msgstr "الثلاثاء"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Visible on"
+msgstr "يظهر على"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Wed"
+msgstr "الأربعاء"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_whatsapp_number
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_whatsapp_number
+msgid "WhatsApp Business Number"
+msgstr "رقم واتساب للأعمال"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_whatsapp
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_whatsapp
+msgid "WhatsApp Support"
+msgstr "الدعم عبر واتساب"
+
+#. module: afkary_website_support
+#: model:ir.model.fields,field_description:afkary_website_support.field_res_config_settings__afk_support_message
+#: model:ir.model.fields,field_description:afkary_website_support.field_website__afk_support_message
+msgid "WhatsApp Welcome Message"
+msgstr "رسالة واتساب الترحيبية"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.website_view_form_support_texts
+msgid "WhatsApp message"
+msgstr "رسالة واتساب"
+
+#. module: afkary_website_support
+#: model_terms:ir.ui.view,arch_db:afkary_website_support.res_config_settings_view_form
+msgid "Where the button appears"
+msgstr "مكان ظهور الزر"

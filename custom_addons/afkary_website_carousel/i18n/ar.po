@@ -1,0 +1,23 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_website_carousel
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: afkary_website_carousel
+#. odoo-javascript
+#: code:addons/afkary_website_carousel/static/src/interactions/carousel.js:0
+msgid "Next"
+msgstr "التالي"
+
+#. module: afkary_website_carousel
+#. odoo-javascript
+#: code:addons/afkary_website_carousel/static/src/interactions/carousel.js:0
+msgid "Previous"
+msgstr "السابق"

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_modern.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-topheader')]" position="attributes">
+            <attribute name="class" add="pm-header" separator=" "/>
+        </xpath>
+        <!-- Brand: company logo, company name and this POS (store) name -->
+        <xpath expr="//div[hasclass('pos-leftheader')]" position="before">
+            <div class="pm-brand d-flex align-items-center gap-2 flex-shrink-0" t-if="!this.ui.isSmall">
+                <div class="pm-brand-logo">
+                    <img t-att-src="this.modernCompanyLogo" t-att-alt="this.pos.company.name" t-on-error="this.onModernLogoError"/>
+                </div>
+                <div class="pm-brand-text d-flex flex-column lh-sm">
+                    <span class="pm-brand-name text-truncate" t-out="this.pos.company.name"/>
+                    <span class="pm-brand-store text-truncate" t-att-title="this.pos.config.name">
+                        <i class="oi" data-icon="storefront" aria-hidden="true"/>
+                        <t t-out="this.pos.config.name"/>
+                    </span>
+                </div>
+            </div>
+        </xpath>
+        <!-- Date / time and connection status -->
+        <xpath expr="//div[hasclass('status-buttons')]" position="attributes">
+            <attribute name="class" add="pm-status-buttons" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('status-buttons')]/div[hasclass('oe_status')]" position="before">
+            <ModernClock t-if="!this.ui.isSmall"/>
+            <div class="pm-connection" t-att-class="this.modernIsOnline ? 'is-online' : 'is-offline'"
+                title="Connection status">
+                <span class="pm-connection-dot"/>
+                <span t-if="!this.ui.isSmall" class="pm-connection-label">
+                    <t t-if="this.modernIsOnline">Online</t>
+                    <t t-else="">Offline</t>
+                </span>
+            </div>
+        </xpath>
+        <!-- The menu button is the settings entry point -->
+        <xpath expr="//button[@aria-label='Open Menu']" position="attributes">
+            <attribute name="class" add="pm-settings-btn" separator=" "/>
+            <attribute name="title">Settings</attribute>
+        </xpath>
+        <xpath expr="//button[@aria-label='Open Menu']/i" position="attributes">
+            <attribute name="data-icon">settings</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="pos_modern.CashierName" t-inherit="point_of_sale.CashierName" t-inherit-mode="extension">
+        <xpath expr="//img" position="after">
+            <span class="pm-cashier d-none d-lg-flex flex-column text-start lh-sm">
+                <span class="pm-cashier-name text-truncate" t-out="this.pos.accessRight.loggedCashier?.name"/>
+                <span class="pm-cashier-role">Cashier</span>
+            </span>
+        </xpath>
+    </t>
+
+</templates>

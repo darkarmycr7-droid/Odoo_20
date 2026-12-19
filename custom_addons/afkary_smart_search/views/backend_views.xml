@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Synonyms -->
+    <record id="afkary_search_synonym_view_list" model="ir.ui.view">
+        <field name="name">afkary.search.synonym.list</field>
+        <field name="model">afkary.search.synonym</field>
+        <field name="arch" type="xml">
+            <list string="Search Synonyms" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="terms" placeholder="bottle, قارورة, زجاجة"/>
+                <field name="term_count" string="Words"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="afkary_search_synonym_view_search" model="ir.ui.view">
+        <field name="name">afkary.search.synonym.search</field>
+        <field name="model">afkary.search.synonym</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="terms"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="afkary_search_synonym_action" model="ir.actions.act_window">
+        <field name="name">Search Synonyms</field>
+        <field name="res_model">afkary.search.synonym</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a group of words that mean the same thing</p>
+            <p>Write the words separated by commas, in English and Arabic, for example
+                <i>bottle, قارورة, زجاجة</i>. A search for any of them also finds the
+                products matching the others. Spelling variants such as أ/ا or ة/ه are
+                handled automatically and do not need a synonym.</p>
+        </field>
+    </record>
+
+    <!-- Popular searches -->
+    <record id="afkary_search_popular_view_list" model="ir.ui.view">
+        <field name="name">afkary.search.popular.list</field>
+        <field name="model">afkary.search.popular</field>
+        <field name="arch" type="xml">
+            <list string="Popular Searches" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category_id" options="{'no_create': True}"/>
+                <field name="url" placeholder="/shop?search=water+bottle"
+                    readonly="category_id" required="not category_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="repeat_yearly"/>
+                <field name="website_id" groups="website.group_multi_website" options="{'no_create': True}"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="afkary_search_popular_action" model="ir.actions.act_window">
+        <field name="name">Popular Searches</field>
+        <field name="res_model">afkary.search.popular</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a popular search link</p>
+            <p>These links appear when a customer clicks the empty search box, and on the
+                "no results" page. Translate the label by switching to Arabic.</p>
+            <p>For a season, choose a category and the dates to show the link. A link to a
+                category without published products stays hidden.</p>
+        </field>
+    </record>
+
+    <!-- Search analytics -->
+    <record id="afkary_search_log_view_list" model="ir.ui.view">
+        <field name="name">afkary.search.log.list</field>
+        <field name="model">afkary.search.log</field>
+        <field name="arch" type="xml">
+            <list string="Searches" create="0" edit="0" decoration-danger="zero_result">
+                <field name="create_date" string="Date"/>
+                <field name="term"/>
+                <field name="normalized_term" optional="hide"/>
+                <field name="lang"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="result_count"/>
+                <field name="zero_result" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="afkary_search_log_view_pivot" model="ir.ui.view">
+        <field name="name">afkary.search.log.pivot</field>
+        <field name="model">afkary.search.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Searches" sample="1">
+                <field name="normalized_term" type="row"/>
+                <field name="lang" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="afkary_search_log_view_graph" model="ir.ui.view">
+        <field name="name">afkary.search.log.graph</field>
+        <field name="model">afkary.search.log</field>
+        <field name="arch" type="xml">
+            <graph string="Searches" type="line" sample="1">
+                <field name="create_date" interval="day"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="afkary_search_log_view_search" model="ir.ui.view">
+        <field name="name">afkary.search.log.search</field>
+        <field name="model">afkary.search.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="term"/>
+                <field name="normalized_term"/>
+                <filter name="zero_results" string="No results" domain="[('zero_result', '=', True)]"/>
+                <filter name="with_results" string="With results" domain="[('zero_result', '=', False)]"/>
+                <separator/>
+                <filter name="filter_create_date" string="Date" date="create_date"/>
+                <group>
+                    <filter name="groupby_term" string="Search term" context="{'group_by': 'normalized_term'}"/>
+                    <filter name="groupby_lang" string="Language" context="{'group_by': 'lang'}"/>
+                    <filter name="groupby_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="afkary_search_log_action" model="ir.actions.act_window">
+        <field name="name">Searches</field>
+        <field name="res_model">afkary.search.log</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_groupby_term': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No searches recorded yet</p>
+            <p>Every search made on the shop page is recorded here (words, language and
+                number of results only; no customer data). Use the "No results" filter to
+                find products customers look for but cannot find.</p>
+        </field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_afkary_search_config"
+        name="Search"
+        parent="website.menu_website_global_configuration"
+        sequence="60"
+        groups="website.group_website_designer"/>
+    <menuitem id="menu_afkary_search_synonym"
+        name="Synonyms"
+        parent="menu_afkary_search_config"
+        action="afkary_search_synonym_action"
+        sequence="10"/>
+    <menuitem id="menu_afkary_search_popular"
+        name="Popular Searches"
+        parent="menu_afkary_search_config"
+        action="afkary_search_popular_action"
+        sequence="20"/>
+    <menuitem id="menu_afkary_search_log"
+        name="Searches"
+        parent="website.menu_reporting"
+        action="afkary_search_log_action"
+        sequence="40"
+        groups="website.group_website_designer"/>
+</odoo>

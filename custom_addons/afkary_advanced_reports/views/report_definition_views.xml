@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report definitions: administrators decide who may open each report -->
+    <record id="view_report_definition_list" model="ir.ui.view">
+        <field name="name">afkary.report.definition.list</field>
+        <field name="model">afkary.report.definition</field>
+        <field name="arch" type="xml">
+            <list string="Report Catalog" editable="bottom" create="false">
+                <field name="sequence" widget="handle"/>
+                <field name="category_id" readonly="1"/>
+                <field name="name"/>
+                <field name="key" readonly="1" optional="hide"/>
+                <field name="group_ids" widget="many2many_tags"/>
+                <field name="is_available" string="Available"/>
+                <field name="unavailable_reason" string="Note" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_report_definition_search" model="ir.ui.view">
+        <field name="name">afkary.report.definition.search</field>
+        <field name="model">afkary.report.definition</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="group_ids"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_report_definition" model="ir.actions.act_window">
+        <field name="name">Report Catalog &amp; Permissions</field>
+        <field name="res_model">afkary.report.definition</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_category': 1}</field>
+        <field name="help" type="html">
+            <p>Every report of the Reporting &amp; Analytics app. Choose which reporting groups may open each one;
+               reporting administrators can always open every report.</p>
+        </field>
+    </record>
+
+    <record id="view_report_category_list" model="ir.ui.view">
+        <field name="name">afkary.report.category.list</field>
+        <field name="model">afkary.report.category</field>
+        <field name="arch" type="xml">
+            <list string="Report Categories" editable="bottom" create="false" delete="false">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" readonly="1" optional="hide"/>
+                <field name="icon" optional="hide"/>
+                <field name="description"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_report_category" model="ir.actions.act_window">
+        <field name="name">Report Categories</field>
+        <field name="res_model">afkary.report.category</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.afkary.product.alerts</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="96"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Product Alerts" string="Product Alerts" name="afkary_product_alerts" groups="afkary_product_alerts.group_alert_manager">
+                    <block title="Alerts" id="afk_pa_alerts">
+                        <setting id="afk_pa_price_drop" help="Customers follow a product and hear when its website price goes down, or reaches their target price.">
+                            <field name="afk_pa_price_drop_enabled"/>
+                            <div class="content-group" invisible="not afk_pa_price_drop_enabled">
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_min_drop_percent"/>
+                                    <field name="afk_pa_min_drop_percent" class="col-lg-3"/>
+                                </div>
+                                <div class="text-muted">0 = any decrease. Price increases never send anything.</div>
+                            </div>
+                        </setting>
+                        <setting id="afk_pa_back_in_stock" help="Customers ask to be told when an out-of-stock product or variant can be bought on the website again.">
+                            <field name="afk_pa_back_in_stock_enabled"/>
+                            <div class="text-muted mt8" invisible="not afk_pa_back_in_stock_enabled">
+                                A product is out of stock on the website only when it is tracked in inventory and
+                                "Continue selling when out of stock" is off for it.
+                            </div>
+                        </setting>
+                        <setting id="afk_pa_digest" help="Customers can choose one email a week with all their price drops instead of one email per drop.">
+                            <field name="afk_pa_digest_enabled"/>
+                        </setting>
+                        <setting id="afk_pa_display" string="On the Website" help="What customers see">
+                            <div class="content-group">
+                                <div class="mt8"><field name="afk_pa_show_card_bell" class="oe_inline"/> <label for="afk_pa_show_card_bell" class="o_light_label"/></div>
+                                <div class="mt8"><field name="afk_pa_show_price_history" class="oe_inline"/> <label for="afk_pa_show_price_history" class="o_light_label"/></div>
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_history_days"/>
+                                    <field name="afk_pa_history_days" class="col-lg-3"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Notification Channels" id="afk_pa_channels">
+                        <setting id="afk_pa_email" help="Branded emails sent through Odoo's mail queue and outgoing mail server.">
+                            <field name="afk_pa_email_enabled"/>
+                            <div class="mt8" invisible="not afk_pa_email_enabled">
+                                <button name="%(afkary_product_alerts.action_alert_email_templates)d" type="action" string="Email Templates" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting id="afk_pa_website" help="Bell with an unread count in the header and a list in My Product Alerts, for customers with an account.">
+                            <field name="afk_pa_website_enabled"/>
+                        </setting>
+                        <setting id="afk_pa_whatsapp" help="Official WhatsApp Business Platform (Cloud API). Only for customers who tick the WhatsApp consent box.">
+                            <field name="afk_pa_whatsapp_enabled"/>
+                            <div class="content-group" invisible="not afk_pa_whatsapp_enabled">
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_whatsapp_phone_number_id"/>
+                                    <field name="afk_pa_whatsapp_phone_number_id" class="col-lg-6" placeholder="e.g. 106540352242922"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_whatsapp_token"/>
+                                    <field name="afk_pa_whatsapp_token" class="col-lg-6" password="True"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_whatsapp_api_version"/>
+                                    <field name="afk_pa_whatsapp_api_version" class="col-lg-6"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_whatsapp_template_price_drop"/>
+                                    <field name="afk_pa_whatsapp_template_price_drop" class="col-lg-6"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_whatsapp_template_target_reached"/>
+                                    <field name="afk_pa_whatsapp_template_target_reached" class="col-lg-6"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_whatsapp_template_back_in_stock"/>
+                                    <field name="afk_pa_whatsapp_template_back_in_stock" class="col-lg-6"/>
+                                </div>
+                                <div class="mt8"><field name="afk_pa_whatsapp_header_image" class="oe_inline"/> <label for="afk_pa_whatsapp_header_image" class="o_light_label"/></div>
+                                <div class="text-warning mt8" invisible="afk_pa_whatsapp_phone_number_id and afk_pa_whatsapp_token">
+                                    Nothing is sent until the phone number ID and access token are filled in.
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Processing and Limits" id="afk_pa_processing">
+                        <setting id="afk_pa_frequency" string="Scheduled Processing" help="Price and stock changes also wake the engine up within a minute.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_check_interval"/>
+                                    <div class="col-lg-6">
+                                        <field name="afk_pa_check_interval" class="oe_inline" style="width: 4rem;"/>
+                                        <field name="afk_pa_check_interval_type" class="oe_inline"/>
+                                    </div>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_full_recheck_hours"/>
+                                    <field name="afk_pa_full_recheck_hours" class="col-lg-3"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-5" for="afk_pa_batch_size"/>
+                                    <field name="afk_pa_batch_size" class="col-lg-3"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="afk_pa_limits" string="Notification Limits" help="Protect customers from too many messages.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_cooldown_hours"/>
+                                    <field name="afk_pa_cooldown_hours" class="col-lg-3"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_daily_limit"/>
+                                    <field name="afk_pa_daily_limit" class="col-lg-3"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_retry_max"/>
+                                    <field name="afk_pa_retry_max" class="col-lg-3"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="afk_pa_rules" string="Subscription Rules" help="Guests, abuse protection and attribution.">
+                            <div class="content-group">
+                                <div class="mt8"><field name="afk_pa_guest_confirmation" class="oe_inline"/> <label for="afk_pa_guest_confirmation" class="o_light_label"/></div>
+                                <div class="text-muted">Guests click a link in a confirmation email before their alert starts.</div>
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_max_alerts"/>
+                                    <field name="afk_pa_max_alerts" class="col-lg-3"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_rate_limit"/>
+                                    <field name="afk_pa_rate_limit" class="col-lg-3"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label class="col-lg-6" for="afk_pa_attribution_days"/>
+                                    <field name="afk_pa_attribution_days" class="col-lg-3"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_product_alert_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'afkary_product_alerts'}</field>
+    </record>
+</odoo>

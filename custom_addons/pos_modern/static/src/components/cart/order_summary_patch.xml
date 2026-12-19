@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_modern.OrderSummary" t-inherit="point_of_sale.OrderSummary" t-inherit-mode="extension">
+        <xpath expr="//Orderline" position="attributes">
+            <attribute name="showImage">true</attribute>
+        </xpath>
+        <xpath expr="//Orderline" position="inside">
+            <li t-if="this.modernCanEditLine(line)" class="pm-line-controls d-flex align-items-center gap-2"
+                t-on-pointerdown.stop="() => {}" t-on-pointerup.stop="() => {}" t-on-click.stop="() => {}">
+                <div class="pm-stepper d-flex align-items-center">
+                    <button type="button" class="pm-step" aria-label="Decrease quantity" t-on-click.stop="() => this.modernChangeQty(line, -1)">
+                        <i class="oi" data-icon="remove" aria-hidden="true"/>
+                    </button>
+                    <span class="pm-step-qty" t-out="line.getQuantityStr().unitPart + (line.getQuantityStr().decimalPart ? line.getQuantityStr().decimalPoint + line.getQuantityStr().decimalPart : '')"/>
+                    <button type="button" class="pm-step" aria-label="Increase quantity" t-on-click.stop="() => this.modernChangeQty(line, 1)">
+                        <i class="oi" data-icon="add" aria-hidden="true"/>
+                    </button>
+                </div>
+                <span class="pm-line-unit text-truncate">
+                    <t t-out="line.currencyDisplayPriceUnit"/> / <t t-out="line.product_id.uom_id?.name"/>
+                </span>
+                <button type="button" class="pm-line-remove ms-auto" aria-label="Remove product" title="Remove"
+                    t-att-disabled="!this.modernCanRemove(line)"
+                    t-on-click.stop="() => this.modernRemoveLine(line)">
+                    <i class="oi" data-icon="delete" aria-hidden="true"/>
+                </button>
+            </li>
+        </xpath>
+    </t>
+</templates>

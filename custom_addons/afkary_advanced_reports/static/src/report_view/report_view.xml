@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="afkary_advanced_reports.ReportView">
+        <div class="o_action afk-report" t-att-class="{'afk-is-dashboard': this.isDashboard}">
+            <ControlPanel>
+                <t t-set-slot="control-panel-status-indicator">
+                    <span t-if="this.state.loading" class="afk-loading text-muted ms-2" role="status">
+                        <i class="oi oi-spin me-1" data-icon="autorenew" aria-hidden="true"/>Loading…
+                    </span>
+                </t>
+            </ControlPanel>
+
+            <div class="o_content afk-content">
+                <div t-if="this.state.error" class="alert alert-warning m-3" role="alert">
+                    <i class="oi me-2" data-icon="warning" aria-hidden="true"/>
+                    <t t-out="this.state.error"/>
+                </div>
+
+                <t t-if="this.state.meta">
+                    <!-- Report header -->
+                    <header class="afk-report-header" t-if="this.header">
+                        <img class="afk-logo" t-att-src="this.logoUrl" alt="Company logo"/>
+                        <div class="afk-report-heading">
+                            <div class="afk-eyebrow">
+                                <t t-out="this.header.company_name"/>
+                                <t t-if="this.state.meta.category"> · <t t-out="this.state.meta.category"/></t>
+                            </div>
+                            <h1 class="afk-report-title" t-out="this.header.title"/>
+                            <div class="afk-report-sub">
+                                <t t-if="this.header.snapshot_label">
+                                    <span><i class="oi me-1" data-icon="calendar_today" aria-hidden="true"/><b t-out="this.header.snapshot_label"/></span>
+                                </t>
+                                <t t-else="">
+                                    <span><i class="oi me-1" data-icon="calendar_today" aria-hidden="true"/><t t-out="this.header.period_label"/>: <b t-out="this.dateRange"/></span>
+                                    <span class="afk-dot">·</span>
+                                    <span>compared with <t t-out="this.previousRange"/></span>
+                                </t>
+                                <span class="afk-dot">·</span>
+                                <span><i class="oi me-1" data-icon="business" aria-hidden="true"/><t t-out="this.companiesLabel"/></span>
+                            </div>
+                        </div>
+                        <div class="afk-report-meta">
+                            <div>Currency: <b t-out="this.header.currency_name"/></div>
+                            <div>Generated <t t-out="this.generatedAt"/></div>
+                            <div>by <t t-out="this.header.generated_by"/></div>
+                        </div>
+                    </header>
+
+                    <div class="afk-toolbar">
+                        <div class="afk-saved">
+                            <button class="btn btn-secondary btn-sm" t-on-click="() => this.toggleSaved()"
+                                    t-att-aria-expanded="this.state.savedOpen ? 'true' : 'false'">
+                                <i class="oi me-1" data-icon="bookmark" aria-hidden="true"/>
+                                <t t-if="this.activeConfigName"><t t-out="this.activeConfigName"/></t>
+                                <t t-else="">Saved configurations</t>
+                                <span class="badge text-bg-light ms-1" t-if="this.state.configs.length" t-out="this.state.configs.length"/>
+                            </button>
+                            <div t-if="this.state.savedOpen" class="afk-saved-panel">
+                                <div t-if="!this.state.configs.length" class="text-muted small mb-2">No saved configuration for this report yet.</div>
+                                <ul t-else="" class="afk-saved-list">
+                                    <li t-foreach="this.state.configs" t-as="config" t-key="config.id"
+                                        t-att-class="{'active': config.id === this.state.activeConfig}">
+                                        <button class="btn btn-link afk-saved-name" t-on-click="() => this.applyConfig(config)">
+                                            <i t-if="config.is_default" class="oi me-1" data-icon="star" title="Opens by default" aria-label="Opens by default"/>
+                                            <t t-out="config.name"/>
+                                        </button>
+                                        <span t-if="config.shared" class="badge text-bg-info ms-1">Shared</span>
+                                        <span t-if="!config.mine" class="text-muted small ms-1">by <t t-out="config.owner"/></span>
+                                        <button t-if="config.mine" class="btn btn-link text-danger ms-auto p-0" title="Delete"
+                                                aria-label="Delete configuration" t-on-click="() => this.deleteConfig(config)">
+                                            <i class="oi" data-icon="delete" aria-hidden="true"/>
+                                        </button>
+                                    </li>
+                                </ul>
+                                <div class="afk-saved-form">
+                                    <label class="form-label small mb-1" for="afk_save_name">Save the current filters and sort as</label>
+                                    <input id="afk_save_name" class="form-control form-control-sm" placeholder="Configuration name"
+                                           t-att-value="this.state.saveName"
+                                           t-on-input="(ev) => this.state.saveName = ev.target.value"
+                                           t-on-keydown="(ev) => ev.key === 'Enter' and this.saveConfig()"/>
+                                    <div class="form-check mt-2">
+                                        <input class="form-check-input" type="checkbox" id="afk_save_shared"
+                                               t-att-checked="this.state.saveShared" t-on-change="(ev) => this.state.saveShared = ev.target.checked"/>
+                                        <label class="form-check-label small" for="afk_save_shared">Share with users who can open this report</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="afk_save_default"
+                                               t-att-checked="this.state.saveDefault" t-on-change="(ev) => this.state.saveDefault = ev.target.checked"/>
+                                        <label class="form-check-label small" for="afk_save_default">Open this report with it by default</label>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm mt-2" t-on-click="() => this.saveConfig()">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="afk-export-actions" t-if="this.canExport">
+                            <button class="btn btn-secondary btn-sm" t-att-disabled="this.state.exporting" t-on-click="() => this.exportAs('xlsx')">
+                                <i class="oi me-1" t-att-data-icon="this.state.exporting === 'xlsx' ? 'autorenew' : 'table_chart'"
+                                   t-att-class="{'oi-spin': this.state.exporting === 'xlsx'}" aria-hidden="true"/>Excel
+                            </button>
+                            <button class="btn btn-secondary btn-sm" t-att-disabled="this.state.exporting" t-on-click="() => this.exportAs('pdf')">
+                                <i class="oi me-1" t-att-data-icon="this.state.exporting === 'pdf' ? 'autorenew' : 'picture_as_pdf'"
+                                   t-att-class="{'oi-spin': this.state.exporting === 'pdf'}" aria-hidden="true"/>PDF
+                            </button>
+                            <button t-if="this.state.meta.can_schedule" class="btn btn-secondary btn-sm" t-on-click="() => this.schedule()">
+                                <i class="oi me-1" data-icon="schedule" aria-hidden="true"/>Schedule
+                            </button>
+                        </div>
+                    </div>
+
+                    <FilterBar filters="this.state.meta.filters" periods="this.state.meta.periods"
+                               value="this.state.filters"
+                               defaultDates="this.header ? {date_from: this.header.date_from, date_to: this.header.date_to} : {}"
+                               onApply="(filters) => this.applyFilters(filters)"
+                               onReset="() => this.resetFilters()"/>
+
+                    <t t-if="this.data">
+                        <div t-foreach="this.data.notes" t-as="note" t-key="note_index" class="afk-note">
+                            <i class="oi me-2" data-icon="info" aria-hidden="true"/><t t-out="note"/>
+                        </div>
+
+                        <div class="afk-kpi-grid" t-if="this.data.kpis.length">
+                            <t t-foreach="this.data.kpis" t-as="kpi" t-key="kpi.key">
+                                <KpiCard kpi="kpi" currencyId="this.currencyId" onDrill="(action) => this.drill(action)"/>
+                            </t>
+                        </div>
+
+                        <div class="afk-chart-grid" t-if="this.data.charts.length">
+                            <t t-foreach="this.data.charts" t-as="chart" t-key="chart.key">
+                                <ChartCard chart="chart" currencyId="this.currencyId"/>
+                            </t>
+                        </div>
+
+                        <DataTable t-if="this.data.columns.length"
+                                   columns="this.data.columns" rows="this.data.rows" totals="this.data.totals"
+                                   count="this.data.count" offset="this.data.offset" limit="this.data.limit"
+                                   currencyId="this.currencyId" order="this.data.order or this.state.order or undefined"
+                                   onPage="(offset) => this.setPage(offset)"
+                                   onSort="(order) => this.setOrder(order)"
+                                   onRowClick="(row) => this.openRow(row)"/>
+
+                        <div t-if="this.isDashboard and !this.data.kpis.length and !this.data.charts.length" class="afk-empty-state">
+                            <i class="oi oi-2x mb-3" data-icon="lock" aria-hidden="true"/>
+                            <p>No dashboard figures are assigned to your reporting roles yet.</p>
+                            <p class="text-muted">Ask a reporting administrator to grant you a role (Sales, POS, Inventory, Finance).</p>
+                        </div>
+                    </t>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

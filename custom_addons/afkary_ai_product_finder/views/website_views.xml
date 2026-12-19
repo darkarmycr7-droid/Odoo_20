@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- The texts edited on the website record, where Odoo shows its translate button. -->
+<record id="website_view_form_ai_texts" model="ir.ui.view">
+    <field name="name">website.view.form.ai.texts</field>
+    <field name="model">website</field>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+        <form string="AI Product Finder Texts">
+            <p class="text-muted">
+                Leave a text empty to use the standard one. Use the language button at the end
+                of a field to write it in each language.
+            </p>
+            <group>
+                <field name="afk_ai_welcome" string="Welcome message"
+                       placeholder="Tell us what you're looking for. Our AI shopping assistant will help you find it."/>
+                <field name="afk_ai_suggestions" string="Suggested questions"
+                       placeholder="One question per line, up to 6. Leave empty to suggest your fullest categories, best sellers and a budget."/>
+            </group>
+        </form>
+    </field>
+</record>
+
+<!-- Every website with its own switch: Settings shows one website at a time, and not always the shop. -->
+<record id="website_view_list_ai_switch" model="ir.ui.view">
+    <field name="name">website.view.list.ai.switch</field>
+    <field name="model">website</field>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+        <list string="AI Product Finder" create="0" delete="0" duplicate="0" export_xlsx="0" editable="bottom">
+            <field name="name" string="Website" readonly="1"/>
+            <field name="afk_ai_enabled" string="Show the assistant" widget="boolean_toggle"/>
+        </list>
+    </field>
+</record>
+
+<record id="website_action_ai_switch" model="ir.actions.act_window">
+    <field name="name">AI Product Finder</field>
+    <field name="res_model">website</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="website_view_list_ai_switch"/>
+</record>
+
+<menuitem id="menu_afkary_ai_switch" name="AI Product Finder" parent="website.menu_website_global_configuration"
+          action="website_action_ai_switch" sequence="15" groups="base.group_system"/>
+
+</odoo>

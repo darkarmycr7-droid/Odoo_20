@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="afkary_advanced_reports.ChartCard">
+        <section class="afk-chart-card">
+            <header class="afk-chart-head">
+                <div>
+                    <h3 class="afk-chart-title" t-out="this.chart.title"/>
+                    <div class="afk-chart-subtitle" t-out="this.chart.subtitle"/>
+                </div>
+                <button t-if="!this.isEmpty" type="button" class="btn btn-link btn-sm afk-chart-toggle"
+                        t-on-click="() => this.toggleTable()"
+                        t-att-aria-pressed="this.showTable() ? 'true' : 'false'"
+                        t-att-title="this.showTable() ? 'Show chart' : 'Show data table'">
+                    <i class="oi" t-att-data-icon="this.showTable() ? 'bar_chart' : 'table_chart'" aria-hidden="true"/>
+                </button>
+            </header>
+            <div t-if="this.isEmpty" class="afk-chart-empty">
+                <i class="oi oi-2x mb-2" data-icon="bar_chart" aria-hidden="true"/>
+                <div>No data for the selected filters</div>
+            </div>
+            <div t-elif="this.showTable()" class="afk-chart-table">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th/>
+                            <t t-foreach="this.chart.datasets" t-as="ds" t-key="ds_index">
+                                <th class="text-end" t-out="ds.label"/>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="this.tableRows" t-as="row" t-key="row_index">
+                            <tr>
+                                <td t-out="row.label"/>
+                                <t t-foreach="row.values" t-as="cell" t-key="cell_index">
+                                    <td class="text-end afk-num" t-out="cell"/>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <div t-else="" class="afk-chart-canvas" t-att-style="'height:' + this.height + 'px'">
+                <canvas t-ref="this.chartHandle.ref" role="img" t-att-aria-label="this.chart.title"/>
+            </div>
+        </section>
+    </t>
+</templates>

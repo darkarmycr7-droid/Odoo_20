@@ -1,0 +1,321 @@
+// Floating support button and popup.
+// The button stays on the side chosen in the settings in both languages, so
+// left/right rules are kept out of the automatic RTL mirroring (rtl:ignore).
+
+.afk_support {
+    --afk-support-size: 3.5rem;
+    --afk-support-margin: 1.5rem;
+    --afk-support-base: var(--afk-support-margin); // room for shop bars, see below
+    --afk-support-lift: 0px; // room for the live chat button, set in JS
+    --afk-support-shift: 0px;
+    --afk-support-bottom: max(var(--afk-support-base), var(--afk-support-lift));
+    --afk-support-green: #25d366;
+    --afk-support-green-dark: #0e7a43;
+    --afk-support-blue: #2563c9;
+    --afk-support-blue-dark: #1d4fa3;
+    --afk-support-ink: #1f2328;
+    --afk-support-muted: #5b636c;
+
+    position: relative;
+    // Under the header, menus and an opened live chat window (20)...
+    z-index: 19;
+    // ...and above all of them while the popup is open.
+    &.afk_support_open { z-index: $zindex-fixed + 5; }
+
+    .oi { line-height: 1; }
+
+    // ------------------------------------------------------------ button
+    .afk_support_fab {
+        position: fixed;
+        bottom: calc(var(--afk-support-bottom) + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--afk-support-size);
+        height: var(--afk-support-size);
+        translate: var(--afk-support-shift) 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--afk-support-green);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(18, 60, 36, 0.28);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, bottom 0.25s ease;
+
+        .oi { font-size: 1.9rem; }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            background: inherit;
+            opacity: 0;
+        }
+        &:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 10px 24px rgba(18, 60, 36, 0.34);
+        }
+        &:active { transform: scale(0.96); }
+    }
+    &.afk_support_call_only .afk_support_fab { background: var(--afk-support-blue); }
+    &.afk_support_pulse .afk_support_fab::before {
+        animation: afk-support-pulse 3s ease-out 2s infinite;
+    }
+
+    // ------------------------------------------------------------- popup
+    .afk_support_backdrop { display: none; }
+
+    .afk_support_panel {
+        position: fixed;
+        bottom: calc(var(--afk-support-bottom) + var(--afk-support-size) + 0.875rem);
+        width: 24rem;
+        max-width: calc(100vw - 2 * var(--afk-support-margin));
+        max-height: calc(100vh - var(--afk-support-bottom) - var(--afk-support-size) - 1.875rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 1.5rem;
+        border-radius: 1.25rem;
+        outline: 0;
+        background: #fff;
+        color: var(--afk-support-ink);
+        box-shadow: 0 1px 3px rgba(31, 35, 40, 0.08), 0 18px 48px rgba(31, 35, 40, 0.2);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(0.75rem) scale(0.97);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+    &.afk_support_open .afk_support_panel {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15), visibility 0s;
+    }
+
+    &.afk_support_right .afk_support_fab,
+    &.afk_support_right .afk_support_panel {
+        /*rtl:ignore*/
+        right: var(--afk-support-margin);
+    }
+    &.afk_support_left .afk_support_fab,
+    &.afk_support_left .afk_support_panel {
+        /*rtl:ignore*/
+        left: var(--afk-support-margin);
+    }
+    &.afk_support_right .afk_support_panel {
+        /*rtl:ignore*/
+        transform-origin: bottom right;
+    }
+    &.afk_support_left .afk_support_panel {
+        /*rtl:ignore*/
+        transform-origin: bottom left;
+    }
+
+    .afk_support_close {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--afk-support-muted);
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        .oi { font-size: 1.35rem; }
+        &:hover { background: #f1f3f5; color: var(--afk-support-ink); }
+    }
+
+    .afk_support_title {
+        margin: 0 2.5rem 0.375rem 0;
+        color: inherit;
+        font-size: 1.375rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+    .afk_support_text {
+        margin: 0 0 1.125rem;
+        color: var(--afk-support-muted);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+    }
+
+    .afk_support_hours {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.125rem 0.75rem;
+        margin: -0.375rem 0 1.125rem;
+        font-size: 0.875rem;
+        color: var(--afk-support-muted);
+    }
+    .afk_support_status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-weight: 600;
+
+        &::before {
+            content: "";
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: currentColor;
+        }
+    }
+    .afk_support_status_open { color: var(--afk-support-green-dark); }
+    .afk_support_status_closed { color: #9a5b13; }
+
+    // ----------------------------------------------------------- options
+    .afk_support_options {
+        display: grid;
+        gap: 0.875rem;
+    }
+    .afk_support_card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.875rem;
+        align-items: start;
+        padding: 1rem;
+        border: 1px solid #e6e9ec;
+        border-radius: 1rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            border-color: var(--afk-support-accent);
+            box-shadow: 0 6px 18px rgba(31, 35, 40, 0.08);
+        }
+        p {
+            margin: 0;
+            color: var(--afk-support-muted);
+            font-size: 0.875rem;
+            line-height: 1.45;
+        }
+    }
+    .afk_support_whatsapp {
+        --afk-support-accent: var(--afk-support-green-dark);
+        --afk-support-accent-hover: #0a6436;
+        --afk-support-tint: #e5f9ed;
+        .afk_support_icon { color: #14a44d; }
+    }
+    .afk_support_call {
+        --afk-support-accent: var(--afk-support-blue);
+        --afk-support-accent-hover: var(--afk-support-blue-dark);
+        --afk-support-tint: #e8f0fd;
+        .afk_support_icon { color: var(--afk-support-blue); }
+    }
+    .afk_support_icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.875rem;
+        background: var(--afk-support-tint);
+        .oi { font-size: 1.625rem; }
+    }
+    .afk_support_name {
+        margin: 0 0 0.125rem;
+        color: inherit;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+    .afk_support_btn {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0 0.5rem;
+        min-height: 3rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        background: var(--afk-support-accent);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+
+        &, &:hover, &:focus, &:active { color: #fff; text-decoration: none; }
+        &:hover { background: var(--afk-support-accent-hover); }
+        &:active { transform: scale(0.98); }
+        .oi { font-size: 1.2rem; }
+    }
+    .afk_support_number { font-weight: 400; white-space: nowrap; }
+
+    .afk_support_fab, .afk_support_close, .afk_support_btn {
+        &:focus-visible {
+            outline: 3px solid var(--afk-support-blue);
+            outline-offset: 2px;
+        }
+    }
+
+    // ------------------------------------------------------------ phones
+    @include media-breakpoint-down(sm) {
+        --afk-support-margin: 1rem;
+
+        .afk_support_backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 24, 28, 0.42);
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+        }
+        &.afk_support_open .afk_support_backdrop {
+            visibility: visible;
+            opacity: 1;
+            transition: opacity 0.2s ease, visibility 0s;
+        }
+        // Full-width card at the bottom, within reach of the thumb. Both class
+        // names are needed to win over the side rules above.
+        &.afk_support_right .afk_support_panel,
+        &.afk_support_left .afk_support_panel {
+            right: 0.75rem;
+            left: 0.75rem;
+            bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+            z-index: 1;
+            width: auto;
+            max-width: none;
+            max-height: calc(100vh - 1.5rem);
+            max-height: calc(100dvh - 1.5rem);
+            padding: 1.25rem 1rem 1rem;
+        }
+        .afk_support_card { padding: 0.875rem; }
+    }
+
+    // -------------------------------------------------------- visibility
+    &.afk_support_on_desktop { @include media-breakpoint-down(lg) { display: none; } }
+    &.afk_support_on_mobile { @include media-breakpoint-up(lg) { display: none; } }
+
+    // Like Odoo's live chat: out of the way of dialogs, the cookies bar and the editor.
+    .modal-open &,
+    body.editor_enable &,
+    #wrapwrap:has(.s_popup_no_backdrop.show) & { display: none; }
+
+    // Bars of the shop that stick to the bottom of the screen.
+    body:has(.o_wsale_comparison_bottom_bar) &,
+    body:has(#o_wsale_floating_bar) & { --afk-support-base: 6rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+        &, * { animation: none !important; transition: none !important; }
+    }
+}
+
+// On phones the popup covers the live chat button, which is drawn above the whole
+// page: take it away while the popup is open.
+@include media-breakpoint-down(sm) {
+    body:has(.afk_support_open) .o-livechat-root { visibility: hidden; }
+}
+
+@keyframes afk-support-pulse {
+    0% { opacity: 0.45; transform: scale(1); }
+    45%, 100% { opacity: 0; transform: scale(1.55); }
+}

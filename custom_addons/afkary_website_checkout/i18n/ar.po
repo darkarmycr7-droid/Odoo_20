@@ -1,0 +1,36 @@
+# Arabic translation of afkary_website_checkout
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: afkary_website_checkout
+#: model_terms:ir.ui.view,arch_db:afkary_website_checkout.address_form_fields_kuwait
+msgid "Governorate"
+msgstr "المحافظة"
+
+#. module: afkary_website_checkout
+#: model_terms:ir.ui.view,arch_db:afkary_website_checkout.address_form_fields_kuwait
+msgid "Area"
+msgstr "المنطقة"
+
+#. module: afkary_website_checkout
+#: model_terms:ir.ui.view,arch_db:afkary_website_checkout.address_form_fields_kuwait
+msgid "Block, street, avenue"
+msgstr "القطعة، الشارع، الجادة"
+
+#. module: afkary_website_checkout
+#: model_terms:ir.ui.view,arch_db:afkary_website_checkout.address_form_fields_kuwait
+msgid "e.g. Block 4, Street 12, Avenue 3"
+msgstr "مثال: قطعة 4، شارع 12، جادة 3"
+
+#. module: afkary_website_checkout
+#: model_terms:ir.ui.view,arch_db:afkary_website_checkout.address_form_fields_kuwait
+msgid "House / building, floor, apartment"
+msgstr "المنزل / المبنى، الدور، الشقة"
+
+#. module: afkary_website_checkout
+#: model_terms:ir.ui.view,arch_db:afkary_website_checkout.address_form_fields_kuwait
+msgid "e.g. House 15, or Building 7, Floor 2, Apt 5"
+msgstr "مثال: منزل 15، أو مبنى 7، الدور 2، شقة 5"

@@ -1,0 +1,9 @@
+// Odoo 20: keeps the chatter buttons hidden even when another module replaced
+// them after mailChatter.xml was applied (e.g. muk_web_chatter).
+.o-mail-Chatter-topbar {
+    &.o_am_hide_send_mail .o-mail-Chatter-sendMessage,
+    &.o_am_hide_log_notes .o-mail-Chatter-logNote,
+    &.o_am_hide_schedule_activity .o-mail-Chatter-activity {
+        display: none !important;
+    }
+}

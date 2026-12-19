@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="overview_tables">
+    <div class="row">
+        <div t-foreach="tables" t-as="table" class="col-12 col-md-6 col-xl-4 mb-4">
+            <h3 class="h5" t-out="table[0]"/>
+            <table t-if="table[1]" class="table table-sm mb-0">
+                <tr t-foreach="table[1]" t-as="row">
+                    <td t-out="row[0]"/>
+                    <td class="text-end fw-bold" t-out="row[1]"/>
+                </tr>
+            </table>
+            <p t-else="" class="text-muted">Nothing yet</p>
+        </div>
+    </div>
+</template>
+
+<record id="afkary_visual_overview_view_form" model="ir.ui.view">
+    <field name="name">afkary.visual.overview.form</field>
+    <field name="model">afkary.visual.overview</field>
+    <field name="arch" type="xml">
+        <form string="Visual Search" create="0" delete="0">
+            <sheet>
+                <group>
+                    <group><field name="period"/></group>
+                    <group><field name="website_id" groups="website.group_multi_website" options="{'no_open': True, 'no_create': True}"/></group>
+                </group>
+                <group>
+                    <group string="Searches">
+                        <field name="search_count"/>
+                        <field name="camera_count"/>
+                        <field name="exact_count"/>
+                        <field name="no_match_count"/>
+                    </group>
+                    <group string="Sales">
+                        <field name="view_count"/>
+                        <field name="cart_count"/>
+                        <field name="order_count"/>
+                        <field name="conversion_rate" widget="percentage"/>
+                    </group>
+                </group>
+                <field name="top_html" nolabel="1" colspan="2"/>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="afkary_visual_overview_action" model="ir.actions.act_window">
+    <field name="name">Visual Search</field>
+    <field name="res_model">afkary.visual.overview</field>
+    <field name="view_mode">form</field>
+</record>
+
+<record id="afkary_visual_search_view_list" model="ir.ui.view">
+    <field name="name">afkary.visual.search.list</field>
+    <field name="model">afkary.visual.search</field>
+    <field name="arch" type="xml">
+        <list create="0" edit="0" decoration-warning="no_match">
+            <field name="create_date" string="Date"/>
+            <field name="website_id" groups="website.group_multi_website"/>
+            <field name="source"/>
+            <field name="mode" optional="show"/>
+            <field name="product_type"/>
+            <field name="product_type_text" optional="hide"/>
+            <field name="category_id"/>
+            <field name="color" optional="show"/>
+            <field name="material" optional="hide"/>
+            <field name="message" optional="show"/>
+            <field name="result_count"/>
+            <field name="exact_count" optional="show"/>
+            <field name="top_score" optional="show"/>
+            <field name="no_match" optional="hide"/>
+            <field name="unrelated" optional="hide"/>
+            <field name="view_count" optional="show"/>
+            <field name="cart_count" optional="show"/>
+            <field name="provider" optional="hide"/>
+            <field name="quality" optional="hide"/>
+            <field name="duration_ms" optional="hide"/>
+            <field name="lang" optional="hide"/>
+        </list>
+    </field>
+</record>
+
+<record id="afkary_visual_search_view_graph" model="ir.ui.view">
+    <field name="name">afkary.visual.search.graph</field>
+    <field name="model">afkary.visual.search</field>
+    <field name="arch" type="xml">
+        <graph string="Visual Searches" type="bar">
+            <field name="product_type"/>
+        </graph>
+    </field>
+</record>
+
+<record id="afkary_visual_search_view_pivot" model="ir.ui.view">
+    <field name="name">afkary.visual.search.pivot</field>
+    <field name="model">afkary.visual.search</field>
+    <field name="arch" type="xml">
+        <pivot string="Visual Searches">
+            <field name="product_type" type="row"/>
+            <field name="no_match" type="col"/>
+        </pivot>
+    </field>
+</record>
+
+<record id="afkary_visual_search_view_search" model="ir.ui.view">
+    <field name="name">afkary.visual.search.search</field>
+    <field name="model">afkary.visual.search</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="product_type"/>
+            <field name="category_id"/>
+            <field name="message"/>
+            <filter name="no_match" string="No match" domain="[('no_match', '=', True)]"/>
+            <filter name="exact" string="Exact match found" domain="[('exact_count', '>', 0)]"/>
+            <filter name="camera" string="Camera" domain="[('source', '=', 'camera')]"/>
+            <filter name="with_words" string="With words" domain="[('message', '!=', False)]"/>
+            <separator/>
+            <filter name="date" string="Date" date="create_date"/>
+            <group>
+                <filter name="group_type" string="Kind of object" context="{'group_by': 'product_type'}"/>
+                <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                <filter name="group_colour" string="Colour" context="{'group_by': 'color'}"/>
+                <filter name="group_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="afkary_visual_search_action" model="ir.actions.act_window">
+    <field name="name">Visual Searches</field>
+    <field name="res_model">afkary.visual.search</field>
+    <field name="view_mode">list,graph,pivot</field>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_empty_folder">No visual search yet</p>
+        <p>Each photo search is recorded here without the photo and without the customer's identity.
+           Records are deleted after a year.</p>
+    </field>
+</record>
+
+<record id="afkary_visual_event_view_list" model="ir.ui.view">
+    <field name="name">afkary.visual.event.list</field>
+    <field name="model">afkary.visual.event</field>
+    <field name="arch" type="xml">
+        <list create="0" edit="0">
+            <field name="create_date" string="Date"/>
+            <field name="type"/>
+            <field name="product_tmpl_id"/>
+            <field name="product_type" optional="show"/>
+            <field name="score"/>
+            <field name="quantity" sum="Total"/>
+            <field name="order_id" optional="show"/>
+            <field name="order_state" optional="show"/>
+            <field name="website_id" groups="website.group_multi_website"/>
+        </list>
+    </field>
+</record>
+
+<record id="afkary_visual_event_view_pivot" model="ir.ui.view">
+    <field name="name">afkary.visual.event.pivot</field>
+    <field name="model">afkary.visual.event</field>
+    <field name="arch" type="xml">
+        <pivot string="Products from Visual Search">
+            <field name="product_tmpl_id" type="row"/>
+            <field name="type" type="col"/>
+        </pivot>
+    </field>
+</record>
+
+<record id="afkary_visual_event_view_search" model="ir.ui.view">
+    <field name="name">afkary.visual.event.search</field>
+    <field name="model">afkary.visual.event</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="product_tmpl_id"/>
+            <filter name="views" string="Opened" domain="[('type', '=', 'view')]"/>
+            <filter name="carts" string="Added to cart" domain="[('type', '=', 'cart')]"/>
+            <filter name="ordered" string="Ordered" domain="[('order_state', '=', 'sale')]"/>
+            <group>
+                <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                <filter name="group_type" string="Action" context="{'group_by': 'type'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="afkary_visual_event_action" model="ir.actions.act_window">
+    <field name="name">Products from Visual Search</field>
+    <field name="res_model">afkary.visual.event</field>
+    <field name="view_mode">list,pivot</field>
+</record>
+
+<menuitem id="menu_afkary_visual" name="Visual Search" parent="website.menu_reporting" sequence="46" groups="website.group_website_designer"/>
+<menuitem id="menu_afkary_visual_overview" name="Overview" parent="menu_afkary_visual" action="afkary_visual_overview_action" sequence="10"/>
+<menuitem id="menu_afkary_visual_search" name="Searches" parent="menu_afkary_visual" action="afkary_visual_search_action" sequence="20"/>
+<menuitem id="menu_afkary_visual_event" name="Products" parent="menu_afkary_visual" action="afkary_visual_event_action" sequence="30"/>
+
+<menuitem id="menu_afkary_visual_config" name="Visual Search" parent="website.menu_website_global_configuration" sequence="46" groups="website.group_website_designer"/>
+<menuitem id="menu_afkary_visual_settings" name="Settings" parent="menu_afkary_visual_config" action="afkary_visual_settings_action" sequence="10" groups="base.group_system"/>
+<menuitem id="menu_afkary_visual_index" name="Indexed Images" parent="menu_afkary_visual_config" action="afkary_visual_index_action" sequence="20"/>
+
+</odoo>

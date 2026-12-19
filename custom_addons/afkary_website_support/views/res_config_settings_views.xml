@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<record id="res_config_settings_view_form" model="ir.ui.view">
+    <field name="name">res.config.settings.view.form.inherit.afkary.website.support</field>
+    <field name="model">res.config.settings</field>
+    <field name="priority">90</field> <!-- after the other apps, to stay right under "General" -->
+    <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//block[@id='website_info_settings']" position="after">
+            <block title="Customer Support Popup" id="afk_support_settings" invisible="not website_id">
+                <setting id="afk_support_whatsapp" help="Let visitors start a WhatsApp chat with your team">
+                    <field name="afk_support_whatsapp"/>
+                    <div class="content-group" invisible="not afk_support_whatsapp">
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Number" for="afk_support_whatsapp_number"/>
+                            <field name="afk_support_whatsapp_number" placeholder="+965 1234 5678"/>
+                        </div>
+                        <div class="text-warning mt8" invisible="afk_support_whatsapp_number">
+                            Not shown on the website until you enter a number.
+                        </div>
+                    </div>
+                </setting>
+                <setting id="afk_support_call" help="Let visitors call your team">
+                    <field name="afk_support_call"/>
+                    <div class="content-group" invisible="not afk_support_call">
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Number" for="afk_support_phone"/>
+                            <field name="afk_support_phone" placeholder="+965 1234 5678"/>
+                        </div>
+                        <div class="text-warning mt8" invisible="afk_support_phone">
+                            Not shown on the website until you enter a number.
+                        </div>
+                    </div>
+                </setting>
+                <setting id="afk_support_button" string="Floating Button" help="Where the button appears">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Position" for="afk_support_position"/>
+                            <field name="afk_support_position" required="website_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Visible on" for="afk_support_visibility"/>
+                            <field name="afk_support_visibility" required="website_id"/>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="afk_support_texts" string="Popup Texts" help="Heading, description and WhatsApp welcome message. Leave empty to use the standard texts.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Heading" for="afk_support_heading"/>
+                            <field name="afk_support_heading" placeholder="How Can We Help You?"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Description" for="afk_support_description"/>
+                            <field name="afk_support_description"
+                                   placeholder="Our support team is here to assist you. Choose your preferred way to contact us."/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="WhatsApp message" for="afk_support_message"/>
+                            <field name="afk_support_message"
+                                   placeholder="Hello Afkary Expo Support Team, I need assistance. Can you please help me?"/>
+                        </div>
+                        <div class="mt8">
+                            <button type="object" name="action_afk_support_texts" string="Translate texts" class="btn-link" icon="east"/>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="afk_support_hours" help="Show your working hours and whether support is available now">
+                    <field name="afk_support_hours"/>
+                    <div class="content-group" invisible="not afk_support_hours">
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="From" for="afk_support_hour_from"/>
+                            <field name="afk_support_hour_from" widget="float_time"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="To" for="afk_support_hour_to"/>
+                            <field name="afk_support_hour_to" widget="float_time"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Timezone" for="afk_support_tz"/>
+                            <field name="afk_support_tz" required="website_id"/>
+                        </div>
+                        <div class="mt8 d-flex flex-wrap column-gap-3">
+                            <div class="text-nowrap">
+                                <field name="afk_support_sat"/>
+                                <label class="o_light_label" string="Sat" for="afk_support_sat"/>
+                            </div>
+                            <div class="text-nowrap">
+                                <field name="afk_support_sun"/>
+                                <label class="o_light_label" string="Sun" for="afk_support_sun"/>
+                            </div>
+                            <div class="text-nowrap">
+                                <field name="afk_support_mon"/>
+                                <label class="o_light_label" string="Mon" for="afk_support_mon"/>
+                            </div>
+                            <div class="text-nowrap">
+                                <field name="afk_support_tue"/>
+                                <label class="o_light_label" string="Tue" for="afk_support_tue"/>
+                            </div>
+                            <div class="text-nowrap">
+                                <field name="afk_support_wed"/>
+                                <label class="o_light_label" string="Wed" for="afk_support_wed"/>
+                            </div>
+                            <div class="text-nowrap">
+                                <field name="afk_support_thu"/>
+                                <label class="o_light_label" string="Thu" for="afk_support_thu"/>
+                            </div>
+                            <div class="text-nowrap">
+                                <field name="afk_support_fri"/>
+                                <label class="o_light_label" string="Fri" for="afk_support_fri"/>
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+            </block>
+        </xpath>
+    </field>
+</record>
+
+</odoo>

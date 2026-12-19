@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client actions -->
+    <record id="action_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">afkary_reports.dashboard</field>
+    </record>
+
+    <record id="action_report_hub" model="ir.actions.client">
+        <field name="name">All Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+    </record>
+
+    <record id="action_hub_sales" model="ir.actions.client">
+        <field name="name">Sales Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'sales'}"/>
+    </record>
+    <record id="action_hub_pos" model="ir.actions.client">
+        <field name="name">POS Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'pos'}"/>
+    </record>
+    <record id="action_hub_inventory" model="ir.actions.client">
+        <field name="name">Inventory Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'inventory'}"/>
+    </record>
+    <record id="action_hub_purchase" model="ir.actions.client">
+        <field name="name">Purchase Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'purchase'}"/>
+    </record>
+    <record id="action_hub_accounting" model="ir.actions.client">
+        <field name="name">Accounting &amp; Financial Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'accounting'}"/>
+    </record>
+    <record id="action_hub_customer" model="ir.actions.client">
+        <field name="name">Customer Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'customer'}"/>
+    </record>
+    <record id="action_hub_supplier" model="ir.actions.client">
+        <field name="name">Supplier Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'supplier'}"/>
+    </record>
+    <record id="action_hub_hr" model="ir.actions.client">
+        <field name="name">HR Reports</field>
+        <field name="tag">afkary_reports.hub</field>
+        <field name="params" eval="{'category': 'hr'}"/>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_root"
+        name="Reporting &amp; Analytics"
+        web_icon="afkary_advanced_reports,static/description/icon.png"
+        groups="group_reporting_user"
+        sequence="95">
+
+        <menuitem id="menu_dashboard" name="Dashboard" action="action_dashboard" sequence="10"/>
+
+        <menuitem id="menu_reports" name="Reports" sequence="20">
+            <menuitem id="menu_reports_all" name="All Reports" action="action_report_hub" sequence="1"/>
+            <menuitem id="menu_reports_sales" action="action_hub_sales" sequence="10"
+                groups="group_reporting_sales"/>
+            <menuitem id="menu_reports_pos" action="action_hub_pos" sequence="20"
+                groups="group_reporting_pos"/>
+            <menuitem id="menu_reports_inventory" action="action_hub_inventory" sequence="30"
+                groups="group_reporting_inventory"/>
+            <menuitem id="menu_reports_purchase" action="action_hub_purchase" sequence="40"
+                groups="group_reporting_inventory,group_reporting_finance"/>
+            <menuitem id="menu_reports_accounting" action="action_hub_accounting" sequence="50"
+                groups="group_reporting_finance"/>
+            <menuitem id="menu_reports_customer" action="action_hub_customer" sequence="60"
+                groups="group_reporting_sales,group_reporting_finance"/>
+            <menuitem id="menu_reports_supplier" action="action_hub_supplier" sequence="70"
+                groups="group_reporting_inventory,group_reporting_finance"/>
+            <menuitem id="menu_reports_hr" action="action_hub_hr" sequence="80"
+                groups="group_reporting_hr"/>
+        </menuitem>
+
+        <menuitem id="menu_schedules" action="action_report_schedule" sequence="30" groups="group_reporting_export"/>
+
+        <menuitem id="menu_config" name="Configuration" sequence="90" groups="group_reporting_admin">
+            <menuitem id="menu_config_definitions" action="action_report_definition" sequence="10"/>
+            <menuitem id="menu_config_categories" action="action_report_category" sequence="20"/>
+            <menuitem id="menu_config_saved" action="action_report_config" sequence="30"/>
+        </menuitem>
+    </menuitem>
+</odoo>

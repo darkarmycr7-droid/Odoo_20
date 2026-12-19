@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Same bell as afkary_product_alerts.header_alerts_link, drawn in the Afkary header style -->
+    <template id="bell" name="Afkary product alerts bell">
+        <t t-if="not website.is_public_user() and website._afk_pa_config()['website_enabled']">
+            <t t-set="afk_pa_unread" t-value="website._afk_pa_unread_count()"/>
+            <li t-attf-class="o_afk_pa_header_bell #{_li_class or ''}">
+                <a href="/my/product-alerts" t-attf-class="nav-link #{_a_class or ''}" title="My Product Alerts" aria-label="My Product Alerts">
+                    <span class="position-relative d-inline-flex">
+                        <svg class="afk_icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>
+                        </svg>
+                        <sup t-attf-class="afk_pa_unread badge afk_badge #{'d-none' if not afk_pa_unread else ''}" t-out="afk_pa_unread"/>
+                    </span>
+                    <span t-if="_text">Alerts</span>
+                </a>
+            </li>
+        </t>
+    </template>
+
+    <template id="header_desktop" inherit_id="afkary_website_home.template_header_sales_two" priority="110" name="Product Alerts: Afkary header bell">
+        <xpath expr="//li[contains(@t-attf-class, 'o_wsale_my_cart')]" position="before">
+            <t t-call="afkary_product_alerts_header.bell" _li_class="'afk_icon_link'" _text="True"/>
+        </xpath>
+    </template>
+    <!-- No bell in the mobile header: the centred logo leaves room for two icons only.
+         Phone users reach My Product Alerts from My Account. -->
+</odoo>

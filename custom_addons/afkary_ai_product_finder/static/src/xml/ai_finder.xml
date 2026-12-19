@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="afkary_ai_product_finder.Suggestions">
+    <button t-foreach="suggestions" t-as="suggestion" t-key="suggestion_index" type="button"
+            class="afk_finder_chip" data-action="suggest" dir="auto" t-out="suggestion"/>
+</t>
+
+<t t-name="afkary_ai_product_finder.Question">
+    <div class="afk_finder_question" dir="auto" t-out="message"/>
+</t>
+
+<t t-name="afkary_ai_product_finder.Loading">
+    <div class="afk_finder_loading" role="status">
+        <span class="afk_finder_dots" aria-hidden="true"><i/><i/><i/></span>
+        <span>Looking through our products</span>
+    </div>
+</t>
+
+<t t-name="afkary_ai_product_finder.Notice">
+    <div class="afk_finder_answer"><p dir="auto" t-out="text"/></div>
+</t>
+
+<t t-name="afkary_ai_product_finder.Answer">
+    <div class="afk_finder_answer">
+        <p t-if="reply.text" dir="auto" t-out="reply.text"/>
+        <div t-if="reply.table.length" class="afk_finder_table" tabindex="0">
+            <table>
+                <thead>
+                    <tr>
+                        <td/>
+                        <th t-foreach="reply.groups[0].cards" t-as="card" t-key="card_index" scope="col" t-out="card.name"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="reply.table" t-as="row" t-key="row_index">
+                        <th scope="row" t-out="row.label"/>
+                        <td t-foreach="row.values" t-as="value" t-key="value_index" t-out="value"/>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <t t-foreach="reply.groups" t-as="group" t-key="group_index">
+            <h3 t-if="group.title" class="afk_finder_group" dir="auto" t-out="group.title"/>
+            <div class="afk_finder_grid" t-att-class="group.cards.length === 1 ? 'afk_finder_single' : ''">
+                <t t-foreach="group.cards" t-as="card" t-key="card_index" t-call="afkary_ai_product_finder.Card">
+                </t>
+            </div>
+        </t>
+        <button t-if="reply.remaining" type="button" class="afk_finder_more" data-action="more">Load More</button>
+    </div>
+</t>
+
+<t t-name="afkary_ai_product_finder.Card">
+    <article class="afk_finder_card" t-att-data-template-id="card.template_id">
+        <a class="afk_finder_image" t-att-href="card.url" data-action="view" tabindex="-1" aria-hidden="true">
+            <img t-att-src="card.image" alt="" loading="lazy" width="256" height="256"/>
+            <span t-if="card.number" class="afk_finder_number" t-out="card.number"/>
+        </a>
+        <div class="afk_finder_info">
+            <p t-if="card.brand or card.category" class="afk_finder_brand" dir="auto" t-out="card.brand or card.category"/>
+            <h4 class="afk_finder_name"><a t-att-href="card.url" data-action="view" dir="auto" t-out="card.name"/></h4>
+            <p t-if="card.variant" class="afk_finder_variant" dir="auto" t-out="card.variant"/>
+            <p t-if="card.rating_count" class="afk_finder_rating">
+                <i class="oi oi-filled" data-icon="star" aria-hidden="true"/>
+                <span t-out="card.rating"/> <span class="afk_finder_muted">(<t t-out="card.rating_count"/>)</span>
+            </p>
+            <p t-foreach="card.notes" t-as="note" t-key="note_index" class="afk_finder_note" dir="auto" t-out="note"/>
+            <p class="afk_finder_price">
+                <span t-if="card.price" t-out="card.price"/>
+                <s t-if="card.old_price" t-out="card.old_price"/>
+            </p>
+            <p class="afk_finder_stock" t-att-data-state="card.stock.state" t-out="card.stock.label"/>
+        </div>
+        <div class="afk_finder_buttons">
+            <div t-if="card.can_add and card.quantity > 1" class="afk_finder_quantity">
+                <button type="button" data-action="less" aria-label="Remove one">
+                    <i class="oi" data-icon="remove" aria-hidden="true"/>
+                </button>
+                <input type="number" min="1" max="999" inputmode="numeric" aria-label="Quantity" t-att-value="card.quantity"/>
+                <button type="button" data-action="plus" aria-label="Add one">
+                    <i class="oi" data-icon="add" aria-hidden="true"/>
+                </button>
+            </div>
+            <button t-if="card.can_add" type="button" class="afk_finder_btn afk_finder_add" data-action="add"
+                    t-att-data-product-id="card.product_id" t-att-data-ptav-ids="card.ptav_ids.join(',')"
+                    t-att-data-no-variant-ids="card.no_variant_ids.join(',')">Add to Cart</button>
+            <a class="afk_finder_btn" t-att-href="card.url" data-action="view">View Product</a>
+            <button type="button" class="afk_finder_link" data-action="similar">Show similar</button>
+        </div>
+    </article>
+</t>
+
+</templates>

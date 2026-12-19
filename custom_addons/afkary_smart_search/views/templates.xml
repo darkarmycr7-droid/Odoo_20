@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- /shop?search=... with no product found: offer popular searches and
+         categories instead of a dead end. -->
+    <template id="shop_zero_results" inherit_id="website_sale.products" name="Afkary: search without results">
+        <xpath expr="//div[hasclass('o_wsale_empty_products_grid')]" position="inside">
+            <div t-if="search" class="afk_ss_zero container text-start">
+                <t t-set="afk_popular" t-value="request.env['afkary.search.popular']._get_for_website(website)"/>
+                <t t-set="afk_categories" t-value="website._afk_search_categories()"/>
+                <p class="afk_ss_zero_tip">
+                    Check the spelling, try fewer or more general words, or search in English or Arabic.
+                </p>
+                <div t-if="afk_popular" class="afk_ss_zero_group">
+                    <h2 class="afk_ss_heading">Popular searches</h2>
+                    <div class="afk_ss_chips">
+                        <a t-foreach="afk_popular" t-as="link" t-att-href="link['url']" class="afk_ss_chip" t-out="link['label']"/>
+                    </div>
+                </div>
+                <div t-if="afk_categories" class="afk_ss_zero_group">
+                    <h2 class="afk_ss_heading">Browse categories</h2>
+                    <div class="afk_ss_chips">
+                        <a t-foreach="afk_categories" t-as="categ" t-att-href="categ.website_url" class="afk_ss_chip" t-out="categ.name"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

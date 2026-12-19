@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_afk_ai_search_designer,AI finder messages: read and clean,afkary.ai.search,website.group_website_designer,rd,
+access_afk_ai_keyword_designer,AI finder keywords: read and clean,afkary.ai.keyword,website.group_website_designer,rd,
+access_afk_ai_event_designer,AI finder products: read and clean,afkary.ai.event,website.group_website_designer,rd,
+access_afk_ai_overview_designer,AI finder overview,afkary.ai.overview,website.group_website_designer,crud,

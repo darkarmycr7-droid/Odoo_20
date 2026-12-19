@@ -1,0 +1,8 @@
+// "Shop by Room" on desktop: five cards fill the row, exactly as designed.
+// From the sixth card on, cards keep that width and the row scrolls.
+// (Below 992px afkary_website_home already gives the cards a fixed width.)
+@media (min-width: 992px) {
+    .afk_rooms_row.afk_carousel > .afk_room {
+        min-width: calc((100% - 4 * 0.75rem) / 5);
+    }
+}

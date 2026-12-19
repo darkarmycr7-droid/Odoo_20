@@ -1,0 +1,25 @@
+// Odoo "Products" grid block with the class "afk_products_carousel": one row that
+// scrolls instead of several rows. A card keeps the exact width of a grid column,
+// for whatever number of columns is chosen in the website editor.
+// (Below 992px afkary_website_home already gives the cards a fixed width.)
+.s_dynamic_snippet_products.afk_products_carousel .s_dynamic_snippet_grid_container {
+    display: flex; // website_sale sets a grid
+    // The block has its own space above and below the cards: keep it.
+    margin-block: 0;
+
+    @media (min-width: 992px) {
+        --afk-products-gap: var(--o-wsale-products-grid-gap, 16px);
+        > * {
+            flex: 0 0 calc((100% - (var(--afk-products-columns, 4) - 1) * var(--afk-products-gap)) / var(--afk-products-columns, 4));
+            min-width: 0;
+        }
+        @for $i from 1 through 6 {
+            &[data-grid-columns="#{$i}"] { --afk-products-columns: #{$i}; }
+        }
+    }
+}
+
+// Slightly below the middle of the picture: clear of the wishlist heart above it.
+.afk_products_carousel .afk_carousel_arrow {
+    margin-top: calc(var(--afk-carousel-arrow-size) / -2 + 0.875rem);
+}

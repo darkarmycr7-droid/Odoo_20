@@ -1,0 +1,495 @@
+// Afkary smart search: input, dropdown (panel / loading / results), phone
+// modal and the /shop "no results" block.
+//
+// Mobile first. Three layouts, not one layout scaled down:
+// - phone (< 768px, website opens a full-screen modal): one-column list,
+//   categories as a scrolling chip row, big thumbnails, price on its own line,
+//   a sticky "See all results" button, 44px touch targets, 16px input text;
+// - tablet (768-1199px): full-width dropdown, category chips on top, products
+//   in a two-column card grid;
+// - desktop (>= 1200px): wide two-pane dropdown, categories on the left,
+//   product grid on the right; the empty-focus panel has three columns.
+//
+// Written left-to-right: Odoo builds the Arabic bundle with rtlcss, which
+// mirrors left/right automatically.
+
+$afk-ss-brown: #6b4a33;
+$afk-ss-brown-dark: #4e3424;
+$afk-ss-cream: #fbf7f3;
+$afk-ss-sand: #f4ece5;
+$afk-ss-line: #e6dad0;
+$afk-ss-text: #2b211b;
+$afk-ss-muted: #6e625a;
+$afk-ss-danger: #9a4b32;
+
+$afk-ss-tablet: 768px;
+$afk-ss-desktop: 1200px;
+
+@mixin afk-ss-tablet-up { @media (min-width: $afk-ss-tablet) { @content; } }
+@mixin afk-ss-desktop-up { @media (min-width: $afk-ss-desktop) { @content; } }
+@mixin afk-ss-touch { @media (pointer: coarse) { @content; } }
+
+// ------------------------------------------------------------- input
+.afk_ss_form {
+    position: relative;
+
+    // Browser's own clear icon: ours works everywhere.
+    input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+    // Website writes "N result(s)" inside the submit button while typing; on
+    // a phone it eats a third of the field. Keep the plain search icon; the
+    // dropdown has a "See all results" action instead.
+    .o_search_found_results { display: none !important; }
+    .oe_search_button .oi[data-icon="search"] { display: inline-block !important; }
+    .oe_search_button .o_search_spinner:not(.d-none) ~ .oi { display: none !important; }
+
+    .afk_ss_clear {
+        flex: 0 0 auto;
+        align-self: center;
+        min-width: 2.5rem;
+        min-height: 2.5rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: $afk-ss-muted;
+        line-height: 1;
+        &:hover, &:focus-visible { color: $afk-ss-text; }
+        .oi { font-size: 1rem; }
+    }
+}
+// Afkary header: the input group is laid out row-reverse (icon first), keep
+// the clear button at the end of the field.
+.afk_search .afk_ss_clear { order: -1; }
+
+// iOS zooms into fields whose text is under 16px.
+@media (max-width: 1199.98px) {
+    .afk_ss_form .search-query { font-size: 16px !important; }
+}
+@include afk-ss-touch {
+    .afk_ss_form .search-query { font-size: 16px !important; }
+}
+
+// ------------------------------------------------------------- dropdown shell
+.afk_ss_menu {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: 1050;
+    width: 100%;
+    max-height: calc(100vh - 10rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border: 1px solid $afk-ss-line;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 28px rgba(43, 33, 27, 0.08);
+    color: $afk-ss-text;
+    text-align: left;
+    font-size: 0.95rem;
+
+    a { text-decoration: none; color: inherit; }
+    a:focus-visible {
+        outline: 2px solid $afk-ss-brown;
+        outline-offset: -2px;
+    }
+
+    @include afk-ss-tablet-up { max-height: unquote("min(75vh, 40rem)"); }
+    @include afk-ss-desktop-up { width: unquote("max(100%, 54rem)"); }
+}
+
+.afk_ss_heading {
+    margin: 0 0 0.6rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $afk-ss-muted;
+}
+html[lang^="ar"] .afk_ss_heading { letter-spacing: 0; font-size: 0.85rem; }
+
+// ------------------------------------------------------------- chips
+.afk_ss_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+.afk_ss_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem; // 44px touch target on phones and tablets
+    padding: 0.4rem 1rem;
+    border: 1px solid $afk-ss-line;
+    border-radius: 50rem;
+    background: #fff;
+    color: $afk-ss-text !important;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover, &:focus-visible {
+        border-color: $afk-ss-brown;
+        background: $afk-ss-cream;
+        color: $afk-ss-brown !important;
+    }
+    .oi { font-size: 0.85rem; color: $afk-ss-muted; }
+
+    @include afk-ss-desktop-up {
+        min-height: 2.25rem;
+        padding: 0.3rem 0.9rem;
+        font-size: 0.9rem;
+    }
+}
+@include afk-ss-touch { .afk_ss_menu .afk_ss_chip { min-height: 2.75rem; } }
+.afk_ss_chip_categ { background: $afk-ss-cream; }
+
+// ------------------------------------------------------------- empty-focus panel
+.afk_ss_panel {
+    padding: 0.5rem 0;
+
+    .afk_ss_columns { display: block; }
+    .afk_ss_group {
+        padding: 0.85rem 1rem;
+        & + .afk_ss_group { border-top: 1px solid $afk-ss-line; }
+    }
+    .afk_ss_group_head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+    }
+    .afk_ss_clear_recent {
+        min-height: 2.75rem;
+        padding: 0 0.25rem;
+        font-size: 0.85rem;
+        color: $afk-ss-muted;
+        text-decoration: underline;
+        &:hover { color: $afk-ss-brown; }
+    }
+    .afk_ss_row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 3rem;
+        margin: 0 -1rem;
+        padding: 0 1rem;
+        &:hover, &:focus-visible { background: $afk-ss-cream; }
+    }
+    .afk_ss_row_icon { color: $afk-ss-muted; font-size: 1.1rem; }
+    .afk_ss_row_label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .afk_ss_hint { padding: 1rem; color: $afk-ss-muted; }
+
+    // Tablet: two columns; an odd last group takes the full width below.
+    @include afk-ss-tablet-up {
+        .afk_ss_columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .afk_ss_group + .afk_ss_group { border-top: 0; }
+        .afk_ss_group:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            border-top: 1px solid $afk-ss-line;
+        }
+    }
+    // Desktop: one column per group, side by side.
+    @include afk-ss-desktop-up {
+        padding: 0.75rem 0.5rem;
+        .afk_ss_columns { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+        .afk_ss_group { padding: 0.75rem 1rem; }
+        .afk_ss_group:last-child:nth-child(odd) { grid-column: auto; border-top: 0; }
+        .afk_ss_group + .afk_ss_group { border-left: 1px solid $afk-ss-line; }
+        .afk_ss_row { min-height: 2.5rem; }
+    }
+}
+
+// ------------------------------------------------------------- results
+.afk_ss_notice {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: $afk-ss-cream;
+    color: $afk-ss-muted;
+    font-size: 0.9rem;
+    a { color: $afk-ss-brown !important; font-weight: 600; text-decoration: underline !important; }
+}
+
+.afk_ss_layout { display: block; }
+
+// Categories (and any other non-product group).
+.afk_ss_side {
+    padding: 0.85rem 1rem 0.25rem;
+
+    // Phone: one row of chips that scrolls sideways.
+    .afk_ss_side_list {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.6rem;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+    }
+    .afk_ss_side_link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.4rem 1rem;
+        border: 1px solid $afk-ss-line;
+        border-radius: 50rem;
+        background: $afk-ss-cream;
+        white-space: nowrap;
+        &:hover, &:focus-visible { border-color: $afk-ss-brown; color: $afk-ss-brown; }
+    }
+    .afk_ss_side_meta { display: none; }
+}
+
+.afk_ss_main { padding: 0.85rem 0 0.25rem; }
+.afk_ss_main > .afk_ss_heading { padding: 0 1rem; }
+
+// Products. Phone: one column, 64px thumbnail, name (2 lines) then price.
+.afk_ss_products { display: block; }
+.afk_ss_product {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 4.75rem;
+    padding: 0.4rem 1rem;
+    &:hover, &:focus-visible { background: $afk-ss-cream; }
+}
+.afk_ss_thumb {
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.6rem;
+    background: $afk-ss-sand;
+    object-fit: cover;
+}
+.afk_ss_product_text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+.afk_ss_product_name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: $afk-ss-text;
+}
+.afk_ss_price {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $afk-ss-text;
+    .afk_ss_old_price {
+        margin-right: 0.35rem;
+        font-weight: 400;
+        color: $afk-ss-muted;
+    }
+    .afk_ss_stock {
+        display: inline-block;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.5rem;
+        border-radius: 50rem;
+        background: $afk-ss-sand;
+        color: $afk-ss-danger;
+        font-size: 0.78rem;
+        font-weight: 500;
+    }
+}
+.afk_ss_menu .o_search_matching_text {
+    background: none;
+    font-weight: 700;
+    color: $afk-ss-brown !important;
+}
+
+// "See all results"
+.afk_ss_footer {
+    position: sticky;
+    bottom: 0;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border-top: 1px solid $afk-ss-line;
+}
+.afk_ss_all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 3rem;
+    border-radius: 50rem;
+    background: $afk-ss-brown;
+    color: #fff !important;
+    font-weight: 600;
+    &:hover, &:focus-visible { background: $afk-ss-brown-dark; }
+    .afk_ss_all_count { font-weight: 400; opacity: 0.85; }
+}
+html[dir="rtl"] .afk_ss_all_arrow { transform: scaleX(-1); }
+
+// Empty state
+.afk_ss_empty {
+    padding: 1.25rem 1rem;
+    .afk_ss_empty_title { margin: 0 0 0.25rem; font-weight: 600; }
+    .afk_ss_empty_tip { margin: 0 0 1rem; color: $afk-ss-muted; font-size: 0.9rem; }
+}
+
+// Loading: static placeholders (no animation).
+.afk_ss_skeleton .afk_ss_bar {
+    display: block;
+    height: 0.8rem;
+    width: 80%;
+    border-radius: 0.4rem;
+    background: $afk-ss-sand;
+    &.afk_ss_bar_short { width: 35%; }
+}
+
+// Tablet: category chips wrap, products as a two-column card grid.
+@include afk-ss-tablet-up {
+    .afk_ss_side .afk_ss_side_list { flex-wrap: wrap; overflow-x: visible; }
+    .afk_ss_main { padding: 0.85rem 0.5rem 0.5rem; }
+    .afk_ss_main > .afk_ss_heading { padding: 0 0.5rem; }
+    .afk_ss_products {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.25rem;
+    }
+    .afk_ss_product {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        padding: 0.5rem;
+        border-radius: 0.6rem;
+    }
+    .afk_ss_thumb { width: 4.5rem; height: 4.5rem; }
+    .afk_ss_footer { position: static; display: flex; justify-content: flex-end; }
+    .afk_ss_all { padding: 0 1.5rem; }
+}
+
+// Desktop: two panes, categories listed on the left with their path,
+// products on the right.
+@include afk-ss-desktop-up {
+    .afk_ss_layout {
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        align-items: start;
+    }
+    .afk_ss_side {
+        grid-column: 1;
+        padding: 1rem 0.5rem 1rem 1rem;
+        .afk_ss_side_list { display: block; padding: 0; }
+        .afk_ss_side_link {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 2.5rem;
+            margin: 0 -0.5rem;
+            padding: 0.4rem 0.5rem;
+            border: 0;
+            border-radius: 0.5rem;
+            background: transparent;
+            white-space: normal;
+            &:hover, &:focus-visible { background: $afk-ss-cream; color: inherit; }
+        }
+        .afk_ss_side_meta { display: block; color: $afk-ss-muted; font-size: 0.8rem; }
+        & + .afk_ss_side { padding-top: 0; }
+    }
+    .afk_ss_main {
+        grid-column: 2;
+        grid-row: 1 / span 10;
+        align-self: stretch;
+        padding: 1rem 1rem 0.75rem;
+        border-left: 1px solid $afk-ss-line;
+    }
+    .afk_ss_main:only-child { grid-column: 1 / -1; border-left: 0; }
+    .afk_ss_main > .afk_ss_heading { padding: 0; }
+    .afk_ss_products { gap: 0.5rem 1rem; }
+    .afk_ss_product {
+        grid-template-columns: 5rem minmax(0, 1fr);
+        gap: 1rem;
+        margin: 0 -0.5rem;
+    }
+    .afk_ss_thumb { width: 5rem; height: 5rem; }
+    .afk_ss_footer { padding: 0.6rem 1rem; }
+    .afk_ss_all {
+        min-height: 2.5rem;
+        padding: 0 0.25rem;
+        background: transparent;
+        color: $afk-ss-brown !important;
+        &:hover, &:focus-visible { background: transparent; text-decoration: underline; }
+    }
+}
+
+// ------------------------------------------------------------- phone modal
+// Website opens this full-screen dialog under 768px (and for narrow inputs).
+#o_search_modal {
+    .modal-dialog { margin: 0; max-width: none; min-height: 100%; padding-top: 0 !important; }
+    .modal-content {
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin-top: 0 !important;
+        border-radius: 0;
+        background: #fff;
+    }
+    .o_searchbar_form {
+        position: static;
+        padding: 0.75rem 0.75rem 0;
+    }
+    .o_search_input_group {
+        border: 1px solid $afk-ss-line;
+        border-radius: 50rem;
+        overflow: hidden;
+        background: #fff;
+    }
+    .oe_search_box {
+        background: #fff !important;
+        padding: 0.8rem 0.5rem;
+    }
+    .oe_search_button { background: #fff; border: 0; min-width: 3rem; }
+    .afk_ss_back {
+        flex: 0 0 auto;
+        align-self: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0 0.25rem 0 0.75rem;
+        border: 0;
+        background: transparent;
+        color: $afk-ss-text;
+        .oi { font-size: 1.25rem; }
+    }
+    .afk_ss_menu {
+        position: static;
+        width: auto;
+        max-height: none;
+        margin: 0.5rem -0.75rem 0;
+        overflow: visible;
+        border: 0;
+        border-top: 1px solid $afk-ss-line;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    // Phone layout whatever the modal width (website also uses the modal for
+    // very narrow header inputs).
+    .afk_ss_panel .afk_ss_columns { display: block; }
+    .afk_ss_panel .afk_ss_group + .afk_ss_group { border-top: 1px solid $afk-ss-line; border-left: 0; }
+    .afk_ss_layout, .afk_ss_products { display: block; }
+    .afk_ss_side .afk_ss_side_list { flex-wrap: nowrap; overflow-x: auto; }
+    .afk_ss_footer {
+        position: sticky;
+        bottom: 0;
+        display: block;
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+}
+// The arrow glyph is not mirrored by rtlcss.
+html[dir="rtl"] #o_search_modal .afk_ss_back .oi { transform: scaleX(-1); }
+
+// ------------------------------------------------------------- /shop no results
+.afk_ss_zero {
+    max-width: 40rem;
+    margin: 2rem auto 0;
+    .afk_ss_zero_tip { color: $afk-ss-muted; text-align: center; }
+    .afk_ss_zero_group { margin-top: 1.5rem; }
+    .afk_ss_chips { justify-content: center; }
+    .afk_ss_heading { text-align: center; }
+}

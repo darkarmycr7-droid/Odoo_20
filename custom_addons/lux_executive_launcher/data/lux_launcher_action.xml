@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Fullscreen client action rendering the launcher. Reachable at /odoo/launcher,
+        from the navbar "Home" button (hotkey H) and used as the default home when
+        the user has no personal home action.
+    -->
+    <record id="action_executive_launcher" model="ir.actions.client">
+        <field name="name">Home</field>
+        <field name="tag">lux_executive_launcher.launcher</field>
+        <field name="path">launcher</field>
+        <field name="target">fullscreen</field>
+    </record>
+</odoo>

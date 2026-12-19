@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_modern.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+
+        <xpath expr="//div[hasclass('product-screen')]" position="attributes">
+            <attribute name="class" add="pm-product-screen" separator=" "/>
+        </xpath>
+
+        <!-- Left: category sidebar (wide screens; small screens keep the core selector) -->
+        <xpath expr="//div[hasclass('product-screen')]" position="inside">
+            <ModernCategorySidebar t-if="!this.pos.isSmallProductScreen"/>
+        </xpath>
+        <xpath expr="//CategorySelector" position="attributes">
+            <attribute name="t-if">this.pos.isSmallProductScreen and this.pos.productToDisplayByCateg.length > 0 and !this.pos.scanning</attribute>
+        </xpath>
+
+        <!-- Centre: toolbar above the product grid -->
+        <xpath expr="//div[hasclass('rightpane')]" position="attributes">
+            <attribute name="t-att-class">{'pm-list-view': this.pos.modernListView}</attribute>
+        </xpath>
+        <xpath expr="//CategorySelector" position="before">
+            <div t-if="!this.pos.isSmallProductScreen" class="pm-toolbar d-flex align-items-center gap-3">
+                <div class="d-flex flex-column min-w-0">
+                    <h2 class="pm-toolbar-title text-truncate" t-out="this.modernTitle"/>
+                    <span class="pm-toolbar-count"><t t-out="this.modernProductCount"/> products</span>
+                </div>
+                <div class="pm-view-toggle ms-auto d-flex" role="group" aria-label="Product view">
+                    <button type="button" t-att-class="{'active': !this.pos.modernListView}" title="Grid view" t-on-click="() => this.setModernView(false)">
+                        <i class="oi" data-icon="grid_view" aria-hidden="true"/>
+                    </button>
+                    <button type="button" t-att-class="{'active': this.pos.modernListView}" title="List view" t-on-click="() => this.setModernView(true)">
+                        <i class="oi" data-icon="view_list" aria-hidden="true"/>
+                    </button>
+                </div>
+            </div>
+        </xpath>
+
+        <!-- Right: cart header with the customer -->
+        <xpath expr="//OrderSummary" position="before">
+            <div class="pm-cart-head">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h2 class="pm-cart-title">Current Order</h2>
+                    <span t-if="this.currentOrder?.floatingOrderName" class="pm-cart-ref" t-out="this.currentOrder.floatingOrderName"/>
+                </div>
+                <button type="button" class="pm-customer d-flex align-items-center gap-2 w-100"
+                    t-att-disabled="this.pos.accessRight.disablePartner"
+                    t-on-click="() => this.modernSelectCustomer()">
+                    <span class="pm-customer-avatar">
+                        <img t-if="this.modernPartner" t-att-src="'/web/image/res.partner/' + this.modernPartner.id + '/avatar_128'" alt=""/>
+                        <i t-else="" class="oi oi-filled" data-icon="person" aria-hidden="true"/>
+                    </span>
+                    <span class="d-flex flex-column text-start min-w-0 flex-grow-1 lh-sm">
+                        <t t-if="this.modernPartner">
+                            <span class="pm-customer-name text-truncate" t-out="this.modernPartner.name"/>
+                            <span class="pm-customer-sub text-truncate" t-out="this.modernPartner.phone or this.modernPartner.email or ''"/>
+                        </t>
+                        <t t-else="">
+                            <span class="pm-customer-name">Walk-in Customer</span>
+                            <span class="pm-customer-sub">Tap to select a customer</span>
+                        </t>
+                    </span>
+                    <span class="pm-customer-change">
+                        <t t-if="this.modernPartner">Change</t>
+                        <t t-else="">Select</t>
+                    </span>
+                </button>
+            </div>
+        </xpath>
+
+        <!-- Right: totals and quick actions under the lines -->
+        <xpath expr="//OrderSummary" position="after">
+            <div t-if="this.currentOrder?.isEmpty()" class="pm-cart-empty d-flex flex-column align-items-center justify-content-center text-center">
+                <span class="pm-cart-empty-icon"><i class="oi" data-icon="shopping_cart" aria-hidden="true"/></span>
+                <span class="pm-cart-empty-title">Your cart is empty</span>
+                <span class="pm-cart-empty-sub">Tap a product or scan a barcode to start</span>
+            </div>
+            <t t-set="pmTotals" t-value="this.modernTotals"/>
+            <div t-if="pmTotals" class="pm-cart-foot">
+                <div class="pm-quick-actions d-flex gap-2">
+                    <button type="button" class="pm-quick" t-att-disabled="this.currentOrder.isEmpty() or !this.modernCanDiscount" t-on-click="() => this.modernApplyDiscount()">
+                        <i class="oi" data-icon="percent" aria-hidden="true"/><span>Discount</span>
+                    </button>
+                    <button type="button" class="pm-quick pm-quick-danger"
+                        t-if="this.pos.accessRight.canCancelOrder"
+                        t-att-disabled="this.currentOrder.isEmpty() or this.pos.isOrderDeleting(this.currentOrder, false)"
+                        t-on-click="() => this.modernClearOrder()">
+                        <i class="oi" data-icon="delete" aria-hidden="true"/><span>Clear</span>
+                    </button>
+                </div>
+                <div class="pm-totals">
+                    <div class="pm-total-row"><span>Subtotal</span><span t-out="pmTotals.subtotal"/></div>
+                    <div t-if="pmTotals.discount" class="pm-total-row pm-total-discount"><span>Discount</span><span t-out="pmTotals.discount"/></div>
+                    <div class="pm-total-row"><span>Tax</span><span t-out="pmTotals.tax"/></div>
+                    <div class="pm-total-row pm-total-grand"><span>Total</span><span t-out="pmTotals.total"/></div>
+                </div>
+            </div>
+        </xpath>
+
+        <!-- The core Payment button, restyled as the big gradient "Pay Now" -->
+        <xpath expr="//ActionpadWidget" position="attributes">
+            <attribute name="actionName.translate">Pay Now</attribute>
+        </xpath>
+    </t>
+</templates>

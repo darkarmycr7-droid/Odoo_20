@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs" name="Product Alerts: breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'product_alerts'" class="breadcrumb-item active">My Product Alerts</li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_product_alerts" name="My Product Alerts">
+        <t t-call="portal.portal_layout">
+            <div class="afk_pa_portal">
+                <h3 class="afk_pa_portal_title">My Product Alerts</h3>
+                <div t-if="notice" class="alert alert-info mt-3" role="status" t-out="notice"/>
+
+                <nav class="afk_pa_filters" aria-label="Filter alerts">
+                    <t t-foreach="afk_filters" t-as="flt">
+                        <a t-attf-href="/my/product-alerts?filter=#{flt[0]}"
+                           t-attf-class="afk_pa_chip #{'active' if flt[0] == afk_filter else ''}"
+                           t-att-aria-current="'page' if flt[0] == afk_filter else None">
+                            <t t-out="flt[1]"/> <span class="afk_pa_chip_count" t-out="flt[2]"/>
+                        </a>
+                    </t>
+                </nav>
+
+                <t t-if="alerts" t-call="afkary_product_alerts.alert_cards">
+                    <t t-set="guest_mode" t-value="False"/>
+                </t>
+                <div t-else="" class="afk_pa_empty">
+                    <span class="afk_pa_head_icon" aria-hidden="true"><i class="oi" data-icon="notifications"/></span>
+                    <p class="mb-2">No alerts here yet.</p>
+                    <p class="text-muted small">Tap the bell on any product to follow its price or to be told when it is back in stock.</p>
+                    <a href="/shop" class="btn btn-primary btn-sm">Browse products</a>
+                </div>
+
+                <section t-if="recent_notifications" class="afk_pa_recent">
+                    <h2 class="h5">Latest alerts</h2>
+                    <ul class="list-unstyled">
+                        <li t-foreach="recent_notifications" t-as="notif" t-attf-class="afk_pa_recent_item #{'afk_pa_unread_item' if notif.id in unread_ids else ''}">
+                            <i class="oi" t-att-data-icon="'inventory_2' if notif.kind == 'back_in_stock' else 'sell'" aria-hidden="true"/>
+                            <a t-att-href="'/product-alerts/go/%s' % notif.sudo().access_token" t-out="notif.with_context(lang=request.env.lang)._subject_line()"/>
+                            <span class="text-muted small ms-auto" t-out="notif.create_date" t-options="{'widget': 'datetime', 'format': 'short'}"/>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Alert cards: portal (guest_mode False) and guest page (guest_mode True, action_url_prefix) -->
+    <template id="alert_cards" name="Product Alerts: cards">
+        <div class="afk_pa_cards">
+            <t t-foreach="alerts" t-as="alert">
+                <t t-set="product" t-value="(alert.product_id or alert.product_tmpl_id).sudo().with_context(display_default_code=False)"/>
+                <t t-set="snap" t-value="(snapshots or {}).get(alert.id)"/>
+                <t t-set="price" t-value="snap['price'] if snap else alert.current_price"/>
+                <t t-set="available" t-value="snap['available'] if snap else alert.is_available"/>
+                <t t-set="sellable" t-value="snap['sellable'] if snap else True"/>
+                <t t-set="currency" t-value="snap['currency'] if snap else alert.currency_id"/>
+                <t t-set="action_url" t-value="('%s' % action_url_prefix) if guest_mode else '/my/product-alerts/%s' % alert.id"/>
+                <article t-attf-class="afk_pa_card afk_pa_card_#{alert.state}">
+                    <a t-att-href="product.website_url" class="afk_pa_card_img">
+                        <img t-att-src="'/web/image/%s/%s/image_256' % ('product.product' if alert.product_id and alert.product_id.image_variant_128 else 'product.template', alert.product_id.id if alert.product_id and alert.product_id.image_variant_128 else alert.product_tmpl_id.id)" t-att-alt="product.display_name" loading="lazy"/>
+                    </a>
+                    <div class="afk_pa_card_main">
+                        <div class="afk_pa_card_top">
+                            <div>
+                                <a t-att-href="product.website_url" class="afk_pa_card_name" t-out="alert.product_tmpl_id.sudo().with_context(display_default_code=False).display_name"/>
+                                <div class="afk_pa_card_variant small text-muted">
+                                    <t t-if="alert.product_id and alert.product_id.product_template_attribute_value_ids" t-out="alert.product_id.product_template_attribute_value_ids._get_combination_name()"/>
+                                    <t t-elif="not alert.product_id and len(alert.product_tmpl_id.product_variant_ids) &gt; 1">Any variant</t>
+                                </div>
+                            </div>
+                            <div class="afk_pa_badges">
+                                <span t-if="alert.alert_type == 'price_drop'" class="afk_pa_badge afk_pa_badge_price"><i class="oi" data-icon="sell" aria-hidden="true"/> Price drop</span>
+                                <span t-else="" class="afk_pa_badge afk_pa_badge_stock"><i class="oi" data-icon="inventory_2" aria-hidden="true"/> Back in stock</span>
+                                <span t-if="alert.target_reached" class="afk_pa_badge afk_pa_badge_reached">Target reached</span>
+                                <span t-if="alert.state == 'active'" class="afk_pa_status afk_pa_status_on">Active</span>
+                                <span t-elif="alert.state == 'paused'" class="afk_pa_status">Paused</span>
+                                <span t-elif="alert.state == 'done'" class="afk_pa_status afk_pa_status_done">Notified</span>
+                            </div>
+                        </div>
+                        <dl class="afk_pa_facts">
+                            <div><dt>Current price</dt>
+                                <dd><strong t-if="price" t-out="price" t-options="{'widget': 'monetary', 'display_currency': currency}"/><span t-else="">–</span></dd></div>
+                            <div t-if="alert.alert_type == 'price_drop'"><dt>When subscribed</dt>
+                                <dd t-out="alert.subscription_price" t-options="{'widget': 'monetary', 'display_currency': alert.currency_id}"/></div>
+                            <div t-if="alert.alert_type == 'price_drop'"><dt>Target price</dt>
+                                <dd><t t-if="alert.target_price" t-out="alert.target_price" t-options="{'widget': 'monetary', 'display_currency': alert.currency_id}"/><span t-else="" class="text-muted">Any drop</span></dd></div>
+                            <div><dt>Availability</dt>
+                                <dd><span t-if="not sellable" class="text-muted">Not available online</span>
+                                    <span t-elif="available" class="afk_pa_in">In stock</span>
+                                    <span t-else="" class="afk_pa_out">Out of stock</span></dd></div>
+                            <div><dt>Since</dt><dd t-out="alert.create_date" t-options="{'widget': 'date'}"/></div>
+                        </dl>
+
+                        <div class="afk_pa_card_actions">
+                            <form t-if="alert.alert_type == 'price_drop' and alert.state != 'done'" t-att-action="action_url" method="post" class="afk_pa_target_form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="action" value="target"/>
+                                <input type="hidden" name="alert_id" t-att-value="alert.id"/>
+                                <input type="hidden" name="filter" t-att-value="afk_filter or 'all'"/>
+                                <label class="visually-hidden" t-attf-for="afk_pa_target_#{alert.id}">Target price</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" step="any" min="0" class="form-control" name="target_price" t-attf-id="afk_pa_target_#{alert.id}"
+                                           t-att-value="alert.target_price or ''" placeholder="Target price" inputmode="decimal"/>
+                                    <span class="input-group-text" t-out="alert.currency_id.symbol"/>
+                                    <button type="submit" class="btn btn-outline-primary">Save</button>
+                                </div>
+                            </form>
+                            <div class="afk_pa_card_buttons">
+                                <button t-if="sellable and available" type="button" class="btn btn-primary btn-sm afk_pa_add_cart"
+                                        t-att-data-product-template-id="alert.product_tmpl_id.id"
+                                        t-att-data-product-id="alert.product_id.id or (alert.product_tmpl_id.product_variant_id.id if len(alert.product_tmpl_id.product_variant_ids) == 1 else '')"
+                                        t-att-data-product-url="product.website_url">
+                                    <i class="oi me-1" data-icon="shopping_cart" aria-hidden="true"/>Add to cart
+                                </button>
+                                <a t-att-href="product.website_url" class="btn btn-outline-secondary btn-sm">View product</a>
+                                <form t-att-action="action_url" method="post" class="d-inline">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="alert_id" t-att-value="alert.id"/>
+                                    <input type="hidden" name="filter" t-att-value="afk_filter or 'all'"/>
+                                    <button t-if="alert.state == 'active'" type="submit" name="action" value="pause" class="btn btn-link btn-sm">Disable</button>
+                                    <button t-elif="alert.state == 'paused'" type="submit" name="action" value="resume" class="btn btn-link btn-sm">Enable</button>
+                                    <button t-elif="alert.state == 'done'" type="submit" name="action" value="resume" class="btn btn-link btn-sm">Notify me again</button>
+                                    <button t-if="alert.alert_type == 'price_drop' and alert.state != 'done'" type="submit" name="action" value="mode" class="btn btn-link btn-sm">
+                                        <t t-if="alert.delivery_mode == 'digest'">Switch to instant alerts</t>
+                                        <t t-else="">Switch to weekly digest</t>
+                                    </button>
+                                    <button type="submit" name="action" value="remove" class="btn btn-link btn-sm text-danger">Remove</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </t>
+        </div>
+    </template>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <!-- Odoo 20 (Owl 3): template expressions use the explicit "this." prefix -->
+    <t t-name="CustomGroupByItemBits" t-inherit="web.CustomGroupByItem" t-inherit-mode="extension">
+        <xpath expr="//option[@t-foreach='this.props.fields']" position="attributes">
+            <attribute name="t-if">field.type !== 'properties' and !field.isProperty and !this.hidden_fields.includes(field.name)</attribute>
+        </xpath>
+    </t>
+</templates>

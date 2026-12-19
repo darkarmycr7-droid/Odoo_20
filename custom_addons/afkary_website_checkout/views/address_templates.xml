@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="address_form_fields_kuwait" inherit_id="portal.address_form_fields"
+              name="Kuwait address labels">
+        <xpath expr="//label[@for='o_state_id']" position="replace">
+            <label class="col-form-label label-optional" for="o_state_id">Governorate</label>
+        </xpath>
+        <xpath expr="//label[@for='o_city']" position="replace">
+            <label class="col-form-label" for="o_city">Area</label>
+        </xpath>
+        <xpath expr="//label[@for='city_id']" position="replace">
+            <label class="col-form-label" for="city_id">Area</label>
+        </xpath>
+        <xpath expr="//label[@for='o_street']" position="replace">
+            <label class="col-form-label" for="o_street">Block, street, avenue</label>
+        </xpath>
+        <xpath expr="//input[@name='street']" position="attributes">
+            <attribute name="placeholder">e.g. Block 4, Street 12, Avenue 3</attribute>
+        </xpath>
+        <xpath expr="//label[@for='o_street2']" position="replace">
+            <label class="col-form-label label-optional" for="o_street2">House / building, floor, apartment</label>
+        </xpath>
+        <xpath expr="//input[@name='street2']" position="attributes">
+            <attribute name="placeholder">e.g. House 15, or Building 7, Floor 2, Apt 5</attribute>
+        </xpath>
+    </template>
+</odoo>

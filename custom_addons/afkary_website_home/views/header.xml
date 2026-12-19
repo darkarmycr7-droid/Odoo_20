@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Line icons used in the header (24px grid, drawn with currentColor). -->
+    <template id="icon" name="Afkary icon">
+        <svg t-attf-class="afk_icon #{_class or ''}" viewBox="0 0 24 24" width="24" height="24" fill="none"
+             stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <t t-if="name == 'user'"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></t>
+            <t t-elif="name == 'heart'"><path d="M12 20s-7.2-4.4-9.3-8.7C1.2 8.2 3 4.8 6.5 4.8c2.1 0 3.6 1.2 5.5 3.3 1.9-2.1 3.4-3.3 5.5-3.3 3.5 0 5.3 3.4 3.8 6.5C19.2 15.6 12 20 12 20z"/></t>
+            <t t-elif="name == 'cart'"><path d="M2.5 4h2.2l2.5 11.3c.2.8.8 1.2 1.6 1.2h8.6c.7 0 1.3-.4 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></t>
+            <t t-elif="name == 'pin'"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></t>
+            <t t-elif="name == 'chevron_down'"><path d="m6 9 6 6 6-6"/></t>
+            <t t-elif="name == 'menu'"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></t>
+        </svg>
+    </template>
+
+    <!-- Desktop header: built on the "Sales 2" header (keep it selected in Website > Edit > Theme). -->
+    <template id="template_header_sales_two" inherit_id="website.template_header_sales_two" priority="100" name="Afkary header">
+        <!-- Top bar: location | delivery messages | language links -->
+        <xpath expr="//div[hasclass('o_header_sales_two_top')]" position="attributes">
+            <attribute name="class" add="afk_topbar" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_header_sales_two_top')]/ul" position="replace">
+            <ul t-attf-class="#{header_content_width} navbar-nav flex-row align-items-center justify-content-between h-100 px-3 afk_topbar_row">
+                <li class="afk_topbar_loc">
+                    <a href="/delivery" class="d-flex align-items-center gap-1 text-reset text-decoration-none">
+                        <t t-call="afkary_website_home.icon" name="'pin'"/>
+                        <span>Kuwait</span>
+                        <t t-call="afkary_website_home.icon" name="'chevron_down'" _class="'afk_icon_sm'"/>
+                    </a>
+                </li>
+                <t t-call="website.placeholder_header_text_element"
+                    _txt_elt_content.f="sentence"
+                    _div_class.f="d-flex align-items-center mx-auto"
+                    _item_class.f="d-flex align-items-center afk_topbar_text"/>
+                <t t-call="website.placeholder_header_language_selector"
+                    _div_classes.f="d-flex align-items-center h-100"
+                    _btn_class.f="btn btn-sm border-0"/>
+            </ul>
+        </xpath>
+
+        <!-- Middle row: logo, rounded search, icon links with labels -->
+        <xpath expr="//div[hasclass('o_header_hide_on_scroll')]/div[2]" position="replace">
+            <div aria-label="Middle" t-attf-class="#{header_content_width} d-flex align-items-center gap-4 afk_header_middle">
+                <t t-call="website.placeholder_header_brand" _link_class.f="me-2"/>
+                <ul class="navbar-nav flex-grow-1 afk_header_search">
+                    <t t-set="placeholder">Search for home décor, kitchenware, toys and more...</t>
+                    <t t-call="website.placeholder_header_search_box"
+                        _item_class.f="w-100"
+                        _input_classes.f="border-0 bg-transparent"
+                        _form_classes.f="afk_search"
+                        _submit_classes.f="bg-transparent border-0"/>
+                </ul>
+                <ul class="navbar-nav flex-row align-items-center afk_header_icons">
+                    <li groups="base.group_public" class="afk_icon_link">
+                        <a href="/web/login" class="nav-link">
+                            <t t-call="afkary_website_home.icon" name="'user'"/>
+                            <span>Sign In</span>
+                        </a>
+                    </li>
+                    <t t-call="portal.user_dropdown"
+                        _icon="true"
+                        _user_name="true"
+                        _user_name_class.f="afk_user_name"
+                        _item_class.f="dropdown afk_icon_link"
+                        _link_class.f="nav-link"
+                        _no_caret="true"
+                        _dropdown_menu_class.f="dropdown-menu-end"/>
+                    <t t-set="wishcount" t-value="len(env['product.wishlist'].current())"/>
+                    <li t-attf-class="o_wsale_my_wish afk_icon_link #{not website.has_ecommerce_access() and 'd-none'}">
+                        <a href="/shop/wishlist" class="nav-link">
+                            <span class="position-relative d-inline-flex">
+                                <t t-call="afkary_website_home.icon" name="'heart'"/>
+                                <sup t-out="wishcount" t-attf-class="my_wish_quantity o_animate_blink badge afk_badge #{'d-none' if wishcount == 0 else ''}"/>
+                            </span>
+                            <span>Wishlist</span>
+                        </a>
+                    </li>
+                    <t t-set="website_sale_cart_quantity" t-value="(
+                        request.session['website_sale_cart_quantity']
+                        if 'website_sale_cart_quantity' in request.session
+                        else request.cart.cart_quantity
+                    ) or 0"/>
+                    <li t-attf-class="o_wsale_my_cart afk_icon_link #{not website.has_ecommerce_access() and 'd-none'}">
+                        <a href="/shop/cart" class="nav-link" aria-label="eCommerce cart">
+                            <span class="position-relative d-inline-flex">
+                                <t t-call="afkary_website_home.icon" name="'cart'"/>
+                                <sup t-out="website_sale_cart_quantity" t-attf-class="my_cart_quantity badge afk_badge"
+                                     t-att-data-order-id="request.session.get('sale_order_id', None) if website_sale_cart_quantity else None"/>
+                            </span>
+                            <span>Cart</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </xpath>
+
+        <!-- Bottom row: "All Categories" button before the menu -->
+        <xpath expr="//div[@id='o_main_nav']/div[hasclass('o_border_contrast')]" position="attributes">
+            <attribute name="class" add="afk_header_bottom" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='o_main_nav']/div[hasclass('o_border_contrast')]/div" position="attributes">
+            <attribute name="t-attf-class">#{header_content_width} d-flex align-items-center gap-4</attribute>
+        </xpath>
+        <xpath expr="//div[@id='o_main_nav']/div[hasclass('o_border_contrast')]//t[@t-call='website.navbar_nav']" position="before">
+            <t t-call="afkary_website_home.all_categories"/>
+        </xpath>
+        <xpath expr="//div[@id='o_main_nav']/div[hasclass('o_border_contrast')]//t[@t-call='website.navbar_nav']" position="attributes">
+            <attribute name="_nav_class.f">align-items-center flex-grow-1 justify-content-between py-1 afk_menu</attribute>
+        </xpath>
+    </template>
+
+    <template id="all_categories" name="Afkary: All Categories button">
+        <t t-set="afk_categories" t-value="env['product.public.category'].search(
+            [('parent_id', '=', False)] + website.website_domain(), order='sequence, name')"/>
+        <div class="dropdown afk_allcat">
+            <button type="button" class="btn afk_allcat_btn d-flex align-items-center gap-2"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                <t t-call="afkary_website_home.icon" name="'menu'"/>
+                <span>All Categories</span>
+                <t t-call="afkary_website_home.icon" name="'chevron_down'" _class="'afk_icon_sm'"/>
+            </button>
+            <div class="dropdown-menu afk_allcat_menu">
+                <t t-foreach="afk_categories" t-as="afk_cat">
+                    <a class="dropdown-item" t-att-href="'/shop/category/%s' % afk_cat.id" t-out="afk_cat.name"/>
+                </t>
+                <div class="dropdown-divider"/>
+                <a class="dropdown-item fw-semibold" href="/shop">Shop all products</a>
+            </div>
+        </div>
+    </template>
+
+    <!-- Mobile header: menu button left, logo centred, wishlist + cart right, search below. -->
+    <template id="template_header_mobile" inherit_id="website.template_header_mobile" priority="100" name="Afkary mobile header">
+        <xpath expr="//div[hasclass('o_main_nav')]" position="before">
+            <div class="afk_m_topbar d-flex align-items-center gap-3">
+                <a href="/delivery" class="d-flex align-items-center gap-1 text-reset text-decoration-none afk_topbar_loc">
+                    <t t-call="afkary_website_home.icon" name="'pin'"/>
+                    <span>Kuwait</span>
+                    <t t-call="afkary_website_home.icon" name="'chevron_down'" _class="'afk_icon_sm'"/>
+                </a>
+                <ul class="list-unstyled m-0 flex-grow-1 afk_topbar_text">
+                    <t t-call="website.placeholder_header_text_element"
+                        _txt_elt_content.f="sentence"
+                        _div_class.f="d-flex align-items-center justify-content-center"/>
+                </ul>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_main_nav')]" position="attributes">
+            <attribute name="class" add="afk_m_nav" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_main_nav')]/button" position="replace">
+            <button class="nav-link btn p-1 o_not_editable afk_m_toggler" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#top_menu_collapse_mobile"
+                    aria-controls="top_menu_collapse_mobile" aria-expanded="false" aria-label="Toggle navigation">
+                <t t-call="afkary_website_home.icon" name="'menu'"/>
+            </button>
+        </xpath>
+        <xpath expr="//ul[hasclass('o_header_mobile_buttons_wrap')]" position="replace">
+            <ul class="o_header_mobile_buttons_wrap navbar-nav d-flex flex-row align-items-center gap-2 mb-0 ms-auto afk_m_icons">
+                <t t-set="wishcount" t-value="len(env['product.wishlist'].current())"/>
+                <li t-attf-class="o_wsale_my_wish #{not website.has_ecommerce_access() and 'd-none'}">
+                    <a href="/shop/wishlist" class="nav-link position-relative p-1" aria-label="Wishlist">
+                        <t t-call="afkary_website_home.icon" name="'heart'"/>
+                        <sup t-out="wishcount" t-attf-class="my_wish_quantity o_animate_blink badge afk_badge #{'d-none' if wishcount == 0 else ''}"/>
+                    </a>
+                </li>
+                <t t-set="website_sale_cart_quantity" t-value="(
+                    request.session['website_sale_cart_quantity']
+                    if 'website_sale_cart_quantity' in request.session
+                    else request.cart.cart_quantity
+                ) or 0"/>
+                <li t-attf-class="o_wsale_my_cart #{not website.has_ecommerce_access() and 'd-none'}">
+                    <a href="/shop/cart" class="nav-link position-relative p-1" aria-label="eCommerce cart">
+                        <t t-call="afkary_website_home.icon" name="'cart'"/>
+                        <sup t-out="website_sale_cart_quantity" class="my_cart_quantity badge afk_badge"
+                             t-att-data-order-id="request.session.get('sale_order_id', None) if website_sale_cart_quantity else None"/>
+                    </a>
+                </li>
+            </ul>
+        </xpath>
+        <xpath expr="//div[@id='top_menu_collapse_mobile']" position="before">
+            <t t-set="_side" t-valuef="offcanvas-start"/>
+            <ul class="navbar-nav w-100 afk_m_search">
+                <t t-set="placeholder">Search for home décor, kitchenware, toys and more...</t>
+                <t t-call="website.placeholder_header_search_box"
+                    _item_class.f="w-100"
+                    _input_classes.f="border-0 bg-transparent"
+                    _form_classes.f="afk_search"
+                    _submit_classes.f="bg-transparent border-0"/>
+            </ul>
+        </xpath>
+    </template>
+
+</odoo>

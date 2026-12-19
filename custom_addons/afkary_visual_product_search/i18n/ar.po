@@ -1,0 +1,2400 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_visual_product_search
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 08:14+0000\n"
+"PO-Revision-Date: 2026-12-17 08:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: afkary_visual_product_search
+#: model:ir.module.module,description:base.module_afkary_visual_product_search
+msgid ""
+"\n"
+"A camera button in the website search bar opens \"Find Products Using an Image\".\n"
+"Customers upload a photo or take one, and get the products of the shop that look\n"
+"like it, with their real prices, stock and cart buttons.\n"
+"\n"
+"* An image model (OpenAI CLIP, run locally with ONNX Runtime) compares the\n"
+"  photo with the indexed images of the published products and says what it\n"
+"  sees (kind of object, colour, material, shape). No AI service is needed and\n"
+"  the photo never leaves the server, unless a cloud provider (Claude) is\n"
+"  switched on for richer descriptions.\n"
+"* Products are kept only when they look like the photo AND are the same kind of\n"
+"  object: unrelated products are never shown to fill the page.\n"
+"* \"Find similar products\" and \"Find the exact product\" modes; words can be\n"
+"  added (\"in black, under 3 KWD\", \"cheaper\", \"same brand\") and results\n"
+"  filtered by category, brand, colour, price, availability and attributes.\n"
+"* Everything shown comes from Odoo at that moment: visibility, pricelist,\n"
+"  currency, taxes, stock, variants. The photo is not stored.\n"
+"* Background indexing follows product changes; settings, index status and\n"
+"  analytics in the Website app.\n"
+"\n"
+"Needs the Python packages numpy and onnxruntime, and the model files (see\n"
+"docs/visual-search/README.md).\n"
+msgstr ""
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "%s products"
+msgstr "%s منتجات"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.index_status
+msgid "(UTC)"
+msgstr "(بتوقيت UTC)"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_res_config_settings__afk_vs_min_score
+#: model:ir.model.fields,help:afkary_visual_product_search.field_website__afk_vs_min_score
+msgid ""
+"0 to 100. Products whose estimated match with the photo is lower are not "
+"shown."
+msgstr "من 0 إلى 100. لا تُعرض المنتجات التي يقل تطابقها التقديري مع الصورة عن هذه القيمة."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_res_config_settings__afk_vs_exact_similarity
+#: model:ir.model.fields,help:afkary_visual_product_search.field_website__afk_vs_exact_similarity
+msgid ""
+"0 to 100. Visual similarity from which a product is presented as the same "
+"product as the photo."
+msgstr "من 0 إلى 100. درجة التشابه البصري التي يُعتبر عندها المنتج هو نفسه الموجود في الصورة."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "1 product"
+msgstr "منتج واحد"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid ""
+"<i class=\"oi\" data-icon=\"close\" aria-hidden=\"true\"/> <span>Remove "
+"image</span>"
+msgstr "<i class=\"oi\" data-icon=\"close\" aria-hidden=\"true\"/> <span>إزالة الصورة</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "<i class=\"oi\" data-icon=\"filter_alt\" aria-hidden=\"true\"/> Filters"
+msgstr "<i class=\"oi\" data-icon=\"filter_alt\" aria-hidden=\"true\"/> التصفية"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid ""
+"<i class=\"oi\" data-icon=\"photo_camera\" aria-hidden=\"true\"/> <span>New "
+"photo</span>"
+msgstr "<i class=\"oi\" data-icon=\"photo_camera\" aria-hidden=\"true\"/> <span>صورة جديدة</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid ""
+"<span class=\"afk_vs_drop_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"photo_camera\"/></span>\n"
+"                        <strong>Take a Photo</strong>\n"
+"                        <span class=\"afk_vs_drop_text\">Use your camera to photograph a product</span>"
+msgstr ""
+"<span class=\"afk_vs_drop_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"photo_camera\"/></span>\n"
+"                        <strong>التقط صورة</strong>\n"
+"                        <span class=\"afk_vs_drop_text\">استخدم الكاميرا لتصوير المنتج</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid ""
+"<span class=\"afk_vs_drop_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"upload\"/></span>\n"
+"                        <strong>Upload Image</strong>\n"
+"                        <span class=\"afk_vs_drop_text d-none d-md-block\">Drag and drop a photo here, or click to browse</span>\n"
+"                        <span class=\"afk_vs_drop_text d-md-none\">Choose a photo from your device</span>"
+msgstr ""
+"<span class=\"afk_vs_drop_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"upload\"/></span>\n"
+"                        <strong>رفع صورة</strong>\n"
+"                        <span class=\"afk_vs_drop_text d-none d-md-block\">اسحب الصورة وأفلتها هنا، أو انقر للاختيار</span>\n"
+"                        <span class=\"afk_vs_drop_text d-md-none\">اختر صورة من جهازك</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid ""
+"<span class=\"afk_vs_submit_idle\"><i class=\"oi\" data-icon=\"search\" aria-hidden=\"true\"/> Search</span>\n"
+"                    <span class=\"afk_vs_submit_busy\"><span class=\"spinner-border spinner-border-sm\" aria-hidden=\"true\"/> Analysing your photo…</span>"
+msgstr ""
+"<span class=\"afk_vs_submit_idle\"><i class=\"oi\" data-icon=\"search\" aria-hidden=\"true\"/> بحث</span>\n"
+"                    <span class=\"afk_vs_submit_busy\"><span class=\"spinner-border spinner-border-sm\" aria-hidden=\"true\"/> جارٍ تحليل صورتك…</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "<span>Add details (optional)</span>"
+msgstr "<span>أضف تفاصيل (اختياري)</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "<span>Exact product</span>"
+msgstr "<span>المنتج نفسه</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "<span>Find similar products</span>"
+msgstr "<span>ابحث عن منتجات مشابهة</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "<span>Find the exact product</span>"
+msgstr "<span>ابحث عن المنتج نفسه</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "<span>Similar products</span>"
+msgstr "<span>منتجات مشابهة</span>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.index_status
+msgid "<strong>The image model cannot be used on this server.</strong>"
+msgstr "<strong>لا يمكن استخدام نموذج الصور على هذا الخادم.</strong>"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "AI Provider"
+msgstr "مزوّد الذكاء الاصطناعي"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "API key"
+msgstr "مفتاح API"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_search
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Add to Cart"
+msgstr "أضف إلى السلة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__cart_count
+msgid "Added to Cart"
+msgstr "أُضيف إلى السلة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_event__type__cart
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_search
+msgid "Added to cart"
+msgstr "أُضيف إلى السلة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_index_status
+msgid "Afk Vs Index Status"
+msgstr ""
+
+#. module: afkary_visual_product_search
+#: model:ir.module.module,shortdesc:base.module_afkary_visual_product_search
+msgid "Afkary Visual Product Search"
+msgstr "أفكاري: البحث عن المنتجات بالصورة"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/website.py:0
+msgid "Allow at least one visual search per visitor."
+msgstr "اسمح ببحث واحد بالصورة على الأقل لكل زائر."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.constraint,message:afkary_visual_product_search.constraint_afkary_visual_index_source_unique
+msgid "An image is indexed once."
+msgstr "تُفهرس الصورة مرة واحدة."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__analysis
+msgid "Analysis"
+msgstr "التحليل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__armchair
+msgid "Armchair"
+msgstr "كرسي بذراعين"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__attempts
+msgid "Attempts"
+msgstr "المحاولات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_afkary_visual_index__ptav_ids
+msgid "Attribute values the image is attached to (product gallery)"
+msgstr "قيم الخصائص المرتبطة بالصورة (معرض المنتج)"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__baby
+msgid "Baby"
+msgstr "رضيع"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__backpack
+msgid "Backpack"
+msgstr "حقيبة ظهر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__bamboo
+msgid "Bamboo"
+msgstr "خيزران"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__basket
+msgid "Basket"
+msgstr "سلة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Batch size"
+msgstr "حجم الدفعة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__bed
+msgid "Bed"
+msgstr "سرير"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__bedding
+msgid "Bedding"
+msgstr "مفارش السرير"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__beige
+msgid "Beige"
+msgstr "بيج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__top_score
+msgid "Best Match Score"
+msgstr "أفضل درجة تطابق"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__bicycle
+msgid "Bicycle"
+msgstr "دراجة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__trash_bin
+msgid "Bin"
+msgstr "سلة مهملات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__bird
+msgid "Bird"
+msgstr "طائر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__black
+msgid "Black"
+msgstr "أسود"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__throw
+msgid "Blanket"
+msgstr "بطانية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__blue
+msgid "Blue"
+msgstr "أزرق"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__board_game
+msgid "Board game"
+msgstr "لعبة لوحية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__book
+msgid "Book"
+msgstr "كتاب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__bottle
+msgid "Bottle"
+msgstr "زجاجة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__bowl
+msgid "Bowl"
+msgstr "وعاء"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Brand"
+msgstr "العلامة التجارية"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+msgid "Brand or logo"
+msgstr "علامة تجارية أو شعار"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__brass
+msgid "Brass"
+msgstr "نحاس"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__brown
+msgid "Brown"
+msgstr "بني"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__building
+msgid "Building"
+msgstr "مبنى"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__res_config_settings__afk_vs_model__clip-vit-base-patch32
+msgid "CLIP ViT-B/32 (OpenAI, local)"
+msgstr ""
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cabinet
+msgid "Cabinet"
+msgstr "خزانة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cable
+msgid "Cable"
+msgstr "كابل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cable_box
+msgid "Cable box"
+msgstr "صندوق كابلات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__source__camera
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "Camera"
+msgstr "الكاميرا"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_camera
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_camera
+msgid "Camera Search"
+msgstr "البحث بالكاميرا"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__candidates
+msgid "Candidates"
+msgstr "المرشحون"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__candle
+msgid "Candle"
+msgstr "شمعة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__car
+msgid "Car"
+msgstr "سيارة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cat
+msgid "Cat"
+msgstr "قطة"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__category_id
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__ceiling_lamp
+msgid "Ceiling lamp"
+msgstr "مصباح سقف"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__ceramic
+msgid "Ceramic"
+msgstr "سيراميك"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__chair
+msgid "Chair"
+msgstr "كرسي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__chandelier
+msgid "Chandelier"
+msgstr "ثريا"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__checksum
+msgid "Checksum"
+msgstr "المجموع الاختباري"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__drawers
+msgid "Chest of drawers"
+msgstr "خزانة أدراج"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Choose options"
+msgstr "اختر الخيارات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__clear
+msgid "Clear"
+msgstr "شفاف"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__client_hash
+msgid "Client Hash"
+msgstr "بصمة العميل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__clock
+msgid "Clock"
+msgstr "ساعة حائط"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Close filters"
+msgstr "إغلاق التصفية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__category_id
+msgid "Closest Category"
+msgstr "أقرب فئة"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+msgid "Closest category"
+msgstr "أقرب فئة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__clothing
+msgid "Clothing"
+msgstr "ملابس"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__dallah
+msgid "Coffee pot (dallah)"
+msgstr "دلة قهوة"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__color
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_label__kind__color
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "Colour"
+msgstr "اللون"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__color
+msgid "Colour seen"
+msgstr "اللون الظاهر"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid ""
+"Compares photos and recognises objects on this server, without any AI "
+"service"
+msgstr "يقارن الصور ويتعرّف على الأشياء على هذا الخادم دون أي خدمة ذكاء اصطناعي خارجية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__conversion_rate
+msgid "Conversion Rate"
+msgstr "معدل التحويل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cookware
+msgid "Cookware"
+msgstr "أواني الطبخ"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cosmetics
+msgid "Cosmetics"
+msgstr "مستحضرات تجميل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__cream
+msgid "Cream"
+msgstr "كريمي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__create_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__create_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__create_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__create_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__create_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__create_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__create_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__create_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cup
+msgid "Cup"
+msgstr "كوب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cushion
+msgid "Cushion"
+msgstr "وسادة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__message
+msgid "Customer's words"
+msgstr "كلمات العميل"
+
+#. module: afkary_visual_product_search
+#: model:ir.module.module,summary:base.module_afkary_visual_product_search
+msgid ""
+"Customers find products with a photo: upload or camera, real products, "
+"prices and stock"
+msgstr "يجد العملاء المنتجات بصورة: رفع أو كاميرا، منتجات وأسعار ومخزون حقيقية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__cutlery
+msgid "Cutlery"
+msgstr "أدوات المائدة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__product_type_text
+msgid "Described as"
+msgstr "الوصف"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__desk
+msgid "Desk"
+msgstr "مكتب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__desk_lamp
+msgid "Desk lamp"
+msgstr "مصباح مكتب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__desk_organizer
+msgid "Desk organiser"
+msgstr "منظم مكتب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__diffuser
+msgid "Diffuser"
+msgstr "معطّر فواح"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_engine__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_provider__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_product_image__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_product_product__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_product_template__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__document
+msgid "Document"
+msgstr "مستند"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__dog
+msgid "Dog"
+msgstr "كلب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__drawer_organizer
+msgid "Drawer organiser"
+msgstr "منظم أدراج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__dried_flowers
+msgid "Dried flowers"
+msgstr "زهور مجففة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__duration_ms
+msgid "Duration (ms)"
+msgstr "المدة (ملي ثانية)"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.actions.act_window,help:afkary_visual_product_search.afkary_visual_search_action
+msgid ""
+"Each photo search is recorded here without the photo and without the customer's identity.\n"
+"           Records are deleted after a year."
+msgstr ""
+"يُسجَّل هنا كل بحث بالصورة دون الصورة ودون هوية العميل.\n"
+"           تُحذف السجلات بعد سنة."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__embedding
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__embedding
+msgid "Embedding"
+msgstr "التمثيل المتجهي"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/res_config_settings.py:0
+msgid "Enter the API key and save the settings first."
+msgstr "أدخل مفتاح API واحفظ الإعدادات أولاً."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__error
+msgid "Error"
+msgstr "الخطأ"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid ""
+"Estimated visual match: how much the product looks like your photo. It is "
+"not a guarantee that it is the same product."
+msgstr "تطابق بصري تقديري: مدى تشابه المنتج مع صورتك. ولا يضمن أنه المنتج نفسه."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__event_ids
+msgid "Event"
+msgstr "الحدث"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid ""
+"Every product image will be analysed again in the background. Continue?"
+msgstr "ستُحلَّل جميع صور المنتجات من جديد في الخلفية. هل تريد المتابعة؟"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_exact_similarity
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_exact_similarity
+msgid "Exact Match Similarity"
+msgstr "تشابه التطابق التام"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__exact_count
+msgid "Exact Matches"
+msgstr "التطابقات التامة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "Exact match found"
+msgstr "وُجد تطابق تام"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Exact match similarity (50-100)"
+msgstr "تشابه التطابق التام (50-100)"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__mode__exact
+msgid "Exact product"
+msgstr "المنتج نفسه"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__fabric
+msgid "Fabric"
+msgstr "قماش"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_index__state__failed
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_index_view_search
+msgid "Failed"
+msgstr "فشل"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Filters"
+msgstr "التصفية"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Find Products Using an Image"
+msgstr "ابحث عن المنتجات باستخدام صورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__floor_lamp
+msgid "Floor lamp"
+msgstr "مصباح أرضي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__floor_mat
+msgid "Floor mat"
+msgstr "سجادة أرضية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__folder
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Folder"
+msgstr "ملف أوراق"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_res_config_settings__afk_vs_model_folder
+msgid ""
+"Folder holding one sub-folder per model. Empty: ~/odoo20/ai_models of the "
+"user running Odoo."
+msgstr "المجلد الذي يحوي مجلداً فرعياً لكل نموذج. فارغ: ‎~/odoo20/ai_models للمستخدم الذي يشغّل أودو."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__food
+msgid "Food"
+msgstr "طعام"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__fruit
+msgid "Fruit"
+msgstr "فاكهة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_index__source_model__product_image
+msgid "Gallery image"
+msgstr "صورة المعرض"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__gift_bag
+msgid "Gift bag"
+msgstr "كيس هدايا"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__gift_box
+msgid "Gift box"
+msgstr "علبة هدايا"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__glass
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__drinking_glass
+msgid "Glass"
+msgstr "زجاج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__glasses
+msgid "Glasses"
+msgstr "نظارات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__gold
+msgid "Gold"
+msgstr "ذهبي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__green
+msgid "Green"
+msgstr "أخضر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__grey
+msgid "Grey"
+msgstr "رمادي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__handbag
+msgid "Handbag"
+msgstr "حقيبة يد"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__headphones
+msgid "Headphones"
+msgstr "سماعات رأس"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__highlighter
+msgid "Highlighter"
+msgstr "قلم تحديد"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "How close a product must look to the photo"
+msgstr "مدى التشابه المطلوب بين المنتج والصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_engine__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_provider__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_product_image__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_product_product__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_product_template__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__image_512
+msgid "Image"
+msgstr "الصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_model
+msgid "Image Embedding Model"
+msgstr "نموذج تمثيل الصور"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Image Model"
+msgstr "نموذج الصور"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__source_model
+msgid "Image Source"
+msgstr "مصدر الصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_upload
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_upload
+msgid "Image Upload"
+msgstr "رفع الصور"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_res_config_settings__afk_vs_batch_size
+msgid "Images read by the model at once in the background job, then saved."
+msgstr "عدد الصور التي يقرؤها النموذج دفعة واحدة في مهمة الخلفية قبل الحفظ."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "In stock only ("
+msgstr "المتوفر فقط ("
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_index_view_list
+msgid "Index again"
+msgstr "فهرسة مجدداً"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Index new images now"
+msgstr "فهرسة الصور الجديدة الآن"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_index__state__indexed
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_index_view_search
+msgid "Indexed"
+msgstr "مفهرسة"
+
+#. module: afkary_visual_product_search
+#: model:ir.actions.act_window,name:afkary_visual_product_search.afkary_visual_index_action
+#: model:ir.ui.menu,name:afkary_visual_product_search.menu_afkary_visual_index
+msgid "Indexed Images"
+msgstr "الصور المفهرسة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__indexed_on
+msgid "Indexed On"
+msgstr "تاريخ الفهرسة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Indexed images"
+msgstr "الصور المفهرسة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_batch_size
+msgid "Indexing Batch Size"
+msgstr "حجم دفعة الفهرسة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "JPG, PNG or WEBP, up to"
+msgstr "JPG أو PNG أو WEBP، حتى"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__jar
+msgid "Jar"
+msgstr "برطمان"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__kettle
+msgid "Kettle"
+msgstr "غلاية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__key
+msgid "Key"
+msgstr "المفتاح"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__keyboard
+msgid "Keyboard"
+msgstr "لوحة مفاتيح"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__product_type
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__product_type
+msgid "Kind of Object"
+msgstr "نوع الشيء"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_label__kind__type
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "Kind of object"
+msgstr "نوع الشيء"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_afkary_visual_search__product_type_text
+msgid "Kind of object named by the AI provider"
+msgstr "نوع الشيء حسب مزوّد الذكاء الاصطناعي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__landscape
+msgid "Landscape"
+msgstr "منظر طبيعي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__lang
+msgid "Language"
+msgstr "اللغة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__lantern
+msgid "Lantern"
+msgstr "فانوس"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__laptop
+msgid "Laptop"
+msgstr "حاسوب محمول"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_overview__period__30
+msgid "Last 30 days"
+msgstr "آخر 30 يوماً"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_overview__period__365
+msgid "Last 365 days"
+msgstr "آخر 365 يوماً"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_overview__period__7
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_overview__period__90
+msgid "Last 90 days"
+msgstr "آخر 90 يوماً"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__write_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__write_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__write_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__write_uid
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__write_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__write_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_label__write_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__write_date
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.index_status
+msgid "Last indexing run:"
+msgstr "آخر تشغيل للفهرسة:"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__laundry_basket
+msgid "Laundry basket"
+msgstr "سلة غسيل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__leather
+msgid "Leather"
+msgstr "جلد"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid ""
+"Let customers find products with a photo, from the camera button of the "
+"search bar"
+msgstr "دع العملاء يجدون المنتجات بصورة، من زر الكاميرا في شريط البحث"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Load More"
+msgstr "عرض المزيد"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_provider.py:0
+msgid "Local image model only (free, private)"
+msgstr "نموذج الصور المحلي فقط (مجاني وخاص)"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__provider__local
+msgid "Local model"
+msgstr "النموذج المحلي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__provider__cloud_failed
+msgid "Local model (AI provider failed)"
+msgstr "النموذج المحلي (فشل مزوّد الذكاء الاصطناعي)"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_provider.py:0
+msgid "Local model + Claude (Anthropic)"
+msgstr "النموذج المحلي + Claude (Anthropic)"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__provider__cloud
+msgid "Local model and AI provider"
+msgstr "النموذج المحلي ومزوّد الذكاء الاصطناعي"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+msgid "Looks identical"
+msgstr "مطابق تماماً"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+msgid "Looks like"
+msgstr "يبدو مثل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__lunchbox
+msgid "Lunchbox"
+msgstr "علبة غداء"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "MB"
+msgstr "ميجابايت"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+msgid "Main colour"
+msgstr "اللون الرئيسي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_index__source_model__product_template
+msgid "Main image"
+msgstr "الصورة الرئيسية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__marble
+msgid "Marble"
+msgstr "رخام"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__marker
+msgid "Marker"
+msgstr "قلم ماركر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__score
+msgid "Match Score"
+msgstr "درجة التطابق"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Matching"
+msgstr "المطابقة"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__material
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_label__kind__material
+msgid "Material"
+msgstr "الخامة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_max_upload_mb
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_max_upload_mb
+msgid "Maximum Photo Size (MB)"
+msgstr "أقصى حجم للصورة (ميجابايت)"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_max_results
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_max_results
+msgid "Maximum Visual Search Results"
+msgstr "أقصى عدد لنتائج البحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Maximum photo size (MB)"
+msgstr "أقصى حجم للصورة (ميجابايت)"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Maximum price"
+msgstr "أعلى سعر"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Maximum results"
+msgstr "أقصى عدد للنتائج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__metal
+msgid "Metal"
+msgstr "معدن"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_min_score
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_min_score
+msgid "Minimum Match Score"
+msgstr "أدنى درجة تطابق"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Minimum match score (0-100)"
+msgstr "أدنى درجة تطابق (0-100)"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Minimum price"
+msgstr "أدنى سعر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__mirror
+msgid "Mirror"
+msgstr "مرآة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__mode
+msgid "Mode"
+msgstr "الوضع"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__model
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Model"
+msgstr "النموذج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_model_folder
+msgid "Model Folder"
+msgstr "مجلد النموذج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__monitor
+msgid "Monitor"
+msgstr "شاشة"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_search.py:0
+msgid "Most added to cart"
+msgstr "الأكثر إضافة إلى السلة"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_search.py:0
+msgid "Most identified kinds of objects"
+msgstr "أكثر أنواع الأشياء التي تم التعرف عليها"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_search.py:0
+msgid "Most opened products"
+msgstr "أكثر المنتجات فتحاً"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_search.py:0
+msgid "Most searched categories"
+msgstr "أكثر الفئات بحثاً"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__mug
+msgid "Mug"
+msgstr "كوب قهوة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__name_embedding
+msgid "Name Embedding"
+msgstr "تمثيل الاسم"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_afkary_visual_index__signature
+msgid "Name and categories of the product when it was indexed"
+msgstr "اسم المنتج وفئاته وقت الفهرسة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__natural
+msgid "Natural"
+msgstr "طبيعي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__navy
+msgid "Navy"
+msgstr "كحلي"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/res_config_settings.py:0
+msgid "New and changed product images will be indexed in a moment."
+msgstr "ستُفهرس صور المنتجات الجديدة والمعدّلة خلال لحظات."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__no_match
+msgid "No Match"
+msgstr "بلا تطابق"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.actions.act_window,help:afkary_visual_product_search.afkary_visual_index_action
+msgid "No image indexed yet"
+msgstr "لم تُفهرس أي صورة بعد"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "No match"
+msgstr "بلا تطابق"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_afkary_visual_search__no_match
+msgid "No product looked enough like the photo"
+msgstr "لم يشبه أي منتج الصورة بما يكفي"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "No product matches these filters. Try removing some of them."
+msgstr "لا يوجد منتج يطابق هذه التصفية. جرّب إزالة بعضها."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "No similar product is available %s. Here are the closest ones."
+msgstr "لا يتوفر منتج مشابه %s. إليك الأقرب."
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.actions.act_window,help:afkary_visual_product_search.afkary_visual_search_action
+msgid "No visual search yet"
+msgstr "لا يوجد بحث بالصورة بعد"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__unrelated
+msgid "Not a Product"
+msgstr "ليس منتجاً"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__notebook
+msgid "Notebook"
+msgstr "دفتر"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.overview_tables
+msgid "Nothing yet"
+msgstr "لا شيء بعد"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__office_chair
+msgid "Office chair"
+msgstr "كرسي مكتب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__olive
+msgid "Olive"
+msgstr "زيتي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_event__type__view
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_search
+msgid "Opened"
+msgstr "فُتح"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid ""
+"Optional. Describes photos in more detail (brands, text). The provider "
+"receives the customer's photo; products and prices always come from Odoo."
+msgstr "اختياري. يصف الصور بتفصيل أكبر (العلامات التجارية، النصوص). يستلم المزوّد صورة العميل؛ أما المنتجات والأسعار فتأتي دائماً من أودو."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__orange
+msgid "Orange"
+msgstr "برتقالي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__order_id
+msgid "Order"
+msgstr "الطلب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__order_state
+msgid "Order Status"
+msgstr "حالة الطلب"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_search
+msgid "Ordered"
+msgstr "طُلب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__order_count
+msgid "Orders with a visually found product"
+msgstr "طلبات تتضمن منتجاً وُجد بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.ui.menu,name:afkary_visual_product_search.menu_afkary_visual_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__painting
+msgid "Painting"
+msgstr "لوحة فنية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__paper
+msgid "Paper"
+msgstr "ورق"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__partition
+msgid "Partition screen"
+msgstr "حاجز فاصل"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__pen
+msgid "Pen"
+msgstr "قلم"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__pencil
+msgid "Pencil"
+msgstr "قلم رصاص"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__perfume
+msgid "Perfume"
+msgstr "عطر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__period
+msgid "Period"
+msgstr "الفترة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__person
+msgid "Person"
+msgstr "شخص"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__phone
+msgid "Phone"
+msgstr "هاتف"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__quality
+msgid "Photo Quality Issues"
+msgstr "مشاكل جودة الصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_res_config_settings__afk_vs_rate_limit
+#: model:ir.model.fields,help:afkary_visual_product_search.field_website__afk_vs_rate_limit
+msgid ""
+"Photo searches allowed per visitor in 10 minutes. Protects the server "
+"against abuse."
+msgstr "عدد عمليات البحث بالصورة المسموح بها لكل زائر خلال 10 دقائق. يحمي الخادم من إساءة الاستخدام."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__camera_count
+msgid "Photos taken with the camera"
+msgstr "صور ملتقطة بالكاميرا"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__frame
+msgid "Picture frame"
+msgstr "إطار صورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__pink
+msgid "Pink"
+msgstr "وردي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__plant
+msgid "Plant"
+msgstr "نبتة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__plastic
+msgid "Plastic"
+msgstr "بلاستيك"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__plate
+msgid "Plate"
+msgstr "طبق"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "Please choose a photo first."
+msgstr "يرجى اختيار صورة أولاً."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Price"
+msgstr "السعر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_product_template
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__product_tmpl_id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_index_view_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_product_image
+msgid "Product Image"
+msgstr "صورة المنتج"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Product Image Index"
+msgstr "فهرس صور المنتجات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_product_product
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: afkary_visual_product_search
+#: model:ir.ui.menu,name:afkary_visual_product_search.menu_afkary_visual_event
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__result_count
+msgid "Products Found"
+msgstr "المنتجات التي وُجدت"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__view_count
+msgid "Products Opened"
+msgstr "المنتجات المفتوحة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Products Similar to Your Image"
+msgstr "منتجات مشابهة لصورتك"
+
+#. module: afkary_visual_product_search
+#: model:ir.actions.act_window,name:afkary_visual_product_search.afkary_visual_event_action
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_pivot
+msgid "Products from Visual Search"
+msgstr "منتجات من البحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__view_count
+msgid "Products opened"
+msgstr "المنتجات المفتوحة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Provider"
+msgstr "المزوّد"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__ptav_ids
+msgid "Ptav"
+msgstr ""
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__website_published
+msgid "Published"
+msgstr "منشور"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid ""
+"Published product images are compared with the customer's photo. The index "
+"follows product changes by itself."
+msgstr "تُقارن صور المنتجات المنشورة بصورة العميل. ويتابع الفهرس تغييرات المنتجات تلقائياً."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__purple
+msgid "Purple"
+msgstr "بنفسجي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Rebuild the index"
+msgstr "إعادة بناء الفهرس"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__provider
+msgid "Recognised by"
+msgstr "تم التعرف بواسطة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__red
+msgid "Red"
+msgstr "أحمر"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Refine"
+msgstr "تحسين"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Refine with words"
+msgstr "حسّن النتائج بالكلمات"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Refine: in black, under 10 KWD, cheaper, same brand…"
+msgstr "حسّن: باللون الأسود، أقل من 10 د.ك، أرخص، نفس العلامة…"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__rug
+msgid "Rug"
+msgstr "سجادة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_overview_view_form
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__scissors
+msgid "Scissors"
+msgstr "مقص"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__screenshot
+msgid "Screenshot"
+msgstr "لقطة شاشة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__search_id
+msgid "Search"
+msgstr "بحث"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.search_box_camera
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Search by photo"
+msgstr "البحث بالصورة"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid ""
+"Search by photo is not available at the moment. Please use the search bar."
+msgstr "البحث بالصورة غير متاح حالياً. يرجى استخدام شريط البحث."
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Search mode"
+msgstr "وضع البحث"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Search our catalogue with words"
+msgstr "ابحث في منتجاتنا بالكلمات"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_search.py:0
+msgid "Searched but not found (missing products?)"
+msgstr "بُحث عنها ولم توجد (منتجات ناقصة؟)"
+
+#. module: afkary_visual_product_search
+#: model:ir.ui.menu,name:afkary_visual_product_search.menu_afkary_visual_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_overview_view_form
+msgid "Searches"
+msgstr "عمليات البحث"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Searches per visitor in 10 minutes"
+msgstr "عمليات البحث لكل زائر خلال 10 دقائق"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__exact_count
+msgid "Searches with an exact match"
+msgstr "عمليات بحث بتطابق تام"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__no_match_count
+msgid "Searches with no match"
+msgstr "عمليات بحث بلا تطابق"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__tray
+msgid "Serving tray"
+msgstr "صينية تقديم"
+
+#. module: afkary_visual_product_search
+#: model:ir.actions.act_window,name:afkary_visual_product_search.afkary_visual_settings_action
+#: model:ir.ui.menu,name:afkary_visual_product_search.menu_afkary_visual_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_label__kind__style
+msgid "Shape and design"
+msgstr "الشكل والتصميم"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__shelf
+msgid "Shelf"
+msgstr "رف"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__shoe
+msgid "Shoes"
+msgstr "أحذية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_label__kind__category
+msgid "Shop category"
+msgstr "فئة المتجر"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Show results"
+msgstr "عرض النتائج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__signature
+msgid "Signature"
+msgstr "البصمة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__silver
+msgid "Silver"
+msgstr "فضي"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+msgid "Similar"
+msgstr "مشابه"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__mode__similar
+msgid "Similar products"
+msgstr "منتجات مشابهة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__soap_dispenser
+msgid "Soap dispenser"
+msgstr "موزع صابون"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__sofa
+msgid "Sofa"
+msgstr "كنبة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__soft_toy
+msgid "Soft toy"
+msgstr "دمية محشوة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__software_box
+msgid "Software"
+msgstr "برمجيات"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "Something went wrong while reading your photo. Please try again."
+msgstr "حدث خطأ أثناء قراءة صورتك. يرجى المحاولة مرة أخرى."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__source_id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__stapler
+msgid "Stapler"
+msgstr "دباسة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_index_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__stoneware
+msgid "Stoneware"
+msgstr "فخار حجري"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__stool
+msgid "Stool"
+msgstr "مقعد"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__storage_box
+msgid "Storage box"
+msgstr "صندوق تخزين"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__table
+msgid "Table"
+msgstr "طاولة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "Take the photo"
+msgstr "التقط الصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__teapot
+msgid "Teapot"
+msgstr "إبريق شاي"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Test the connection"
+msgstr "اختبار الاتصال"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/res_config_settings.py:0
+msgid "The AI provider answered correctly."
+msgstr "أجاب مزوّد الذكاء الاصطناعي بشكل صحيح."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/res_config_settings.py:0
+msgid "The AI provider did not answer: %s"
+msgstr "لم يُجب مزوّد الذكاء الاصطناعي: %s"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/res_config_settings.py:0
+msgid ""
+"The image index is being rebuilt in the background. Customers keep using the"
+" current one meanwhile."
+msgstr "يُعاد بناء فهرس الصور في الخلفية. ويستمر العملاء في استخدام الفهرس الحالي خلال ذلك."
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.actions.act_window,help:afkary_visual_product_search.afkary_visual_index_action
+msgid ""
+"The images of published products appear here once the background job has "
+"analysed them."
+msgstr "تظهر هنا صور المنتجات المنشورة بعد أن تحللها مهمة الخلفية."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/res_config_settings.py:0
+msgid "The indexing batch size must be between 1 and 128."
+msgstr "يجب أن يكون حجم دفعة الفهرسة بين 1 و128."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_res_config_settings__afk_vs_provider
+#: model:ir.model.fields,help:afkary_visual_product_search.field_website__afk_vs_provider
+msgid ""
+"The local model always compares the photo with the product images. A cloud "
+"provider can describe the photo better (brand, text, details), but receives "
+"the customer's photo."
+msgstr "يقارن النموذج المحلي الصورة دائماً بصور المنتجات. ويمكن لمزوّد سحابي وصف الصورة بشكل أفضل (العلامة التجارية، النصوص، التفاصيل)، لكنه يستلم صورة العميل."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/website.py:0
+msgid "The maximum number of visual search results must be between 8 and 96."
+msgstr "يجب أن يكون أقصى عدد لنتائج البحث بالصورة بين 8 و96."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/website.py:0
+msgid "The maximum photo size must be between 1 and 20 MB."
+msgstr "يجب أن يكون أقصى حجم للصورة بين 1 و20 ميجابايت."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/website.py:0
+msgid ""
+"The minimum match score must be between 0 and 100, the exact match "
+"similarity between 50 and 100."
+msgstr "يجب أن تكون أدنى درجة تطابق بين 0 و100، وتشابه التطابق التام بين 50 و100."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_afkary_visual_search__unrelated
+msgid "The photo shows a person, an animal, a landscape..."
+msgstr "الصورة تُظهر شخصاً أو حيواناً أو منظراً طبيعياً..."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_afkary_visual_index__product_id
+msgid "The variant this image shows, when it is the image of one variant"
+msgstr "المتغير الذي تعرضه هذه الصورة، إن كانت صورة متغير واحد"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "This file is not a photo. Please try again."
+msgstr "هذا الملف ليس صورة. يرجى المحاولة مرة أخرى."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "This file type is not supported. Please use a JPG, PNG or WEBP photo."
+msgstr "نوع الملف غير مدعوم. يرجى استخدام صورة JPG أو PNG أو WEBP."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid ""
+"This photo could not be read. It may be damaged; please try another one."
+msgstr "تعذّرت قراءة هذه الصورة. قد تكون تالفة؛ يرجى تجربة صورة أخرى."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "This photo doesn't seem to show a product we sell."
+msgstr "يبدو أن هذه الصورة لا تُظهر منتجاً نبيعه."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "This photo is too large to process. Please use a smaller photo."
+msgstr "هذه الصورة كبيرة جداً للمعالجة. يرجى استخدام صورة أصغر."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid "This photo is too large. Please use a photo smaller than %s MB."
+msgstr "هذه الصورة كبيرة جداً. يرجى استخدام صورة أصغر من %s ميجابايت."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid ""
+"This photo is too small to recognise anything. Please use a larger photo."
+msgstr "هذه الصورة صغيرة جداً للتعرف على أي شيء. يرجى استخدام صورة أكبر."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid ""
+"This search is no longer available. Please search with your photo again."
+msgstr "نتيجة هذا البحث لم تعد متاحة. يرجى البحث بصورتك مرة أخرى."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid ""
+"Tip: a sharp, well-lit photo of the product alone gives the best results."
+msgstr "نصيحة: صورة واضحة وجيدة الإضاءة للمنتج وحده تعطي أفضل النتائج."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__token
+msgid "Token"
+msgstr "الرمز"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__top_html
+msgid "Top Html"
+msgstr ""
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_event_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__towel
+msgid "Towel"
+msgstr "منشفة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__toy
+msgid "Toy"
+msgstr "لعبة"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "Try a normal search:"
+msgstr "جرّب البحث العادي:"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__turquoise
+msgid "Turquoise"
+msgstr "فيروزي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__type
+msgid "Type"
+msgstr "النوع"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__cart_count
+msgid "Units added to cart"
+msgstr "الوحدات المضافة إلى السلة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid ""
+"Upload a photo of the product you're looking for, and we'll find similar "
+"products from our collection."
+msgstr "ارفع صورة المنتج الذي تبحث عنه، وسنجد لك منتجات مشابهة من مجموعتنا."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__source__upload
+msgid "Uploaded photo"
+msgstr "الصورة المرفوعة"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Uploads and Abuse Protection"
+msgstr "الرفع والحماية من إساءة الاستخدام"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_index__product_id
+msgid "Variant"
+msgstr "المتغير"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_index__source_model__product_product
+msgid "Variant image"
+msgstr "صورة المتغير"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__vase
+msgid "Vase"
+msgstr "مزهرية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__vector
+msgid "Vector"
+msgstr "المتجه"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_engine.py:0
+msgid "Very similar"
+msgstr "مشابه جداً"
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/xml/visual_search.xml:0
+msgid "View Product"
+msgstr "عرض المنتج"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_search.py:0
+#: model:ir.actions.act_window,name:afkary_visual_product_search.afkary_visual_overview_action
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_enabled
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_enabled
+#: model:ir.ui.menu,name:afkary_visual_product_search.menu_afkary_visual
+#: model:ir.ui.menu,name:afkary_visual_product_search.menu_afkary_visual_config
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_overview_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Visual Search"
+msgstr "البحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_ai_model
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_ai_model
+msgid "Visual Search AI Model"
+msgstr "نموذج الذكاء الاصطناعي للبحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_provider
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_provider
+msgid "Visual Search AI Provider"
+msgstr "مزوّد الذكاء الاصطناعي للبحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_api_key
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_api_key
+msgid "Visual Search API Key"
+msgstr "مفتاح API للبحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.actions.server,name:afkary_visual_product_search.ir_cron_visual_index_ir_actions_server
+msgid "Visual Search: index product images"
+msgstr "البحث بالصورة: فهرسة صور المنتجات"
+
+#. module: afkary_visual_product_search
+#: model:ir.actions.act_window,name:afkary_visual_product_search.afkary_visual_search_action
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__search_count
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_graph
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_pivot
+msgid "Visual Searches"
+msgstr "عمليات البحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_res_config_settings__afk_vs_rate_limit
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_website__afk_vs_rate_limit
+msgid "Visual Searches per Visitor"
+msgstr "عمليات البحث بالصورة لكل زائر"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_afkary_visual_search
+msgid "Visual search"
+msgstr "البحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_afkary_visual_overview
+msgid "Visual search overview"
+msgstr "نظرة عامة على البحث بالصورة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_afkary_visual_provider
+msgid "Visual search: AI providers"
+msgstr "البحث بالصورة: مزوّدو الذكاء الاصطناعي"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_afkary_visual_event
+msgid "Visual search: product action"
+msgstr "البحث بالصورة: إجراء على منتج"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_afkary_visual_index
+msgid "Visual search: product image index"
+msgstr "البحث بالصورة: فهرس صور المنتجات"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_afkary_visual_label
+msgid "Visual search: recognised words"
+msgstr "البحث بالصورة: الكلمات المعروفة"
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_afkary_visual_engine
+msgid "Visual search: search engine"
+msgstr "البحث بالصورة: محرك البحث"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields,help:afkary_visual_product_search.field_afkary_visual_overview__conversion_rate
+msgid "Visual searches followed by a confirmed order of a product they found"
+msgstr "عمليات بحث بالصورة تلاها طلب مؤكد لمنتج وُجد بها"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_index__state__pending
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_index_view_search
+msgid "Waiting"
+msgstr "بالانتظار"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__wall_art
+msgid "Wall art"
+msgstr "لوحة جدارية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__wardrobe
+msgid "Wardrobe"
+msgstr "خزانة ملابس"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__watch
+msgid "Watch"
+msgstr "ساعة يد"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "We couldn't find a suitable product for this photo."
+msgstr "لم نجد منتجاً مناسباً لهذه الصورة."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid ""
+"We couldn't find an exact match, but here are some similar products you may "
+"like."
+msgstr "لم نجد تطابقاً تاماً، ولكن إليك بعض المنتجات المشابهة التي قد تعجبك."
+
+#. module: afkary_visual_product_search
+#. odoo-javascript
+#: code:addons/afkary_visual_product_search/static/src/interactions/visual_search.js:0
+msgid ""
+"We couldn't open your camera. Check that this site may use it, or upload a "
+"photo instead."
+msgstr "تعذّر فتح الكاميرا. تأكد من السماح لهذا الموقع باستخدامها، أو ارفع صورة بدلاً من ذلك."
+
+#. module: afkary_visual_product_search
+#: model:ir.model,name:afkary_visual_product_search.model_website
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_event__website_id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_overview__website_id
+#: model:ir.model.fields,field_description:afkary_visual_product_search.field_afkary_visual_search__website_id
+msgid "Website"
+msgstr "الموقع"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "What are you looking for?"
+msgstr "ما الذي تبحث عنه؟"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid ""
+"What we see in your photo is an estimate. Product details always come from "
+"our catalogue."
+msgstr "ما نراه في صورتك تقديري. أما تفاصيل المنتج فتأتي دائماً من كتالوجنا."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__white
+msgid "White"
+msgstr "أبيض"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__wicker
+msgid "Wicker"
+msgstr "خوص"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.afkary_visual_search_view_search
+msgid "With words"
+msgstr "مع كلمات"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "Without an API key, only the local model is used."
+msgstr "بدون مفتاح API، يُستخدم النموذج المحلي فقط."
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__material__wood
+msgid "Wood"
+msgstr "خشب"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__product_type__wooden_toy
+msgid "Wooden toy"
+msgstr "لعبة خشبية"
+
+#. module: afkary_visual_product_search
+#: model:ir.model.fields.selection,name:afkary_visual_product_search.selection__afkary_visual_search__color__yellow
+msgid "Yellow"
+msgstr "أصفر"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid ""
+"You have searched with many photos in a short time. Please wait a few "
+"minutes and try again."
+msgstr "لقد بحثت بصور كثيرة في وقت قصير. يرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى."
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.visual_search_page
+msgid "Your photo"
+msgstr "صورتك"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "Your photo is used only for this search and is not stored."
+msgstr "تُستخدم صورتك لهذا البحث فقط ولا يتم حفظها."
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid ""
+"Your photo is used only for this search: it is analysed by our AI provider "
+"and is not stored."
+msgstr "تُستخدم صورتك لهذا البحث فقط: يحللها مزوّد الذكاء الاصطناعي لدينا ولا يتم حفظها."
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "cheaper"
+msgstr "أرخص"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/models/visual_provider.py:0
+msgid "claude"
+msgstr ""
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "claude-opus-5-5"
+msgstr ""
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.dialog
+msgid "e.g. in black, under 10 KWD, cheaper"
+msgstr "مثال: باللون الأسود، أقل من 10 د.ك، أرخص"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.index_status
+msgid "failed"
+msgstr "فشل"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "from the brand you asked for"
+msgstr "من العلامة التجارية التي طلبتها"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "from the same brand"
+msgstr "من نفس العلامة التجارية"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.index_status
+msgid "images indexed"
+msgstr "صورة مفهرسة"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "in another colour"
+msgstr "بلون آخر"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "in stock"
+msgstr "متوفر"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "in the colour you asked for"
+msgstr "باللون الذي طلبته"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "in the material you asked for"
+msgstr "بالخامة التي طلبتها"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "in your price range"
+msgstr "ضمن نطاق السعر الذي حددته"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "on sale"
+msgstr "عليه تخفيض"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.index_status
+msgid "products ·"
+msgstr "منتجات ·"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.index_status
+msgid "waiting (indexing in the background)"
+msgstr "بالانتظار (تُفهرس في الخلفية)"
+
+#. module: afkary_visual_product_search
+#. odoo-python
+#: code:addons/afkary_visual_product_search/controllers/main.py:0
+msgid "within your budget"
+msgstr "ضمن ميزانيتك"
+
+#. module: afkary_visual_product_search
+#: model_terms:ir.ui.view,arch_db:afkary_visual_product_search.res_config_settings_view_form
+msgid "~/odoo20/ai_models"
+msgstr ""

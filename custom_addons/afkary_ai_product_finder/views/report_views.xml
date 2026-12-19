@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Overview -->
+<template id="overview_tables">
+    <div class="row">
+        <div t-foreach="tables" t-as="table" class="col-12 col-md-6 col-xl-4 mb-4">
+            <h3 class="h5" t-out="table[0]"/>
+            <table t-if="table[1]" class="table table-sm mb-0">
+                <tr t-foreach="table[1]" t-as="row">
+                    <td t-out="row[0]"/>
+                    <td class="text-end fw-bold" t-out="row[1]"/>
+                </tr>
+            </table>
+            <p t-else="" class="text-muted">Nothing yet</p>
+        </div>
+    </div>
+</template>
+
+<record id="afkary_ai_overview_view_form" model="ir.ui.view">
+    <field name="name">afkary.ai.overview.form</field>
+    <field name="model">afkary.ai.overview</field>
+    <field name="arch" type="xml">
+        <form string="AI Product Finder" create="0" delete="0">
+            <sheet>
+                <group>
+                    <group><field name="period"/></group>
+                    <group><field name="website_id" groups="website.group_multi_website" options="{'no_open': True, 'no_create': True}"/></group>
+                </group>
+                <group>
+                    <group string="Searches">
+                        <field name="conversation_count"/>
+                        <field name="search_count"/>
+                        <field name="no_match_count"/>
+                        <field name="ai_count"/>
+                    </group>
+                    <group string="Sales">
+                        <field name="view_count"/>
+                        <field name="cart_count"/>
+                        <field name="order_count"/>
+                        <field name="conversion_rate" widget="percentage"/>
+                    </group>
+                </group>
+                <field name="top_html" nolabel="1" colspan="2"/>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="afkary_ai_overview_action" model="ir.actions.act_window">
+    <field name="name">AI Product Finder</field>
+    <field name="res_model">afkary.ai.overview</field>
+    <field name="view_mode">form</field>
+</record>
+
+<!-- Messages -->
+<record id="afkary_ai_search_view_list" model="ir.ui.view">
+    <field name="name">afkary.ai.search.list</field>
+    <field name="model">afkary.ai.search</field>
+    <field name="arch" type="xml">
+        <list create="0" edit="0" decoration-warning="no_match">
+            <field name="create_date" string="Date"/>
+            <field name="message"/>
+            <field name="intent"/>
+            <field name="source"/>
+            <field name="result_count"/>
+            <field name="no_match"/>
+            <field name="lang" optional="hide"/>
+            <field name="conversation" optional="hide"/>
+            <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+        </list>
+    </field>
+</record>
+<record id="afkary_ai_search_view_graph" model="ir.ui.view">
+    <field name="name">afkary.ai.search.graph</field>
+    <field name="model">afkary.ai.search</field>
+    <field name="arch" type="xml">
+        <graph type="line"><field name="create_date" interval="day"/></graph>
+    </field>
+</record>
+<record id="afkary_ai_search_view_search" model="ir.ui.view">
+    <field name="name">afkary.ai.search.search</field>
+    <field name="model">afkary.ai.search</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="message"/>
+            <field name="conversation"/>
+            <filter name="no_match" string="No match" domain="[('no_match', '=', True)]"/>
+            <filter name="with_ai" string="Understood by AI" domain="[('source', 'in', ['ai', 'ai_cached'])]"/>
+            <separator/>
+            <filter name="filter_create_date" string="Date" date="create_date"/>
+            <group>
+                <filter name="groupby_intent" string="Intent" context="{'group_by': 'intent'}"/>
+                <filter name="groupby_source" string="Understood by" context="{'group_by': 'source'}"/>
+                <filter name="groupby_conversation" string="Conversation" context="{'group_by': 'conversation'}"/>
+                <filter name="groupby_day" string="Day" context="{'group_by': 'create_date:day'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+<record id="afkary_ai_search_action" model="ir.actions.act_window">
+    <field name="name">Messages</field>
+    <field name="res_model">afkary.ai.search</field>
+    <field name="view_mode">list,graph,pivot</field>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_empty_folder">No messages yet</p>
+        <p>Every message sent to the assistant is recorded here without the customer's identity.
+           Phone numbers and email addresses are removed. Records are deleted after a year.</p>
+    </field>
+</record>
+
+<!-- Keywords -->
+<record id="afkary_ai_keyword_view_list" model="ir.ui.view">
+    <field name="name">afkary.ai.keyword.list</field>
+    <field name="model">afkary.ai.keyword</field>
+    <field name="arch" type="xml">
+        <list create="0" edit="0" decoration-warning="no_match">
+            <field name="create_date" string="Date"/>
+            <field name="name"/>
+            <field name="category_id"/>
+            <field name="no_match"/>
+            <field name="search_id" string="Message"/>
+        </list>
+    </field>
+</record>
+<record id="afkary_ai_keyword_view_search" model="ir.ui.view">
+    <field name="name">afkary.ai.keyword.search</field>
+    <field name="model">afkary.ai.keyword</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <field name="category_id"/>
+            <filter name="no_match" string="No match" domain="[('no_match', '=', True)]"/>
+            <filter name="filter_create_date" string="Date" date="create_date"/>
+            <group>
+                <filter name="groupby_name" string="Keyword" context="{'group_by': 'name'}"/>
+                <filter name="groupby_category" string="Category" context="{'group_by': 'category_id'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+<record id="afkary_ai_keyword_action" model="ir.actions.act_window">
+    <field name="name">Keywords</field>
+    <field name="res_model">afkary.ai.keyword</field>
+    <field name="view_mode">list,graph,pivot</field>
+    <field name="context">{'search_default_groupby_name': 1}</field>
+</record>
+
+<!-- Products -->
+<record id="afkary_ai_event_view_list" model="ir.ui.view">
+    <field name="name">afkary.ai.event.list</field>
+    <field name="model">afkary.ai.event</field>
+    <field name="arch" type="xml">
+        <list create="0" edit="0">
+            <field name="create_date" string="Date"/>
+            <field name="product_tmpl_id"/>
+            <field name="type"/>
+            <field name="quantity" sum="Total"/>
+            <field name="order_id" groups="sales_team.group_sale_salesman"/>
+            <field name="order_state" groups="sales_team.group_sale_salesman"/>
+        </list>
+    </field>
+</record>
+<record id="afkary_ai_event_view_search" model="ir.ui.view">
+    <field name="name">afkary.ai.event.search</field>
+    <field name="model">afkary.ai.event</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="product_tmpl_id"/>
+            <filter name="viewed" string="Viewed" domain="[('type', '=', 'view')]"/>
+            <filter name="added" string="Added to cart" domain="[('type', '=', 'cart')]"/>
+            <filter name="filter_create_date" string="Date" date="create_date"/>
+            <group>
+                <filter name="groupby_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                <filter name="groupby_type" string="Action" context="{'group_by': 'type'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+<record id="afkary_ai_event_action" model="ir.actions.act_window">
+    <field name="name">Products</field>
+    <field name="res_model">afkary.ai.event</field>
+    <field name="view_mode">list,graph,pivot</field>
+    <field name="context">{'search_default_groupby_product': 1}</field>
+</record>
+
+<menuitem id="menu_afkary_ai" name="AI Product Finder" parent="website.menu_reporting" sequence="45" groups="website.group_website_designer"/>
+<menuitem id="menu_afkary_ai_overview" name="Overview" parent="menu_afkary_ai" action="afkary_ai_overview_action" sequence="10"/>
+<menuitem id="menu_afkary_ai_search" name="Messages" parent="menu_afkary_ai" action="afkary_ai_search_action" sequence="20"/>
+<menuitem id="menu_afkary_ai_keyword" name="Keywords" parent="menu_afkary_ai" action="afkary_ai_keyword_action" sequence="30"/>
+<menuitem id="menu_afkary_ai_event" name="Products" parent="menu_afkary_ai" action="afkary_ai_event_action" sequence="40"/>
+
+</odoo>

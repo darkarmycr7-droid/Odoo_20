@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="alert_notification_view_list" model="ir.ui.view">
+        <field name="name">afkary.product.alert.notification.list</field>
+        <field name="model">afkary.product.alert.notification</field>
+        <field name="arch" type="xml">
+            <list string="Notification History" create="0" decoration-danger="state == 'failed'" decoration-muted="state == 'cancelled'" sample="1">
+                <field name="create_date" string="Created On"/>
+                <field name="kind"/>
+                <field name="channel" widget="badge"/>
+                <field name="partner_id" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_id" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="old_price" optional="show"/>
+                <field name="new_price" optional="show"/>
+                <field name="attempt_count" optional="hide"/>
+                <field name="sent_date" optional="show"/>
+                <field name="click_count" optional="show"/>
+                <field name="order_id" optional="show"/>
+                <field name="error_message" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-danger="state == 'failed'" decoration-info="state in ('pending', 'queued', 'digest')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="alert_notification_view_form" model="ir.ui.view">
+        <field name="name">afkary.product.alert.notification.form</field>
+        <field name="model">afkary.product.alert.notification</field>
+        <field name="arch" type="xml">
+            <form string="Notification" create="0">
+                <header>
+                    <button name="action_retry" type="object" string="Retry" class="btn-primary" invisible="state not in ('failed', 'cancelled') or channel == 'website'" groups="afkary_product_alerts.group_alert_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('pending', 'digest', 'failed')" groups="afkary_product_alerts.group_alert_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,queued,sent"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Event">
+                            <field name="alert_id"/>
+                            <field name="kind"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="product_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="old_price" invisible="kind == 'back_in_stock'"/>
+                            <field name="new_price"/>
+                            <field name="target_price" invisible="not target_price"/>
+                            <field name="event_key" groups="base.group_no_one"/>
+                        </group>
+                        <group string="Delivery">
+                            <field name="channel"/>
+                            <field name="partner_id"/>
+                            <field name="email" invisible="channel != 'email'"/>
+                            <field name="whatsapp_number" invisible="channel != 'whatsapp'"/>
+                            <field name="lang"/>
+                            <field name="attempt_count"/>
+                            <field name="next_attempt_date" invisible="state != 'pending'"/>
+                            <field name="sent_date"/>
+                            <field name="mail_id" invisible="channel != 'email'"/>
+                            <field name="external_id" invisible="channel != 'whatsapp'"/>
+                            <field name="digest_id" invisible="not digest_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Engagement">
+                            <field name="is_read" invisible="channel != 'website'"/>
+                            <field name="click_count"/>
+                            <field name="first_click_date"/>
+                            <field name="order_id"/>
+                            <field name="order_currency_id" invisible="1"/>
+                            <field name="order_amount" invisible="not order_id"/>
+                        </group>
+                    </group>
+                    <field name="error_message" invisible="not error_message" readonly="1" class="text-danger"/>
+                    <field name="digest_item_ids" invisible="kind != 'digest'" readonly="1">
+                        <list>
+                            <field name="product_tmpl_id"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="old_price"/>
+                            <field name="new_price"/>
+                            <field name="click_count"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="alert_notification_view_search" model="ir.ui.view">
+        <field name="name">afkary.product.alert.notification.search</field>
+        <field name="model">afkary.product.alert.notification</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="partner_id"/>
+                <field name="email"/>
+                <filter name="filter_sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                <filter name="filter_failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="filter_pending" string="Pending" domain="[('state', 'in', ('pending', 'queued', 'digest'))]"/>
+                <filter name="filter_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="filter_email" string="Email" domain="[('channel', '=', 'email')]"/>
+                <filter name="filter_whatsapp" string="WhatsApp" domain="[('channel', '=', 'whatsapp')]"/>
+                <filter name="filter_website" string="Website" domain="[('channel', '=', 'website')]"/>
+                <separator/>
+                <filter name="filter_clicked" string="Clicked" domain="[('click_count', '>', 0)]"/>
+                <filter name="filter_order" string="Led to an Order" domain="[('order_id', '!=', False)]"/>
+                <separator/>
+                <filter name="filter_sent_date" string="Delivered On" date="sent_date"/>
+                <group>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_channel" string="Channel" context="{'group_by': 'channel'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_sent_month" string="Delivery Month" context="{'group_by': 'sent_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="alert_notification_view_pivot" model="ir.ui.view">
+        <field name="name">afkary.product.alert.notification.pivot</field>
+        <field name="model">afkary.product.alert.notification</field>
+        <field name="arch" type="xml">
+            <pivot string="Notifications" sample="1">
+                <field name="sent_date" interval="month" type="row"/>
+                <field name="kind" type="col"/>
+                <field name="click_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="alert_notification_view_graph" model="ir.ui.view">
+        <field name="name">afkary.product.alert.notification.graph</field>
+        <field name="model">afkary.product.alert.notification</field>
+        <field name="arch" type="xml">
+            <graph string="Notifications" type="line" sample="1">
+                <field name="sent_date" interval="day"/>
+                <field name="kind"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_alert_notification" model="ir.actions.act_window">
+        <field name="name">Notification History</field>
+        <field name="res_model">afkary.product.alert.notification</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="domain">[('kind', '!=', 'digest'), ('channel', '!=', 'website')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No notification sent yet</p>
+            <p>Alerts appear here when a followed product drops in price or comes back in stock.</p>
+        </field>
+    </record>
+
+    <record id="action_alert_notification_failed" model="ir.actions.act_window">
+        <field name="name">Failed Notifications</field>
+        <field name="res_model">afkary.product.alert.notification</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_failed': 1}</field>
+    </record>
+
+    <record id="action_alert_notification_pending" model="ir.actions.act_window">
+        <field name="name">Pending Notifications</field>
+        <field name="res_model">afkary.product.alert.notification</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+    </record>
+
+    <record id="action_alert_digest" model="ir.actions.act_window">
+        <field name="name">Weekly Digests</field>
+        <field name="res_model">afkary.product.alert.notification</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'digest')]</field>
+    </record>
+</odoo>

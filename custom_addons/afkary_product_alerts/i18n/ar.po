@@ -1,0 +1,2458 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_product_alerts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:17+0000\n"
+"PO-Revision-Date: 2026-12-17 09:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: afkary_product_alerts
+#: model:ir.module.module,description:base.module_afkary_product_alerts
+msgid ""
+"\n"
+"Customers follow products and are told when it matters:\n"
+"\n"
+"* Price drop alerts, with an optional target price.\n"
+"* Back-in-stock alerts, per product or per variant.\n"
+"* Email (branded, Arabic included), website bell with unread count, optional\n"
+"  WhatsApp through the official WhatsApp Business Cloud API.\n"
+"* Weekly deal digest for customers who prefer one email a week.\n"
+"* Price history chart on the product page.\n"
+"* \"My Product Alerts\" in My Account.\n"
+"* Backend: subscriptions, notification history (sent / failed / pending),\n"
+"  analytics, settings.\n"
+"\n"
+"Prices are the real website prices: the customer's pricelist, the website\n"
+"currency, taxes as displayed, and the variant. Availability follows the\n"
+"website rules: published, saleable, the website's warehouse and the\n"
+"\"continue selling\" option.\n"
+msgstr ""
+"\n"
+"يتابع العملاء المنتجات ويصلهم التنبيه في الوقت المناسب:\n"
+"\n"
+"* تنبيهات انخفاض السعر، مع سعر مستهدف اختياري.\n"
+"* تنبيهات توفّر المنتج من جديد، لكل منتج أو لكل خيار.\n"
+"* بريد إلكتروني بتصميم المتجر (بالعربية أيضاً)، وجرس في الموقع بعدد التنبيهات غير المقروءة،\n"
+"  وواتساب اختياري عبر واجهة WhatsApp Business Cloud الرسمية.\n"
+"* ملخص أسبوعي للعروض لمن يفضّل رسالة واحدة في الأسبوع.\n"
+"* رسم بياني لتاريخ السعر في صفحة المنتج.\n"
+"* صفحة «تنبيهات منتجاتي» في حسابي.\n"
+"* لوحة التحكم: الاشتراكات، سجل الإشعارات (المرسلة / الفاشلة / المنتظرة)،\n"
+"  التحليلات، والإعدادات.\n"
+"\n"
+"الأسعار هي أسعار الموقع الفعلية: قائمة أسعار العميل، عملة الموقع، الضرائب كما تُعرض،\n"
+"والخيار المحدد. والتوفّر يتبع قواعد الموقع: المنتج منشور وقابل للبيع، مخزون مستودع الموقع،\n"
+"وخيار «متابعة البيع عند نفاد المخزون».\n"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "%(product)s is back in stock."
+msgstr "%(product)s متوفر من جديد."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "%(product)s is now %(price)s (was %(old)s)."
+msgstr "%(product)s أصبح الآن بسعر %(price)s (كان %(old)s)."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "%(product)s reached your target price: now %(price)s."
+msgstr "%(product)s وصل إلى سعرك المستهدف: الآن %(price)s."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "0 = any decrease. Price increases never send anything."
+msgstr "0 = أي انخفاض. ارتفاع السعر لا يُرسل أي شيء أبداً."
+
+#. module: afkary_product_alerts
+#: model:mail.template,body_html:afkary_product_alerts.mail_template_back_in_stock
+#: model:mail.template,body_html:afkary_product_alerts.mail_template_price_drop
+#: model:mail.template,body_html:afkary_product_alerts.mail_template_target_reached
+msgid "<div><t t-call=\"afkary_product_alerts.mail_alert_body\"></t></div>"
+msgstr "<div><t t-call=\"afkary_product_alerts.mail_alert_body\"></t></div>"
+
+#. module: afkary_product_alerts
+#: model:mail.template,body_html:afkary_product_alerts.mail_template_confirm
+msgid "<div><t t-call=\"afkary_product_alerts.mail_confirm_body\"></t></div>"
+msgstr "<div><t t-call=\"afkary_product_alerts.mail_confirm_body\"></t></div>"
+
+#. module: afkary_product_alerts
+#: model:mail.template,body_html:afkary_product_alerts.mail_template_digest
+msgid "<div><t t-call=\"afkary_product_alerts.mail_digest_body\"></t></div>"
+msgstr "<div><t t-call=\"afkary_product_alerts.mail_digest_body\"></t></div>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"notifications\" aria-hidden=\"true\"/><span"
+" class=\"afk_pa_submit_label\">Notify Me</span>"
+msgstr ""
+"<i class=\"oi me-1\" data-icon=\"notifications\" aria-hidden=\"true\"/><span"
+" class=\"afk_pa_submit_label\">نبّهني</span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "<i class=\"oi me-1\" data-icon=\"shopping_cart\" aria-hidden=\"true\"/>Add to cart"
+msgstr ""
+"<i class=\"oi me-1\" data-icon=\"shopping_cart\" aria-hidden=\"true\"/>أضف "
+"إلى السلة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_page_follow
+msgid ""
+"<i class=\"oi me-2\" data-icon=\"notifications\" aria-"
+"hidden=\"true\"/>Notify Me When Available"
+msgstr ""
+"<i class=\"oi me-2\" data-icon=\"notifications\" aria-"
+"hidden=\"true\"/>نبّهني عند التوفّر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "<i class=\"oi\" data-icon=\"inventory_2\" aria-hidden=\"true\"/> Back in stock"
+msgstr "<i class=\"oi\" data-icon=\"inventory_2\" aria-hidden=\"true\"/> عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<i class=\"oi\" data-icon=\"mail\" aria-hidden=\"true\"/> Alerts will be "
+"sent to <strong class=\"afk_pa_email_masked\"/>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"mail\" aria-hidden=\"true\"/> ستُرسل التنبيهات "
+"إلى <strong class=\"afk_pa_email_masked\"/>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "<i class=\"oi\" data-icon=\"sell\" aria-hidden=\"true\"/> Price drop"
+msgstr "<i class=\"oi\" data-icon=\"sell\" aria-hidden=\"true\"/> انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_page_follow
+msgid "<i class=\"oi\" data-icon=\"show_chart\" aria-hidden=\"true\"/> Price history"
+msgstr "<i class=\"oi\" data-icon=\"show_chart\" aria-hidden=\"true\"/> تاريخ السعر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_page_follow
+msgid ""
+"<span class=\"afk_pa_history_title\">Price over the last <span class=\"afk_pa_history_days\"/> days</span>\n"
+"                    <span class=\"afk_pa_history_badge d-none\">Lowest price</span>"
+msgstr ""
+"<span class=\"afk_pa_history_title\">السعر خلال آخر <span class=\"afk_pa_history_days\"/> يوماً</span>\n"
+"                    <span class=\"afk_pa_history_badge d-none\">أقل سعر</span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<span class=\"afk_pa_option_text\">\n"
+"                                <span class=\"afk_pa_option_title\">Notify Me About Price Drops</span>\n"
+"                                <span class=\"afk_pa_option_hint\">Any price decrease, or only when it reaches your price.</span>\n"
+"                                <span class=\"afk_pa_following d-none\">You're following the price</span>\n"
+"                            </span>"
+msgstr ""
+"<span class=\"afk_pa_option_text\">\n"
+"                                <span class=\"afk_pa_option_title\">نبّهني عند انخفاض السعر</span>\n"
+"                                <span class=\"afk_pa_option_hint\">أي انخفاض في السعر، أو فقط عندما يصل إلى سعرك.</span>\n"
+"                                <span class=\"afk_pa_following d-none\">أنت تتابع السعر</span>\n"
+"                            </span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<span class=\"afk_pa_option_text\">\n"
+"                                <span class=\"afk_pa_option_title\">Notify Me When Available</span>\n"
+"                                <span class=\"afk_pa_option_hint afk_pa_hint_out\">We'll tell you as soon as it is back in stock.</span>\n"
+"                                <span class=\"afk_pa_option_hint afk_pa_hint_in d-none\">Available right now: no need to wait.</span>\n"
+"                                <span class=\"afk_pa_following d-none\">You're on the waiting list</span>\n"
+"                            </span>"
+msgstr ""
+"<span class=\"afk_pa_option_text\">\n"
+"                                <span class=\"afk_pa_option_title\">نبّهني عند التوفّر</span>\n"
+"                                <span class=\"afk_pa_option_hint afk_pa_hint_out\">سنخبرك فور توفّره من جديد.</span>\n"
+"                                <span class=\"afk_pa_option_hint afk_pa_hint_in d-none\">متوفر الآن: لا داعي للانتظار.</span>\n"
+"                                <span class=\"afk_pa_following d-none\">أنت في قائمة الانتظار</span>\n"
+"                            </span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<span class=\"afk_pa_product_price\"/>\n"
+"                                    <span class=\"afk_pa_stock afk_pa_stock_in d-none\">In stock</span>\n"
+"                                    <span class=\"afk_pa_stock afk_pa_stock_out d-none\">Out of Stock</span>"
+msgstr ""
+"<span class=\"afk_pa_product_price\"/>\n"
+"                                    <span class=\"afk_pa_stock afk_pa_stock_in d-none\">متوفر</span>\n"
+"                                    <span class=\"afk_pa_stock afk_pa_stock_out d-none\">غير متوفر</span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<span class=\"afk_pa_t_target\">Your target price is <b class=\"afk_pa_v\"/>. We'll notify you when this product reaches your preferred price.</span>\n"
+"                        <span class=\"afk_pa_t_any\">We'll notify you of any price decrease.</span>\n"
+"                        <span class=\"afk_pa_t_choose\">Choose at least one alert.</span>\n"
+"                        <span class=\"afk_pa_t_email\">Please enter a valid email address.</span>\n"
+"                        <span class=\"afk_pa_t_network\">Something went wrong. Please try again.</span>\n"
+"                        <span class=\"afk_pa_t_save\">Save Changes</span>\n"
+"                        <span class=\"afk_pa_t_from\">From</span>"
+msgstr ""
+"<span class=\"afk_pa_t_target\">سعرك المستهدف هو <b class=\"afk_pa_v\"/>. سننبّهك عندما يصل هذا المنتج إلى السعر الذي تفضّله.</span>\n"
+"                        <span class=\"afk_pa_t_any\">سننبّهك عند أي انخفاض في السعر.</span>\n"
+"                        <span class=\"afk_pa_t_choose\">اختر تنبيهاً واحداً على الأقل.</span>\n"
+"                        <span class=\"afk_pa_t_email\">يرجى إدخال بريد إلكتروني صحيح.</span>\n"
+"                        <span class=\"afk_pa_t_network\">حدث خطأ ما. يرجى المحاولة مرة أخرى.</span>\n"
+"                        <span class=\"afk_pa_t_save\">حفظ التغييرات</span>\n"
+"                        <span class=\"afk_pa_t_from\">من</span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<span class=\"form-check-label small\">I agree to receive these product "
+"alerts on WhatsApp.</span>"
+msgstr ""
+"<span class=\"form-check-label small\">أوافق على استلام تنبيهات المنتجات هذه"
+" عبر واتساب.</span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"<span class=\"form-check-label small\">Send me one weekly email with all my "
+"price drops instead</span>"
+msgstr ""
+"<span class=\"form-check-label small\">أرسل لي بدلاً من ذلك رسالة أسبوعية "
+"واحدة بكل انخفاضات الأسعار</span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_frame
+msgid "<span style=\"color:#C9BBAE;\"> · </span>"
+msgstr "<span style=\"color:#C9BBAE;\"> · </span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_page_follow
+msgid ""
+"<span>Lowest <strong class=\"afk_pa_history_low\"/></span>\n"
+"                    <span>Highest <strong class=\"afk_pa_history_high\"/></span>\n"
+"                    <span>Now <strong class=\"afk_pa_history_now\"/></span>"
+msgstr ""
+"<span>الأقل <strong class=\"afk_pa_history_low\"/></span>\n"
+"                    <span>الأعلى <strong class=\"afk_pa_history_high\"/></span>\n"
+"                    <span>الآن <strong class=\"afk_pa_history_now\"/></span>"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"A product is out of stock on the website only when it is tracked in inventory and\n"
+"                                \"Continue selling when out of stock\" is off for it."
+msgstr ""
+"يظهر المنتج غير متوفر على الموقع فقط عندما يُتابَع مخزونه وتكون\n"
+"                                ميزة «متابعة البيع عند نفاد المخزون» متوقفة له."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__access_token
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__access_token
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_token
+msgid "Access Token"
+msgstr "رمز الوصول"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Activate"
+msgstr "تفعيل"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__state__active
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Active"
+msgstr "نشط"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Active and Paused"
+msgstr "النشطة والموقوفة"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Active subscriptions"
+msgstr "الاشتراكات النشطة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__email
+msgid "Address the email alerts are sent to."
+msgstr "العنوان الذي تُرسل إليه تنبيهات البريد."
+
+#. module: afkary_product_alerts
+#: model:res.groups,name:afkary_product_alerts.group_alert_manager
+msgid "Administrator"
+msgstr "المدير"
+
+#. module: afkary_product_alerts
+#: model:ir.module.module,shortdesc:base.module_afkary_product_alerts
+msgid "Afkary Smart Product Alerts"
+msgstr "تنبيهات المنتجات الذكية من أفكاري"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__alert_id
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Alert"
+msgstr "تنبيه"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Alert Subscription"
+msgstr "اشتراك تنبيه"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_product_alert
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_subscriptions
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_list
+msgid "Alert Subscriptions"
+msgstr "اشتراكات التنبيهات"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__alert_type
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Alert Type"
+msgstr "نوع التنبيه"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Alert active again."
+msgstr "تم تفعيل التنبيه من جديد."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Alert paused."
+msgstr "تم إيقاف التنبيه مؤقتاً."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Alert removed."
+msgstr "تم حذف التنبيه."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid "Alert when it is back in stock"
+msgstr "تنبيه عند عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid "Alert when the price drops"
+msgstr "تنبيه عند انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid "Alert when the price reaches"
+msgstr "تنبيه عند وصول السعر إلى"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_product__afk_alert_count
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_template__afk_alert_count
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.header_alerts_link
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_template_form_view
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Alerts"
+msgstr "التنبيهات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.actions.act_window,help:afkary_product_alerts.action_alert_notification
+msgid ""
+"Alerts appear here when a followed product drops in price or comes back in "
+"stock."
+msgstr "تظهر التنبيهات هنا عندما ينخفض سعر منتج تتابعه أو يعود متوفراً."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_guest_manage
+msgid "Alerts sent to"
+msgstr "تُرسل التنبيهات إلى"
+
+#. module: afkary_product_alerts
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_notifications_all
+msgid "All Notifications"
+msgstr "كل الإشعارات"
+
+#. module: afkary_product_alerts
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_subscriptions_all
+msgid "All Subscribers"
+msgstr "كل المشتركين"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "All your product alerts are stopped."
+msgstr "تم إيقاف جميع تنبيهات منتجاتك."
+
+#. module: afkary_product_alerts
+#: model:res.groups,comment:afkary_product_alerts.group_alert_manager
+msgid ""
+"Also edits subscriptions, retries or cancels notifications and changes the "
+"settings."
+msgstr ""
+"يعدّل أيضاً الاشتراكات، ويعيد محاولة الإشعارات أو يلغيها، ويغيّر الإعدادات."
+
+#. module: afkary_product_alerts
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_dashboard
+msgid "Analytics"
+msgstr "التحليلات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Any drop"
+msgstr "أي انخفاض"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Any variant"
+msgstr "أي خيار"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "Any variant of this product"
+msgstr "أي خيار من هذا المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__attempt_count
+msgid "Attempt Count"
+msgstr "عدد المحاولات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Availability"
+msgstr "التوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__is_available
+msgid "Available"
+msgstr "متوفر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__state__pending
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Awaiting Confirmation"
+msgstr "بانتظار التأكيد"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__alert_type__back_in_stock
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__kind__back_in_stock
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_subscriptions_stock
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Back in Stock"
+msgstr "عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Back in stock"
+msgstr "عاد متوفراً"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_back_in_stock_enabled
+msgid "Back-in-Stock Alerts"
+msgstr "تنبيهات عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_product_alert_back_in_stock
+msgid "Back-in-Stock Subscribers"
+msgstr "المشتركون في عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_template_back_in_stock
+msgid "Back-in-Stock Template"
+msgstr "قالب عودة التوفّر"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Back-in-stock alerts"
+msgstr "تنبيهات عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__source__backend
+msgid "Backend"
+msgstr "لوحة التحكم"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_batch_size
+msgid "Batch Size"
+msgstr "حجم الدفعة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_show_card_bell
+msgid "Bell on Product Cards"
+msgstr "جرس على بطاقات المنتجات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"Bell with an unread count in the header and a list in My Product Alerts, for"
+" customers with an account."
+msgstr ""
+"جرس بعدد غير المقروء في رأس الصفحة وقائمة في «تنبيهات منتجاتي»، للعملاء "
+"الذين لديهم حساب."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"Branded emails sent through Odoo's mail queue and outgoing mail server."
+msgstr ""
+"رسائل بريد بتصميم المتجر تُرسل عبر طابور البريد في أودو وخادم البريد الصادر."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.portal_my_product_alerts
+msgid "Browse products"
+msgstr "تصفّح المنتجات"
+
+#. module: afkary_product_alerts
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_subscriptions_product
+msgid "By Product"
+msgstr "حسب المنتج"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid "CONFIRM MY ALERT"
+msgstr "تأكيد التنبيه"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__state__cancelled
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__channel
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Channel"
+msgstr "القناة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_check_interval
+msgid "Check Every"
+msgstr "الفحص كل"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Check Now"
+msgstr "افحص الآن"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_check_interval_type
+msgid "Check Unit"
+msgstr "وحدة الفحص"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "Check your inbox"
+msgstr "تفقّد بريدك الوارد"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Choose at least one alert."
+msgstr "اختر تنبيهاً واحداً على الأقل."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__click_count
+msgid "Click Count"
+msgstr "عدد النقرات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid ""
+"Click the button below to start receiving alerts for this product. If you "
+"did not ask for it, simply ignore this email."
+msgstr ""
+"اضغط الزر أدناه لتبدأ باستلام التنبيهات لهذا المنتج. إذا لم تطلب ذلك، تجاهل "
+"هذه الرسالة ببساطة."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Clicked"
+msgstr "تم النقر"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Clicks on alert links"
+msgstr "النقرات على روابط التنبيهات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__company_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__state__done
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: afkary_product_alerts
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_config
+msgid "Configuration"
+msgstr "الإعدادات العامة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_guest_confirmation
+msgid "Confirm Guest Emails"
+msgstr "تأكيد بريد الزوار"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__confirmed_date
+msgid "Confirmed Date"
+msgstr "تاريخ التأكيد"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: afkary_product_alerts
+#: model:ir.model,website_form_label:afkary_product_alerts.model_res_partner
+msgid "Create a Customer"
+msgstr "إنشاء عميل"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_list
+msgid "Created On"
+msgstr "تاريخ الإنشاء"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__create_uid
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__create_uid
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__create_date
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__create_date
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__currency_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__currency_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Current price"
+msgstr "السعر الحالي"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_product_block
+msgid "Current price:"
+msgstr "السعر الحالي:"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__partner_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__partner_id
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Customer Accounts"
+msgstr "حسابات العملاء"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__subscriber_key
+msgid ""
+"Customer or normalized guest email: one subscription per key, product and "
+"type."
+msgstr "العميل أو البريد المُوحَّد للزائر: اشتراك واحد لكل مفتاح ومنتج ونوع."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"Customers ask to be told when an out-of-stock product or variant can be "
+"bought on the website again."
+msgstr ""
+"يطلب العملاء أن يُبلَّغوا عندما يصبح منتج أو خيار غير متوفر قابلاً للشراء "
+"على الموقع من جديد."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"Customers can choose one email a week with all their price drops instead of "
+"one email per drop."
+msgstr ""
+"يمكن للعملاء اختيار رسالة واحدة في الأسبوع بكل انخفاضات الأسعار بدلاً من "
+"رسالة لكل انخفاض."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"Customers follow a product and hear when its website price goes down, or "
+"reaches their target price."
+msgstr ""
+"يتابع العملاء منتجاً ويُبلَّغون عندما ينخفض سعره على الموقع أو يصل إلى سعرهم"
+" المستهدف."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Customers following"
+msgstr "العملاء المتابعون"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.actions.act_window,help:afkary_product_alerts.action_product_alert
+msgid "Customers subscribe from the bell on product pages and product cards."
+msgstr "يشترك العملاء من الجرس في صفحات المنتجات وبطاقاتها."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__date
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.price_history_view_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__sent_date
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Delivered On"
+msgstr "تاريخ التسليم"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_form
+msgid "Delivery"
+msgstr "التسليم"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_retry_max
+msgid "Delivery Attempts"
+msgstr "محاولات التسليم"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__delivery_mode
+msgid "Delivery Mode"
+msgstr "طريقة الإرسال"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Delivery Month"
+msgstr "شهر التسليم"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__digest_item_ids
+msgid "Digest Items"
+msgstr "عناصر الملخص"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__whatsapp_number
+msgid "Digits only, with country code."
+msgstr "أرقام فقط، مع رمز الدولة."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Disable"
+msgstr "إيقاف"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_pricing__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_whatsapp__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_ir_http__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_product__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_template__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_template_attribute_value__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_partner__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_sale_order__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_stock_move__display_name
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_website__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__email
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__email
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__channel__email
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: afkary_product_alerts
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_email_views
+msgid "Email Design"
+msgstr "تصميم البريد"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_alert_email_views
+msgid "Email Design (QWeb)"
+msgstr "تصميم البريد (QWeb)"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__mail_id
+msgid "Email Message"
+msgstr "رسالة البريد"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_email_enabled
+msgid "Email Notifications"
+msgstr "إشعارات البريد الإلكتروني"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_alert_email_templates
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_email_templates
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Email Templates"
+msgstr "قوالب البريد"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "Email address is blacklisted."
+msgstr "عنوان البريد في القائمة السوداء."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__partner_id
+msgid "Empty for guest subscriptions made with an email address only."
+msgstr "فارغ لاشتراكات الزوار التي تمت ببريد إلكتروني فقط."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__target_price
+msgid "Empty: any price decrease."
+msgstr "فارغ: أي انخفاض في السعر."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__product_id
+msgid ""
+"Empty: any variant of the product (the price and availability shown on "
+"product cards)."
+msgstr ""
+"فارغ: أي خيار من المنتج (السعر والتوفّر المعروضان على بطاقات المنتجات)."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Enable"
+msgstr "تفعيل"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_form
+msgid "Engagement"
+msgstr "التفاعل"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__error_message
+msgid "Error Message"
+msgstr "رسالة الخطأ"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_form
+msgid "Event"
+msgstr "الحدث"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__event_count
+msgid "Event Count"
+msgstr "عدد الأحداث"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__event_key
+msgid "Event Key"
+msgstr "مفتاح الحدث"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__state__failed
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_notifications_failed
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Failed"
+msgstr "فشل"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_alert_notification_failed
+msgid "Failed Notifications"
+msgstr "الإشعارات الفاشلة"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Failed notifications"
+msgstr "الإشعارات الفاشلة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.portal_my_product_alerts
+msgid "Filter alerts"
+msgstr "تصفية التنبيهات"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__first_click_date
+msgid "First Click Date"
+msgstr "تاريخ أول نقرة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__fiscal_position_id
+msgid "Fiscal Position"
+msgstr "الوضع الضريبي"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_pivot
+msgid "Followed Products"
+msgstr "المنتجات المتابَعة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_full_recheck_hours
+msgid "Full Re-check Every (hours)"
+msgstr "إعادة فحص كاملة كل (ساعات)"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid ""
+"Get notified when the price drops or this product becomes available again."
+msgstr "احصل على إشعار عند انخفاض السعر أو عند توفّر هذا المنتج من جديد."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_card_bell
+msgid "Get price and stock alerts"
+msgstr "احصل على تنبيهات السعر والتوفّر"
+
+#. module: afkary_product_alerts
+#: model:mail.template,subject:afkary_product_alerts.mail_template_back_in_stock
+msgid "Good News! Your Favourite Product Is Back in Stock"
+msgstr "أخبار سارّة! منتجك المفضّل متوفر من جديد"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Good news! The price of a product you are following has decreased."
+msgstr "أخبار سارّة! انخفض سعر منتج تتابعه."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Good news! Your favourite product is back!"
+msgstr "أخبار سارّة! منتجك المفضّل عاد!"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Good news: this product is available right now."
+msgstr "أخبار سارّة: هذا المنتج متوفر الآن."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_api_version
+msgid "Graph API Version"
+msgstr "إصدار Graph API"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Great news! Your selected product has reached your preferred price."
+msgstr "أخبار رائعة! وصل المنتج الذي اخترته إلى السعر الذي تفضّله."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Guests"
+msgstr "الزوار"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Guests click a link in a confirmation email before their alert starts."
+msgstr "يضغط الزوار رابطاً في رسالة تأكيد قبل أن يبدأ تنبيههم."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Guests, abuse protection and attribution."
+msgstr "الزوار، والحماية من إساءة الاستخدام، وإسناد الطلبات."
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_ir_http
+msgid "HTTP Routing"
+msgstr "توجيه HTTP"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_frame
+msgid "Hello"
+msgstr "مرحباً"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_frame
+msgid "Hello,"
+msgstr "مرحباً،"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_digest_body
+msgid "Here are this week's price reductions, all in one email."
+msgstr "إليك تخفيضات الأسعار لهذا الأسبوع، كلها في رسالة واحدة."
+
+#. module: afkary_product_alerts
+#. odoo-javascript
+#: code:addons/afkary_product_alerts/static/src/backend/dashboard.xml:0
+msgid "Highest back-in-stock demand"
+msgstr "أعلى طلب على عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__res_config_settings__afk_pa_check_interval_type__hours
+msgid "Hours"
+msgstr "ساعات"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_cooldown_hours
+msgid "Hours Between Two Alerts"
+msgstr "الساعات بين تنبيهين"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_pricing__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_whatsapp__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_ir_http__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_mail_mail__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_product__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_template__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_product_template_attribute_value__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_partner__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_sale_order__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_stock_move__id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_website__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert_notification__event_key
+msgid ""
+"Identifies the price / stock event: one notification per event and channel."
+msgstr "يحدّد حدث السعر / المخزون: إشعار واحد لكل حدث وقناة."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__state__queued
+msgid "In Mail Queue"
+msgstr "في طابور البريد"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "In stock"
+msgstr "متوفر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Inactive"
+msgstr "غير نشط"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__delivery_mode__instant
+msgid "Instant"
+msgstr "فوري"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Instant alerts turned on."
+msgstr "تم تفعيل التنبيهات الفورية."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__ip_hash
+msgid "Ip Hash"
+msgstr "بصمة IP"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__is_guest
+msgid "Is Guest"
+msgstr "زائر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__is_read
+msgid "Is Read"
+msgstr "مقروء"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__lang
+msgid "Lang"
+msgstr "اللغة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__lang
+msgid "Language"
+msgstr "اللغة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__lang
+msgid "Language of the alerts (customer language at subscription)."
+msgstr "لغة التنبيهات (لغة العميل عند الاشتراك)."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__last_checked_date
+msgid "Last Checked Date"
+msgstr "تاريخ آخر فحص"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__current_price
+msgid "Last Checked Price"
+msgstr "آخر سعر تم فحصه"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__last_notified_date
+msgid "Last Notified Date"
+msgstr "تاريخ آخر تنبيه"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__last_notified_price
+msgid "Last Notified Price"
+msgstr "آخر سعر تم التنبيه به"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__write_uid
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__write_uid
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__write_date
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__write_date
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.portal_my_product_alerts
+msgid "Latest alerts"
+msgstr "أحدث التنبيهات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Led to an Order"
+msgstr "أدّى إلى طلب"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__reference_price
+msgid ""
+"Lowest price the customer already knows (subscription or last alert). Only a"
+" price below it can trigger a new alert."
+msgstr ""
+"أقل سعر يعرفه العميل بالفعل (عند الاشتراك أو في آخر تنبيه). وحده السعر الأقل"
+" منه يمكن أن يُطلق تنبيهاً جديداً."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_frame
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_message
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_unsubscribe
+msgid "Manage my alerts"
+msgstr "إدارة تنبيهاتي"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_max_alerts
+msgid "Max Followed Products per Customer"
+msgstr "أقصى عدد منتجات متابَعة لكل عميل"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_daily_limit
+msgid "Max Messages per Customer per Day"
+msgstr "أقصى عدد رسائل لكل عميل في اليوم"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_rate_limit
+msgid "Max Subscriptions per Visitor per Hour"
+msgstr "أقصى عدد اشتراكات لكل زائر في الساعة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_min_drop_percent
+msgid "Minimum Price Drop (%)"
+msgstr "أدنى نسبة انخفاض للسعر (%)"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__res_config_settings__afk_pa_check_interval_type__minutes
+msgid "Minutes"
+msgstr "دقائق"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Monitoring"
+msgstr "المراقبة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_graph
+msgid "Most Followed Products"
+msgstr "المنتجات الأكثر متابعة"
+
+#. module: afkary_product_alerts
+#. odoo-javascript
+#: code:addons/afkary_product_alerts/static/src/backend/dashboard.xml:0
+msgid "Most followed products"
+msgstr "المنتجات الأكثر متابعة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__source__portal
+msgid "My Account"
+msgstr "حسابي"
+
+#. module: afkary_product_alerts
+#: model:portal.entry,name:afkary_product_alerts.portal_entry_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.header_alerts_link
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_guest_manage
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.portal_my_product_alerts
+msgid "My Product Alerts"
+msgstr "تنبيهات منتجاتي"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "My target price <span class=\"text-muted\">(optional)</span>"
+msgstr "سعري المستهدف <span class=\"text-muted\">(اختياري)</span>"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__needs_check
+msgid "Needs Check"
+msgstr "يحتاج إلى فحص"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__new_price
+msgid "New Price"
+msgstr "السعر الجديد"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_product_block
+msgid "New price:"
+msgstr "السعر الجديد:"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__next_attempt_date
+msgid "Next Attempt Date"
+msgstr "تاريخ المحاولة التالية"
+
+#. module: afkary_product_alerts
+#: model:res.groups.privilege,placeholder:afkary_product_alerts.privilege_product_alerts
+msgid "No"
+msgstr "لا"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/whatsapp.py:0
+msgid "No WhatsApp number."
+msgstr "لا يوجد رقم واتساب."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "No account needed. We'll send you a link to confirm."
+msgstr "لا حاجة لحساب. سنرسل لك رابطاً للتأكيد."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.portal_my_product_alerts
+msgid "No alerts here yet."
+msgstr "لا توجد تنبيهات هنا بعد."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "No longer wanted (unsubscribed, paused or channel off)."
+msgstr "لم يعد مطلوباً (إلغاء اشتراك، أو إيقاف مؤقت، أو القناة متوقفة)."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.actions.act_window,help:afkary_product_alerts.action_alert_notification
+msgid "No notification sent yet"
+msgstr "لم يُرسل أي إشعار بعد"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_page_follow
+msgid "No price change recorded yet."
+msgstr "لم يُسجَّل أي تغيير في السعر بعد."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.actions.act_window,help:afkary_product_alerts.action_price_history
+msgid "No price recorded yet"
+msgstr "لم يُسجَّل أي سعر بعد"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.actions.act_window,help:afkary_product_alerts.action_product_alert
+msgid "No product alerts yet"
+msgstr "لا توجد تنبيهات منتجات بعد"
+
+#. module: afkary_product_alerts
+#. odoo-javascript
+#: code:addons/afkary_product_alerts/static/src/backend/dashboard.xml:0
+msgid "No subscription yet."
+msgstr "لا يوجد اشتراك بعد."
+
+#. module: afkary_product_alerts
+#. odoo-javascript
+#: code:addons/afkary_product_alerts/static/src/backend/dashboard.xml:0
+msgid "Nobody is waiting for a product."
+msgstr "لا أحد ينتظر منتجاً."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Not available online"
+msgstr "غير متاح على الموقع"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"Nothing is sent until the phone number ID and access token are filled in."
+msgstr "لا يُرسل شيء حتى تُملأ خانتا معرّف رقم الهاتف ورمز الوصول."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__notification_ids
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_form
+msgid "Notification"
+msgstr "إشعار"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Notification Channels"
+msgstr "قنوات الإشعارات"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__notification_count
+msgid "Notification Count"
+msgstr "عدد الإشعارات"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_alert_notification
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_notifications
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_list
+msgid "Notification History"
+msgstr "سجل الإشعارات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Notification Limits"
+msgstr "حدود الإشعارات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_graph
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_pivot
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#. module: afkary_product_alerts
+#. odoo-javascript
+#: code:addons/afkary_product_alerts/static/src/backend/dashboard.xml:0
+msgid "Notifications sent"
+msgstr "الإشعارات المرسلة"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Notifications sent this month"
+msgstr "الإشعارات المرسلة هذا الشهر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Notified"
+msgstr "تم التنبيه"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_page_follow
+msgid "Notify Me About Price Drops"
+msgstr "نبّهني عند انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Notify me again"
+msgstr "نبّهني مرة أخرى"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__source__import
+msgid "Odoo Stock Notification"
+msgstr "إشعار المخزون في أودو"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid ""
+"Official WhatsApp Business Platform (Cloud API). Only for customers who tick"
+" the WhatsApp consent box."
+msgstr ""
+"منصة WhatsApp Business الرسمية (Cloud API). فقط للعملاء الذين يضعون علامة "
+"الموافقة على واتساب."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "On the Website"
+msgstr "على الموقع"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid "One last step"
+msgstr "خطوة أخيرة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__order_id
+msgid "Order After Alert"
+msgstr "طلب بعد التنبيه"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_attribution_days
+msgid "Order Attribution Window (days)"
+msgstr "مدة إسناد الطلبات (أيام)"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__order_currency_id
+msgid "Order Currency"
+msgstr "عملة الطلب"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Orders after an alert"
+msgstr "الطلبات بعد التنبيه"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Out of stock"
+msgstr "غير متوفر"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_mail_mail
+msgid "Outgoing Mail"
+msgstr "البريد الصادر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__state__paused
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Paused"
+msgstr "موقوف مؤقتاً"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__state__pending
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_notifications_pending
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_alert_notification_pending
+msgid "Pending Notifications"
+msgstr "الإشعارات المنتظرة"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_phone_number_id
+msgid "Phone Number ID"
+msgstr "معرّف رقم الهاتف"
+
+#. module: afkary_product_alerts
+#: model:mail.template,subject:afkary_product_alerts.mail_template_confirm
+msgid "Please Confirm Your Product Alert"
+msgstr "يرجى تأكيد تنبيه المنتج"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid "Please confirm your product alert"
+msgstr "يرجى تأكيد تنبيه المنتج"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Please enter a valid WhatsApp number with its country code."
+msgstr "يرجى إدخال رقم واتساب صحيح مع رمز الدولة."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Please enter a valid email address."
+msgstr "يرجى إدخال بريد إلكتروني صحيح."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Please enter a valid target price."
+msgstr "يرجى إدخال سعر مستهدف صحيح."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Please tick the box to agree to receive alerts on WhatsApp."
+msgstr "يرجى وضع علامة في المربع للموافقة على استلام التنبيهات عبر واتساب."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__old_price
+msgid "Previous Price"
+msgstr "السعر السابق"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_product_block
+msgid "Previous price:"
+msgstr "السعر السابق:"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__alert_type__price_drop
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__kind__price_drop
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_subscriptions_price
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Price Drop"
+msgstr "انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model:mail.template,subject:afkary_product_alerts.mail_template_price_drop
+msgid "Price Drop Alert! Your Favourite Product Is Now Cheaper"
+msgstr "تنبيه انخفاض السعر! منتجك المفضّل أصبح أرخص"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_price_drop_enabled
+msgid "Price Drop Alerts"
+msgstr "تنبيهات انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_product_alert_price_drop
+msgid "Price Drop Subscribers"
+msgstr "المشتركون في انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_template_price_drop
+msgid "Price Drop Template"
+msgstr "قالب انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.price_history_view_graph
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.price_history_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_template_form_view
+msgid "Price History"
+msgstr "تاريخ السعر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_show_price_history
+msgid "Price History Chart"
+msgstr "رسم تاريخ السعر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_history_days
+msgid "Price History Shown (days)"
+msgstr "مدة تاريخ السعر المعروضة (أيام)"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Price and stock changes also wake the engine up within a minute."
+msgstr "تغييرات السعر والمخزون توقظ المحرك أيضاً خلال دقيقة."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Price drop alert"
+msgstr "تنبيه انخفاض السعر"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Price drop alerts"
+msgstr "تنبيهات انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model:ir.module.module,summary:base.module_afkary_product_alerts
+msgid "Price drop, target price and back-in-stock alerts with price history"
+msgstr "تنبيهات انخفاض السعر والسعر المستهدف وعودة التوفّر مع تاريخ السعر"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_digest_body
+msgid "Price drops on the products you follow"
+msgstr "انخفاض أسعار المنتجات التي تتابعها"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Price drops will be in your weekly deals email."
+msgstr "ستظهر انخفاضات الأسعار في رسالة العروض الأسبوعية."
+
+#. module: afkary_product_alerts
+#: model:portal.entry,description:afkary_product_alerts.portal_entry_product_alerts
+msgid "Price drops, target prices and back-in-stock alerts"
+msgstr "انخفاض الأسعار، والأسعار المستهدفة، وتنبيهات عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__pricelist_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__pricelist_id
+msgid "Pricelist"
+msgstr "قائمة الأسعار"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "قاعدة قائمة الأسعار"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__pricelist_id
+msgid ""
+"Pricelist the customer had when subscribing. Logged-in customers always get "
+"their current pricelist."
+msgstr ""
+"قائمة الأسعار التي كانت للعميل عند الاشتراك. العملاء المسجّلون يحصلون دائماً"
+" على قائمة أسعارهم الحالية."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Prices"
+msgstr "الأسعار"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Processing and Limits"
+msgstr "المعالجة والحدود"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_product_template
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__product_tmpl_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.price_history_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_afkary_product_alert_notification
+msgid "Product Alert Notification"
+msgstr "إشعار تنبيه منتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_afkary_product_alert
+msgid "Product Alert Subscription"
+msgstr "اشتراك تنبيه منتج"
+
+#. module: afkary_product_alerts
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_root
+#: model:res.groups.privilege,name:afkary_product_alerts.privilege_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Product Alerts"
+msgstr "تنبيهات المنتجات"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.client,name:afkary_product_alerts.action_alert_dashboard
+msgid "Product Alerts Analytics"
+msgstr "تحليلات تنبيهات المنتجات"
+
+#. module: afkary_product_alerts
+#: model:mail.template,name:afkary_product_alerts.mail_template_back_in_stock
+msgid "Product Alerts: Back in Stock"
+msgstr "تنبيهات المنتجات: عودة التوفّر"
+
+#. module: afkary_product_alerts
+#: model:mail.template,name:afkary_product_alerts.mail_template_confirm
+msgid "Product Alerts: Confirm Subscription"
+msgstr "تنبيهات المنتجات: تأكيد الاشتراك"
+
+#. module: afkary_product_alerts
+#: model:mail.template,name:afkary_product_alerts.mail_template_price_drop
+msgid "Product Alerts: Price Drop"
+msgstr "تنبيهات المنتجات: انخفاض السعر"
+
+#. module: afkary_product_alerts
+#: model:mail.template,name:afkary_product_alerts.mail_template_target_reached
+msgid "Product Alerts: Target Price Reached"
+msgstr "تنبيهات المنتجات: الوصول إلى السعر المستهدف"
+
+#. module: afkary_product_alerts
+#: model:mail.template,name:afkary_product_alerts.mail_template_digest
+msgid "Product Alerts: Weekly Deal Digest"
+msgstr "تنبيهات المنتجات: ملخص العروض الأسبوعي"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_afkary_product_alert_whatsapp
+msgid "Product Alerts: WhatsApp Cloud API"
+msgstr "تنبيهات المنتجات: WhatsApp Cloud API"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.server,name:afkary_product_alerts.ir_cron_check_alerts_ir_actions_server
+msgid "Product Alerts: check prices and availability"
+msgstr "تنبيهات المنتجات: فحص الأسعار والتوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.server,name:afkary_product_alerts.ir_cron_cleanup_ir_actions_server
+msgid "Product Alerts: clean up"
+msgstr "تنبيهات المنتجات: التنظيف"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.server,name:afkary_product_alerts.ir_cron_price_history_ir_actions_server
+msgid "Product Alerts: record website price history"
+msgstr "تنبيهات المنتجات: تسجيل تاريخ أسعار الموقع"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.server,name:afkary_product_alerts.ir_cron_send_notifications_ir_actions_server
+msgid "Product Alerts: send notifications"
+msgstr "تنبيهات المنتجات: إرسال الإشعارات"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_afkary_product_alert_pricing
+msgid "Product Alerts: website price and availability"
+msgstr "تنبيهات المنتجات: سعر الموقع والتوفّر"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.server,name:afkary_product_alerts.ir_cron_send_digest_ir_actions_server
+msgid "Product Alerts: weekly deal digest"
+msgstr "تنبيهات المنتجات: ملخص العروض الأسبوعي"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__source__product_card
+msgid "Product Card"
+msgstr "بطاقة المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__source__product_page
+msgid "Product Page"
+msgstr "صفحة المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__product_tmpl_id
+msgid "Product Template"
+msgstr "قالب المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_product_template_attribute_value
+msgid "Product Template Attribute Value"
+msgstr "قيمة خاصية قالب المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_product_product
+msgid "Product Variant"
+msgstr "خيار المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_afkary_product_price_history
+msgid "Product Website Price History"
+msgstr "تاريخ أسعار المنتج على الموقع"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Protect customers from too many messages."
+msgstr "احمِ العملاء من كثرة الرسائل."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__external_id
+msgid "Provider Message ID"
+msgstr "معرّف الرسالة لدى المزوّد"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__reference_price
+msgid "Reference Price"
+msgstr "السعر المرجعي"
+
+#. module: afkary_product_alerts
+#. odoo-javascript
+#: code:addons/afkary_product_alerts/static/src/backend/dashboard.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Remove"
+msgstr "حذف"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_form
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_digest_body
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_product_block
+msgid "SHOP NOW"
+msgstr "تسوّق الآن"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Save"
+msgstr "حفظ"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Scheduled Processing"
+msgstr "المعالجة المجدولة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "See My Product Alerts"
+msgstr "عرض تنبيهات منتجاتي"
+
+#. module: afkary_product_alerts
+#: model:res.groups,comment:afkary_product_alerts.group_alert_user
+msgid "Sees subscriptions, notification history and analytics."
+msgstr "يرى الاشتراكات وسجل الإشعارات والتحليلات."
+
+#. module: afkary_product_alerts
+#: model:ir.model,website_form_label:afkary_product_alerts.model_mail_mail
+msgid "Send an E-mail"
+msgstr "إرسال بريد إلكتروني"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__state__sent
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Sent"
+msgstr "مرسل"
+
+#. module: afkary_product_alerts
+#: model:mail.template,description:afkary_product_alerts.mail_template_back_in_stock
+#: model:mail.template,description:afkary_product_alerts.mail_template_confirm
+#: model:mail.template,description:afkary_product_alerts.mail_template_digest
+#: model:mail.template,description:afkary_product_alerts.mail_template_price_drop
+#: model:mail.template,description:afkary_product_alerts.mail_template_target_reached
+msgid ""
+"Sent by Afkary Smart Product Alerts. The email body is the view \"Product "
+"Alert Email\" (same design in every language)."
+msgstr ""
+"أُرسلت بواسطة تنبيهات المنتجات الذكية من أفكاري. محتوى الرسالة هو العرض "
+"«Product Alert Email» (التصميم نفسه بكل اللغات)."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__digest_id
+msgid "Sent in Digest"
+msgstr "أُرسل في الملخص"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_product_alert_settings
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Since"
+msgstr "منذ"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__state
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "Stay Updated on This Product"
+msgstr "ابقَ على اطلاع بهذا المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_stock_move
+msgid "Stock Move"
+msgstr "حركة مخزون"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_guest_manage
+msgid "Stop all my alerts"
+msgstr "أوقف جميع تنبيهاتي"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "Stop these alerts"
+msgstr "أوقف هذه التنبيهات"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_unsubscribe
+msgid "Stop this alert?"
+msgstr "إيقاف هذا التنبيه؟"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Subscribed On"
+msgstr "تاريخ الاشتراك"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__subscriber_key
+msgid "Subscriber Key"
+msgstr "مفتاح المشترك"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_product_alert_by_product
+msgid "Subscribers by Product"
+msgstr "المشتركون حسب المنتج"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Subscription Month"
+msgstr "شهر الاشتراك"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__subscription_price
+msgid "Subscription Price"
+msgstr "السعر عند الاشتراك"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "Subscription Rules"
+msgstr "قواعد الاشتراك"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "Superseded by a later price in the digest"
+msgstr "استُبدل بسعر أحدث في الملخص"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Switch to instant alerts"
+msgstr "التحويل إلى التنبيهات الفورية"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Switch to weekly digest"
+msgstr "التحويل إلى الملخص الأسبوعي"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.portal_my_product_alerts
+msgid ""
+"Tap the bell on any product to follow its price or to be told when it is "
+"back in stock."
+msgstr ""
+"اضغط على الجرس في أي منتج لمتابعة سعره أو لتُبلَّغ عند توفّره من جديد."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__target_price
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__target_price
+msgid "Target Price"
+msgstr "السعر المستهدف"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__kind__target_reached
+msgid "Target Price Reached"
+msgstr "الوصول إلى السعر المستهدف"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_template_target_reached
+msgid "Target Price Template"
+msgstr "قالب السعر المستهدف"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__target_reached
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Target Reached"
+msgstr "تم الوصول للهدف"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__target_reached_date
+msgid "Target Reached Date"
+msgstr "تاريخ الوصول للهدف"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Target price"
+msgstr "السعر المستهدف"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Target price reached"
+msgstr "تم الوصول إلى السعر المستهدف"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Target price removed: you will be told about any price drop."
+msgstr "تم حذف السعر المستهدف: سنبلغك بأي انخفاض في السعر."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "Target reached"
+msgstr "تم الوصول للهدف"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_header_image
+msgid "Templates Have an Image Header"
+msgstr "القوالب تحتوي على صورة في الترويسة"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_confirm_body
+msgid "Thank you for choosing"
+msgstr "شكراً لاختيارك"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_digest_body
+msgid "Thank you for shopping with"
+msgstr "شكراً لتسوّقك من"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Thank you! We'll let you know as soon as there is news about %s."
+msgstr "شكراً لك! سنخبرك فور وجود أي جديد بشأن %s."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "The customer will receive no more notifications for this alert."
+msgstr "لن يستلم العميل أي إشعارات أخرى لهذا التنبيه."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid ""
+"The product you were waiting for is now available again! Hurry and visit our"
+" website to purchase it."
+msgstr "المنتج الذي كنت تنتظره متوفر الآن من جديد! أسرع وزر موقعنا لشرائه."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.actions.act_window,help:afkary_product_alerts.action_price_history
+msgid ""
+"The public website price of every published product is recorded each night, "
+"and whenever a followed product is checked. Only changes are stored."
+msgstr ""
+"يُسجَّل سعر الموقع العام لكل منتج منشور كل ليلة، وكلما فُحص منتج متابَع. "
+"تُحفظ التغييرات فقط."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+#: model:ir.model.constraint,message:afkary_product_alerts.constraint_afkary_product_alert_target_positive
+msgid "The target price cannot be negative."
+msgstr "لا يمكن أن يكون السعر المستهدف سالباً."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "The variant must belong to the product."
+msgstr "يجب أن ينتمي الخيار إلى المنتج."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "These alerts are turned off."
+msgstr "هذه التنبيهات متوقفة."
+
+#. module: afkary_product_alerts
+#: model:ir.model.constraint,message:afkary_product_alerts.constraint_afkary_product_alert_notification_event_channel_unique
+msgid "This alert was already notified for this event."
+msgstr "تم التنبيه بهذا الحدث مسبقاً."
+
+#. module: afkary_product_alerts
+#: model:ir.model.constraint,message:afkary_product_alerts.constraint_afkary_product_alert_subscription_unique
+msgid ""
+"This customer already follows this product for this alert type: update that "
+"subscription instead."
+msgstr ""
+"هذا العميل يتابع هذا المنتج بالفعل لنوع التنبيه هذا: عدّل ذلك الاشتراك بدلاً"
+" من ذلك."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "This product is not available on our website."
+msgstr "هذا المنتج غير متاح على موقعنا."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "This variant does not belong to the product."
+msgstr "هذا الخيار لا ينتمي إلى المنتج."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Too many requests. Please try again in a little while."
+msgstr "طلبات كثيرة جداً. يرجى المحاولة بعد قليل."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__order_amount
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_unsubscribe
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_form
+msgid "Unsubscribe"
+msgstr "إلغاء الاشتراك"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_frame
+msgid "Unsubscribe from this alert"
+msgstr "إلغاء الاشتراك من هذا التنبيه"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__state__cancelled
+msgid "Unsubscribed"
+msgstr "ملغى الاشتراك"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__unsubscribed_date
+msgid "Unsubscribed Date"
+msgstr "تاريخ إلغاء الاشتراك"
+
+#. module: afkary_product_alerts
+#: model:res.groups,name:afkary_product_alerts.group_alert_user
+msgid "User"
+msgstr "المستخدم"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__product_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__product_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__product_id
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.price_history_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Variant"
+msgstr "الخيار"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "View product"
+msgstr "عرض المنتج"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_message
+msgid "View the product"
+msgstr "عرض المنتج"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__state__digest
+msgid "Waiting for Digest"
+msgstr "بانتظار الملخص"
+
+#. module: afkary_product_alerts
+#. odoo-javascript
+#: code:addons/afkary_product_alerts/static/src/backend/dashboard.xml:0
+msgid "Waiting to be sent"
+msgstr "بانتظار الإرسال"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "We sent you an email: click the link in it to start your alerts."
+msgstr "أرسلنا لك رسالة بريد: اضغط الرابط فيها لتبدأ تنبيهاتك."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "We'll notify you as soon as it is back in stock."
+msgstr "سنبلغك فور توفّره من جديد."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "We'll notify you as soon as the price drops."
+msgstr "سنبلغك فور انخفاض السعر."
+
+#. module: afkary_product_alerts
+#: model:ir.model,name:afkary_product_alerts.model_website
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__website_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__website_id
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_price_history__website_id
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__channel__website
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "Website"
+msgstr "الموقع"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_website_enabled
+msgid "Website Notifications"
+msgstr "إشعارات الموقع"
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_price_history
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_price_history
+msgid "Website Price History"
+msgstr "تاريخ أسعار الموقع"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__subscription_price
+msgid "Website price when subscribing."
+msgstr "سعر الموقع عند الاشتراك."
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_digest_enabled
+msgid "Weekly Deal Digest"
+msgstr "ملخص العروض الأسبوعي"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert__delivery_mode__digest
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__kind__digest
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "Weekly Digest"
+msgstr "ملخص أسبوعي"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,help:afkary_product_alerts.field_afkary_product_alert__delivery_mode
+msgid ""
+"Weekly Digest: price drops are grouped in one email a week. Target price and"
+" back-in-stock alerts are always sent at once."
+msgstr ""
+"الملخص الأسبوعي: تُجمع انخفاضات الأسعار في رسالة واحدة أسبوعياً. تنبيهات "
+"السعر المستهدف وعودة التوفّر تُرسل دائماً فوراً."
+
+#. module: afkary_product_alerts
+#: model:ir.actions.act_window,name:afkary_product_alerts.action_alert_digest
+#: model:ir.ui.menu,name:afkary_product_alerts.menu_notifications_digest
+msgid "Weekly Digests"
+msgstr "الملخصات الأسبوعية"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Weekly digest turned on."
+msgstr "تم تفعيل الملخص الأسبوعي."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "What customers see"
+msgstr "ما يراه العملاء"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields.selection,name:afkary_product_alerts.selection__afkary_product_alert_notification__channel__whatsapp
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_notification_view_search
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__whatsapp_consent
+msgid "WhatsApp Consent"
+msgstr "موافقة واتساب"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_res_config_settings__afk_pa_whatsapp_enabled
+msgid "WhatsApp Notifications"
+msgstr "إشعارات واتساب"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__whatsapp_number
+msgid "WhatsApp Number"
+msgstr "رقم واتساب"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "WhatsApp Opt-in"
+msgstr "الموافقة على واتساب"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/whatsapp.py:0
+msgid "WhatsApp is not configured (phone number ID / access token)."
+msgstr "واتساب غير مُهيّأ (معرّف رقم الهاتف / رمز الوصول)."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "WhatsApp number <span class=\"text-muted\">(optional)</span>"
+msgstr "رقم واتساب <span class=\"text-muted\">(اختياري)</span>"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert__whatsapp_consent_date
+msgid "Whatsapp Consent Date"
+msgstr "تاريخ موافقة واتساب"
+
+#. module: afkary_product_alerts
+#: model:ir.model.fields,field_description:afkary_product_alerts.field_afkary_product_alert_notification__whatsapp_number
+msgid "Whatsapp Number"
+msgstr "رقم واتساب"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_cards
+msgid "When subscribed"
+msgstr "عند الاشتراك"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.product_alert_view_search
+msgid "With Target Price"
+msgstr "مع سعر مستهدف"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid ""
+"You already follow %s products. Remove some alerts in My Product Alerts "
+"first."
+msgstr ""
+"أنت تتابع بالفعل %s منتجاً. احذف بعض التنبيهات من «تنبيهات منتجاتي» أولاً."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "You are not allowed to see the product alerts dashboard."
+msgstr "غير مسموح لك برؤية لوحة تنبيهات المنتجات."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "You are unsubscribed"
+msgstr "تم إلغاء اشتراكك"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_guest_manage
+msgid "You don't follow any product right now."
+msgstr "أنت لا تتابع أي منتج حالياً."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_frame
+msgid ""
+"You receive this email because you asked to follow this product on our "
+"website."
+msgstr "تصلك هذه الرسالة لأنك طلبت متابعة هذا المنتج على موقعنا."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "You save %(amount)s (%(pct)s%%)"
+msgstr "توفّر %(amount)s (%(pct)s%%)"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.page_unsubscribe
+msgid "You will no longer receive alerts for"
+msgstr "لن تصلك بعد الآن تنبيهات عن"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "You will not receive more alerts for %s."
+msgstr "لن تصلك تنبيهات أخرى عن %s."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "You're all set!"
+msgstr "تم كل شيء!"
+
+#. module: afkary_product_alerts
+#: model:mail.template,subject:afkary_product_alerts.mail_template_target_reached
+msgid "Your Target Price Has Been Reached!"
+msgstr "وصلنا إلى سعرك المستهدف!"
+
+#. module: afkary_product_alerts
+#: model:mail.template,subject:afkary_product_alerts.mail_template_digest
+msgid "Your Weekly Deals: Prices Dropped on Products You Follow"
+msgstr "عروضك الأسبوعية: انخفضت أسعار منتجات تتابعها"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid "Your alert is active"
+msgstr "تنبيهك نشط"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "Your email"
+msgstr "بريدك الإلكتروني"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Your favourite product is now cheaper!"
+msgstr "منتجك المفضّل أصبح أرخص!"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_alert_body
+msgid "Your target price has been reached!"
+msgstr "وصلنا إلى سعرك المستهدف!"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+msgid ""
+"Your target price is %(target)s. We'll notify you when this product reaches "
+"your preferred price."
+msgstr ""
+"سعرك المستهدف هو %(target)s. سننبّهك عندما يصل هذا المنتج إلى السعر الذي "
+"تفضّله."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/controllers/main.py:0
+#: code:addons/afkary_product_alerts/models/product_alert.py:0
+msgid "Your target price must be lower than the current price (%s)."
+msgstr "يجب أن يكون سعرك المستهدف أقل من السعر الحالي (%s)."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "Your target price must be lower than the current price."
+msgstr "يجب أن يكون سعرك المستهدف أقل من السعر الحالي."
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_product_block
+msgid "Your target price:"
+msgstr "سعرك المستهدف:"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_digest_body
+msgid "Your weekly deals"
+msgstr "عروضك الأسبوعية"
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/notification.py:0
+msgid "Your weekly deals digest."
+msgstr "ملخص عروضك الأسبوعي."
+
+#. module: afkary_product_alerts
+#. odoo-python
+#: code:addons/afkary_product_alerts/models/whatsapp.py:0
+msgid "customer"
+msgstr "عميل"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.res_config_settings_view_form
+msgid "e.g. 106540352242922"
+msgstr "مثال: 106540352242922"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "e.g. 3.500"
+msgstr "مثال: 3.500"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.alert_modal
+msgid "you@example.com"
+msgstr "you@example.com"
+
+#. module: afkary_product_alerts
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts.mail_product_block
+msgid "● In stock now"
+msgstr "● متوفر الآن"

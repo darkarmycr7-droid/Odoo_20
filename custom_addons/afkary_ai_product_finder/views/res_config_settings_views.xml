@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<record id="res_config_settings_view_form" model="ir.ui.view">
+    <field name="name">res.config.settings.view.form.inherit.afkary.ai.product.finder</field>
+    <field name="model">res.config.settings</field>
+    <field name="priority">91</field>
+    <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//block[@id='website_info_settings']" position="after">
+            <block title="AI Product Finder" id="afk_ai_settings" invisible="not website_id">
+                <setting id="afk_ai_enabled" help="Show the shopping assistant button on every page of this website">
+                    <field name="afk_ai_enabled"/>
+                    <div class="mt8" invisible="not afk_ai_enabled">
+                        <button type="object" name="action_afk_ai_texts" string="Welcome message and suggested questions" class="btn-link" icon="east"/>
+                    </div>
+                </setting>
+                <setting id="afk_ai_provider" string="AI Provider" invisible="not afk_ai_enabled"
+                         help="The AI only reads what the customer writes. Products and prices always come from Odoo.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label class="col-lg-4" string="Provider" for="afk_ai_provider"/>
+                            <field name="afk_ai_provider" required="website_id"/>
+                        </div>
+                        <div invisible="afk_ai_provider in (False, 'none')">
+                            <div class="row mt8">
+                                <label class="col-lg-4" string="API key" for="afk_ai_api_key"/>
+                                <field name="afk_ai_api_key" password="True"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="col-lg-4" string="Model" for="afk_ai_model"/>
+                                <field name="afk_ai_model" placeholder="claude-opus-5-5"/>
+                            </div>
+                            <div class="row mt8">
+                                <label class="col-lg-4" string="Requests per day" for="afk_ai_daily_limit"/>
+                                <field name="afk_ai_daily_limit"/>
+                            </div>
+                            <div class="text-warning mt8" invisible="afk_ai_api_key">
+                                Without an API key, the built-in keyword search answers customers.
+                            </div>
+                            <div class="mt8" invisible="not afk_ai_api_key">
+                                <button type="object" name="action_afk_ai_test" string="Test the connection" class="btn-link" icon="east"/>
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="afk_ai_results" string="Search Results" help="What the assistant shows" invisible="not afk_ai_enabled">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label class="col-lg-6" string="Maximum products per search" for="afk_ai_max_results"/>
+                            <field name="afk_ai_max_results"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-6" string="Relevance threshold (0 to 100)" for="afk_ai_threshold"/>
+                            <field name="afk_ai_threshold"/>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="afk_ai_recommend" invisible="not afk_ai_enabled"
+                         help="Suggest popular products when nothing matches, and accessories or products bought together after an addition to the cart">
+                    <field name="afk_ai_recommend"/>
+                </setting>
+                <setting id="afk_ai_memory" invisible="not afk_ai_enabled"
+                         help="Let customers refine their request, for example “only the blue ones”">
+                    <field name="afk_ai_memory"/>
+                </setting>
+            </block>
+        </xpath>
+    </field>
+</record>
+
+</odoo>

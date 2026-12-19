@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="afkary_advanced_reports.KpiCard">
+        <div class="afk-kpi" t-att-class="{'afk-kpi-clickable': this.clickable, 'afk-kpi-restricted': this.kpi.restricted}"
+             t-att-role="this.clickable ? 'button' : undefined" t-att-tabindex="this.clickable ? 0 : undefined"
+             t-att-title="this.kpi.source"
+             t-on-click="() => this.open()" t-on-keydown="(ev) => ev.key === 'Enter' and this.open()">
+            <div class="afk-kpi-label" t-out="this.kpi.label"/>
+            <t t-if="this.kpi.restricted">
+                <div class="afk-kpi-value afk-kpi-muted"><i class="oi me-2" data-icon="lock" aria-hidden="true"/>Restricted</div>
+                <div class="afk-kpi-foot">Your Odoo access rights do not cover this figure.</div>
+            </t>
+            <t t-else="">
+                <div class="afk-kpi-value" t-out="this.value"/>
+                <div class="afk-kpi-foot">
+                    <t t-if="this.kpi.comparable">
+                        <span t-if="this.growth" class="afk-trend" t-att-class="this.trendClass">
+                            <i class="oi me-1" t-att-data-icon="this.trendIcon" aria-hidden="true"/>
+                            <t t-out="this.growth"/>
+                        </span>
+                        <span t-elif="this.kpi.previous" class="afk-trend afk-trend-flat"
+                              title="The previous figure has the opposite sign: a percentage would be misleading.">Not comparable</span>
+                        <span t-else="" class="afk-trend afk-trend-flat">No data in previous period</span>
+                        <span t-if="this.kpi.previous" class="afk-kpi-prev">vs <t t-out="this.previous"/></span>
+                    </t>
+                    <t t-foreach="this.details" t-as="detail" t-key="detail_index">
+                        <span class="afk-kpi-detail"><t t-out="detail.label"/>: <b t-out="detail.value"/></span>
+                    </t>
+                </div>
+                <div class="afk-kpi-source" t-out="this.kpi.source"/>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_modern.Clock">
+        <div class="pm-clock d-flex align-items-center gap-2" aria-live="off">
+            <i class="oi" data-icon="calendar_today" aria-hidden="true"/>
+            <div class="d-flex flex-column lh-1">
+                <span class="pm-clock-time" t-out="this.time"/>
+                <span class="pm-clock-date" t-out="this.date"/>
+            </div>
+        </div>
+    </t>
+</templates>

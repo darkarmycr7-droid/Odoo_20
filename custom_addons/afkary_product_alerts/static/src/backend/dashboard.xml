@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="afkary_product_alerts.Dashboard">
+        <div class="o_action afk-pa-dash">
+            <ControlPanel>
+                <t t-set-slot="control-panel-actions">
+                    <button class="btn btn-secondary btn-sm" t-on-click="() => this.load()">
+                        <i class="oi me-1" data-icon="refresh" aria-hidden="true"/>Refresh
+                    </button>
+                </t>
+            </ControlPanel>
+            <div class="o_content afk-pa-dash-content" t-if="this.state.data">
+                <div class="afk-pa-kpis">
+                    <t t-foreach="this.state.data.kpis" t-as="kpi" t-key="kpi.key">
+                        <button type="button" class="afk-pa-kpi" t-att-class="{'afk-pa-kpi-warn': kpi.warn}" t-on-click="() => this.openKpi(kpi)">
+                            <span class="afk-pa-kpi-icon"><i class="oi" t-att-data-icon="kpi.icon" aria-hidden="true"/></span>
+                            <span class="afk-pa-kpi-value" t-out="kpi.value"/>
+                            <span class="afk-pa-kpi-label" t-out="kpi.label"/>
+                            <span t-if="kpi.amount" class="afk-pa-kpi-extra" t-out="this.amount(kpi.amount)"/>
+                        </button>
+                    </t>
+                </div>
+                <div class="afk-pa-panels">
+                    <section class="afk-pa-panel">
+                        <h3>Most followed products</h3>
+                        <p t-if="!this.state.data.top_products.length" class="text-muted">No subscription yet.</p>
+                        <t t-set="max1" t-value="this.maxCount(this.state.data.top_products)"/>
+                        <t t-foreach="this.state.data.top_products" t-as="row" t-key="row.id">
+                            <button type="button" class="afk-pa-bar-row" t-on-click="() => this.openProduct(row)">
+                                <span class="afk-pa-bar-name" t-out="row.name"/>
+                                <span class="afk-pa-bar"><span t-att-style="'width:' + (row.count / max1 * 100) + '%'"/></span>
+                                <span class="afk-pa-bar-count" t-out="row.count"/>
+                            </button>
+                        </t>
+                    </section>
+                    <section class="afk-pa-panel">
+                        <h3>Highest back-in-stock demand</h3>
+                        <p t-if="!this.state.data.top_demand.length" class="text-muted">Nobody is waiting for a product.</p>
+                        <t t-set="max2" t-value="this.maxCount(this.state.data.top_demand)"/>
+                        <t t-foreach="this.state.data.top_demand" t-as="row" t-key="row.id">
+                            <button type="button" class="afk-pa-bar-row" t-on-click="() => this.openProduct(row, 'back_in_stock')">
+                                <span class="afk-pa-bar-name" t-out="row.name"/>
+                                <span class="afk-pa-bar afk-pa-bar-olive"><span t-att-style="'width:' + (row.count / max2 * 100) + '%'"/></span>
+                                <span class="afk-pa-bar-count" t-out="row.count"/>
+                            </button>
+                        </t>
+                    </section>
+                    <section class="afk-pa-panel">
+                        <h3>Notifications sent</h3>
+                        <t t-foreach="this.state.data.sent_by_kind" t-as="row" t-key="row_index">
+                            <div class="afk-pa-kv"><span t-out="row.label"/><strong t-out="row.value"/></div>
+                        </t>
+                        <div class="afk-pa-kv text-muted"><span>Waiting to be sent</span><strong t-out="this.state.data.pending"/></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

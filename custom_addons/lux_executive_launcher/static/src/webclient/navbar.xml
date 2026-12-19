@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!--
+        Replace the MuK full-screen apps dropdown by a button opening the
+        Executive Launcher. Same hotkey (H), same position, same title.
+        The mobile burger sidebar from Odoo is left untouched.
+    -->
+    <t t-name="lux_executive_launcher.NavBar.AppsMenu" t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//AppsMenu" position="replace">
+            <button type="button" class="o_lux_home_btn" data-hotkey="h" title="Home Menu"
+                    data-available-offline="" t-on-click="() => this.openExecutiveLauncher()">
+                <i class="oi" data-icon="apps"/>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

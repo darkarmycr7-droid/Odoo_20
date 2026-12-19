@@ -1,0 +1,116 @@
+.afk-pa-dash-content {
+    padding: 1.25rem;
+    background: #F8F6F3;
+}
+.afk-pa-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.9rem;
+}
+.afk-pa-kpi {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 0.75rem;
+    text-align: start;
+    padding: 1rem;
+    border: 1px solid #ECE4DA;
+    border-radius: 0.75rem;
+    background: #FFF;
+    &:hover {
+        border-color: #6B4A33;
+    }
+}
+.afk-pa-kpi-icon {
+    grid-row: 1 / span 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: #F3EBE3;
+    color: #6B4A33;
+}
+.afk-pa-kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+.afk-pa-kpi-label {
+    color: #6E6259;
+    font-size: 0.85rem;
+}
+.afk-pa-kpi-extra {
+    font-size: 0.8rem;
+    color: #3D7A4F;
+    font-weight: 600;
+}
+.afk-pa-kpi-warn {
+    border-color: #E6B8AA;
+    .afk-pa-kpi-icon {
+        background: #F6E7E1;
+        color: #9A4B32;
+    }
+}
+.afk-pa-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+}
+.afk-pa-panel {
+    padding: 1rem 1.1rem;
+    border: 1px solid #ECE4DA;
+    border-radius: 0.75rem;
+    background: #FFF;
+    h3 {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+}
+.afk-pa-bar-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 2rem;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    &:hover .afk-pa-bar-name {
+        color: #6B4A33;
+        text-decoration: underline;
+    }
+}
+.afk-pa-bar-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.afk-pa-bar {
+    height: 0.5rem;
+    border-radius: 1rem;
+    background: #F1ECE6;
+    overflow: hidden;
+    > span {
+        display: block;
+        height: 100%;
+        border-radius: 1rem;
+        background: #9A4B32;
+    }
+    &.afk-pa-bar-olive > span {
+        background: #5B6150;
+    }
+}
+.afk-pa-bar-count {
+    text-align: end;
+    font-weight: 600;
+}
+.afk-pa-kv {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid #F1ECE6;
+}

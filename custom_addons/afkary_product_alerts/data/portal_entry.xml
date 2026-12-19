@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="portal_entry_product_alerts" model="portal.entry">
+        <field name="name">My Product Alerts</field>
+        <field name="description">Price drops, target prices and back-in-stock alerts</field>
+        <field name="url">/my/product-alerts</field>
+        <field name="image" type="bytes" file="afkary_product_alerts/static/src/img/bell.svg"/>
+        <field name="placeholder_count">afk_product_alert_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="55"/>
+    </record>
+</odoo>

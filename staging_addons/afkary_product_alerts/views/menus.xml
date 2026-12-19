@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Product Alerts" sequence="62"
+              web_icon="afkary_product_alerts,static/description/icon.png"
+              groups="afkary_product_alerts.group_alert_user"/>
+
+    <menuitem id="menu_dashboard" name="Analytics" parent="menu_root" action="action_alert_dashboard" sequence="5"/>
+
+    <menuitem id="menu_subscriptions" name="Alert Subscriptions" parent="menu_root" sequence="10">
+        <menuitem id="menu_subscriptions_all" name="All Subscribers" action="action_product_alert" sequence="1"/>
+        <menuitem id="menu_subscriptions_product" name="By Product" action="action_product_alert_by_product" sequence="2"/>
+        <menuitem id="menu_subscriptions_price" name="Price Drop" action="action_product_alert_price_drop" sequence="3"/>
+        <menuitem id="menu_subscriptions_stock" name="Back in Stock" action="action_product_alert_back_in_stock" sequence="4"/>
+    </menuitem>
+
+    <menuitem id="menu_notifications" name="Notification History" parent="menu_root" sequence="20">
+        <menuitem id="menu_notifications_all" name="All Notifications" action="action_alert_notification" sequence="1"/>
+        <menuitem id="menu_notifications_pending" name="Pending" action="action_alert_notification_pending" sequence="2"/>
+        <menuitem id="menu_notifications_failed" name="Failed" action="action_alert_notification_failed" sequence="3"/>
+        <menuitem id="menu_notifications_digest" name="Weekly Digests" action="action_alert_digest" sequence="4"/>
+        <menuitem id="menu_price_history" name="Website Price History" action="action_price_history" sequence="10"/>
+    </menuitem>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90" groups="afkary_product_alerts.group_alert_manager">
+        <menuitem id="menu_settings" name="Settings" action="action_product_alert_settings" sequence="1"/>
+        <menuitem id="menu_email_templates" name="Email Templates" action="action_alert_email_templates" sequence="2"/>
+        <menuitem id="menu_email_views" name="Email Design" action="action_alert_email_views" sequence="3" groups="base.group_no_one"/>
+    </menuitem>
+</odoo>

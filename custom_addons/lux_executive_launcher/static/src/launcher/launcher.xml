@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- ================================================================ icon -->
+    <t t-name="lux_executive_launcher.Icon">
+        <svg t-att-class="'o_lux_icon ' + (this.props.className or '')"
+             t-att-width="this.size" t-att-height="this.size" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path t-foreach="this.paths" t-as="d" t-key="d_index" t-att-d="d"
+                  t-att-fill="this.props.filled ? 'currentColor' : 'none'"/>
+        </svg>
+    </t>
+
+    <!-- =============================================================== clock -->
+    <t t-name="lux_executive_launcher.Clock">
+        <t t-if="this.props.mode === 'compact'">
+            <span class="o_lux_clock_compact">
+                <span class="o_lux_clock_compact_date" t-out="this.compactDate"/>
+                <span class="o_lux_clock_compact_sep"/>
+                <span class="o_lux_clock_compact_time" t-out="this.compactTime"/>
+            </span>
+        </t>
+        <t t-else="">
+            <div class="o_lux_clock" role="timer" aria-live="off">
+                <span class="o_lux_clock_digits" t-out="this.hours"/>
+                <span class="o_lux_clock_colon">:</span>
+                <span class="o_lux_clock_digits" t-out="this.minutes"/>
+                <span class="o_lux_clock_side">
+                    <span class="o_lux_clock_seconds" t-out="this.seconds"/>
+                    <span t-if="this.meridiem" class="o_lux_clock_meridiem" t-out="this.meridiem"/>
+                </span>
+            </div>
+        </t>
+    </t>
+
+    <!-- =========================================================== particles -->
+    <t t-name="lux_executive_launcher.Particles">
+        <canvas class="o_lux_particles" t-ref="this.canvasRef" aria-hidden="true"/>
+    </t>
+
+    <!-- ============================================================ app card -->
+    <t t-name="lux_executive_launcher.AppCard">
+        <a class="o_lux_app"
+           t-att-href="app.href"
+           t-att-data-menu-xmlid="app.xmlid"
+           t-att-data-app-id="app.id"
+           t-att-class="{ 'o_lux_opening': this.state.openingId === app.id, 'o_lux_is_favorite': this.isFavorite(app) }"
+           t-att-style="'--i:' + (app_index or 0)"
+           t-on-click="(ev) => this.openApp(app, ev)">
+            <span class="o_lux_app_sheen" aria-hidden="true"/>
+            <span class="o_lux_app_icon">
+                <t t-if="this.appIcon(app)">
+                    <LuxIcon name="this.appIcon(app)" size="28"/>
+                </t>
+                <t t-elif="app.webIconData">
+                    <img t-att-src="app.webIconData" t-att-alt="app.label" loading="lazy"/>
+                </t>
+                <t t-elif="app.webIcon">
+                    <i t-att-class="app.webIcon.icon"/>
+                </t>
+                <t t-else="">
+                    <LuxIcon name="'default'" size="28"/>
+                </t>
+            </span>
+            <span class="o_lux_app_text">
+                <span class="o_lux_app_name" t-out="app.label"/>
+                <span class="o_lux_app_desc" t-out="this.appDescription(app)"/>
+            </span>
+            <button type="button" class="o_lux_fav"
+                    t-att-class="{ 'o_lux_fav_on': this.isFavorite(app) }"
+                    t-att-title="this.isFavorite(app) ? 'Remove from favourites' : 'Add to favourites'"
+                    t-att-aria-pressed="this.isFavorite(app) ? 'true' : 'false'"
+                    t-on-click="(ev) => this.toggleFavorite(app, ev)">
+                <LuxIcon name="'star'" size="15" filled="this.isFavorite(app)"/>
+            </button>
+            <span class="o_lux_app_go" aria-hidden="true"><LuxIcon name="'arrow'" size="15"/></span>
+        </a>
+    </t>
+
+    <!-- ============================================================ launcher -->
+    <t t-name="lux_executive_launcher.Launcher">
+        <div class="o_lux_launcher"
+             t-att-class="{
+                'o_lux_sidebar_collapsed': this.state.sidebarCollapsed,
+                'o_lux_sidebar_open': this.state.sidebarOpen,
+                'o_lux_ready': this.state.ready,
+             }">
+
+            <!-- ambient background -->
+            <div class="o_lux_backdrop" aria-hidden="true">
+                <div class="o_lux_glow o_lux_glow_a"/>
+                <div class="o_lux_glow o_lux_glow_b"/>
+                <div class="o_lux_grid_lines"/>
+                <LuxParticles/>
+                <div class="o_lux_vignette"/>
+            </div>
+
+            <!-- ======================================================= sidebar -->
+            <div class="o_lux_scrim" t-on-click="() => this.state.sidebarOpen = false"/>
+            <aside class="o_lux_sidebar" aria-label="Launcher navigation">
+                <div class="o_lux_sidebar_brand">
+                    <span class="o_lux_monogram"><t t-out="(this.company.name or 'O')[0]"/></span>
+                    <span class="o_lux_sidebar_brand_text">
+                        <span class="o_lux_sidebar_brand_name" t-out="this.company.name"/>
+                        <span class="o_lux_sidebar_brand_sub">Executive Suite</span>
+                    </span>
+                </div>
+                <nav class="o_lux_nav">
+                    <span class="o_lux_nav_caption">Navigate</span>
+                    <t t-foreach="this.navItems" t-as="item" t-key="item.key">
+                        <button type="button" class="o_lux_nav_item"
+                                t-att-class="{ 'o_lux_active': this.state.activeNav === item.key }"
+                                t-att-title="item.label"
+                                t-on-click="() => this.onNav(item)">
+                            <span class="o_lux_nav_marker" aria-hidden="true"/>
+                            <LuxIcon name="item.icon" size="19"/>
+                            <span class="o_lux_nav_label" t-out="item.label"/>
+                            <span t-if="item.key === 'favorites' and this.state.data.preferences.favorites.length"
+                                  class="o_lux_nav_count" t-out="this.state.data.preferences.favorites.length"/>
+                        </button>
+                    </t>
+                </nav>
+                <div class="o_lux_sidebar_footer">
+                    <button type="button" class="o_lux_nav_item o_lux_palette_btn" title="Search everything (Ctrl+K)"
+                            t-on-click="() => this.openCommandPalette()">
+                        <span class="o_lux_nav_marker" aria-hidden="true"/>
+                        <LuxIcon name="'keyboard'" size="19"/>
+                        <span class="o_lux_nav_label">Command palette</span>
+                    </button>
+                    <button type="button" class="o_lux_collapse" t-on-click="() => this.toggleSidebar()"
+                            t-att-title="this.state.sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+                        <LuxIcon name="this.state.sidebarCollapsed ? 'chevron_right' : 'chevron_left'" size="16"/>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- ========================================================= stage -->
+            <div class="o_lux_stage">
+
+                <!-- top bar -->
+                <header class="o_lux_topbar">
+                    <button type="button" class="o_lux_icon_btn o_lux_burger" title="Menu" t-on-click="() => this.toggleSidebar()">
+                        <LuxIcon name="'menu'" size="20"/>
+                    </button>
+                    <div class="o_lux_company">
+                        <img t-if="this.state.data.profile.company_has_logo and !this.state.logoFailed" class="o_lux_company_logo" t-att-src="this.companyLogoUrl"
+                             t-att-alt="this.company.name" t-on-error="() => this.state.logoFailed = true"/>
+                        <span class="o_lux_company_name" t-out="this.company.name"/>
+                    </div>
+
+                    <label class="o_lux_search" t-att-class="{ 'o_lux_search_active': this.state.searchFocused or this.isSearching }">
+                        <LuxIcon name="'search'" size="17"/>
+                        <input type="search" t-ref="this.searchRef"
+                               placeholder="Search apps &amp; menus…"
+                               aria-label="Search applications and menus"
+                               autocomplete="off" spellcheck="false"
+                               t-att-value="this.state.search"
+                               t-on-input="(ev) => this.onSearchInput(ev)"
+                               t-on-keydown="(ev) => this.onSearchKeydown(ev)"
+                               t-on-focus="() => this.state.searchFocused = true"
+                               t-on-blur="() => this.state.searchFocused = false"/>
+                        <button t-if="this.isSearching" type="button" class="o_lux_search_clear" title="Clear" t-on-click.prevent="() => this.clearSearch()">
+                            <LuxIcon name="'close'" size="14"/>
+                        </button>
+                        <kbd t-else="" class="o_lux_search_kbd">/</kbd>
+                    </label>
+
+                    <div class="o_lux_topbar_right">
+                        <span class="o_lux_topbar_clock d-none d-xl-inline-flex">
+                            <LuxClock mode="'compact'"/>
+                        </span>
+                        <button t-if="this.settingsApp" type="button" class="o_lux_icon_btn o_lux_settings_btn" title="Settings"
+                                t-on-click="(ev) => this.openSettings(ev)">
+                            <LuxIcon name="'settings'" size="19"/>
+                        </button>
+                        <div class="o_menu_systray o_lux_systray d-flex flex-shrink-0" role="menu">
+                            <t t-foreach="this.systrayItems" t-as="item" t-key="item.key">
+                                <div t-att-data-index="item.index"/>
+                                <ErrorHandler onError="(error) => this.handleItemError(error, item)">
+                                    <t t-component="item.Component" t-props="item.props"/>
+                                </ErrorHandler>
+                            </t>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- scrollable content -->
+                <div class="o_lux_scroll" t-ref="this.scrollRef">
+                    <div class="o_lux_body">
+                        <main class="o_lux_main">
+
+                            <!-- ============================================ welcome -->
+                            <section class="o_lux_hero" data-lux-section="home">
+                                <div class="o_lux_hero_light" aria-hidden="true"/>
+                                <div class="o_lux_hero_text">
+                                    <span class="o_lux_eyebrow">
+                                        <span class="o_lux_eyebrow_line"/>Good to see you again
+                                    </span>
+                                    <h1 class="o_lux_title">
+                                        Welcome Back, <span class="o_lux_title_name" t-out="this.firstName"/>
+                                    </h1>
+                                    <p class="o_lux_subtitle">Your business workspace is ready. What would you like to accomplish today?</p>
+                                    <div class="o_lux_hero_meta">
+                                        <span class="o_lux_chip"><LuxIcon name="'sparkle'" size="14"/><t t-out="this.greeting"/></span>
+                                        <span class="o_lux_chip"><LuxIcon name="'calendar'" size="14"/><t t-out="this.longDate"/></span>
+                                        <span t-if="this.counts.today + this.counts.overdue" class="o_lux_chip o_lux_chip_gold" t-on-click="() => this._scrollTo('activities')" role="button">
+                                            <LuxIcon name="'activity'" size="14"/>
+                                            <t t-out="this.counts.today + this.counts.overdue"/> activities need your attention
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="o_lux_hero_clock">
+                                    <LuxClock/>
+                                    <span class="o_lux_hero_clock_caption" t-out="this.user.tz or ''"/>
+                                </div>
+                            </section>
+
+                            <!-- ============================================ search results -->
+                            <section t-if="this.isSearching" class="o_lux_section o_lux_results" data-lux-section="search">
+                                <div class="o_lux_section_head">
+                                    <h2 class="o_lux_section_title">Search results</h2>
+                                    <span class="o_lux_section_rule"/>
+                                    <button type="button" class="o_lux_text_btn" t-on-click="() => this.openCommandPalette()">
+                                        Search everywhere <LuxIcon name="'arrow'" size="13"/>
+                                    </button>
+                                </div>
+                                <t t-set="results" t-value="this.searchResults"/>
+                                <div t-if="results.apps.length" class="o_lux_app_grid">
+                                    <t t-foreach="results.apps" t-as="app" t-key="app.id">
+                                        <t t-call="lux_executive_launcher.AppCard"/>
+                                    </t>
+                                </div>
+                                <div t-if="results.menus.length" class="o_lux_menu_results">
+                                    <t t-foreach="results.menus" t-as="item" t-key="item.id">
+                                        <a class="o_lux_menu_result" t-att-href="item.href" t-on-click="(ev) => this.openMenuItem(item, ev)">
+                                            <span class="o_lux_menu_result_path" t-out="item.parents"/>
+                                            <span class="o_lux_menu_result_label" t-out="item.label"/>
+                                            <LuxIcon name="'arrow'" size="14"/>
+                                        </a>
+                                    </t>
+                                </div>
+                                <div t-if="!results.apps.length and !results.menus.length" class="o_lux_empty">
+                                    <LuxIcon name="'search'" size="26"/>
+                                    <p>No application or menu matches “<t t-out="this.state.search"/>”.</p>
+                                    <button type="button" class="o_lux_btn" t-on-click="() => this.openCommandPalette()">Search everywhere</button>
+                                </div>
+                            </section>
+
+                            <t t-else="">
+                                <!-- ========================================== quick access -->
+                                <section class="o_lux_section o_lux_quick" data-lux-section="quick">
+                                    <div class="o_lux_section_head">
+                                        <h2 class="o_lux_section_title">Quick Access</h2>
+                                        <span class="o_lux_section_rule"/>
+                                        <div class="o_lux_tabs" role="tablist">
+                                            <t t-foreach="this.quickTabs" t-as="tab" t-key="tab.key">
+                                                <button type="button" role="tab" class="o_lux_tab"
+                                                        t-att-aria-selected="this.state.quickTab === tab.key ? 'true' : 'false'"
+                                                        t-att-class="{ 'o_lux_active': this.state.quickTab === tab.key }"
+                                                        t-on-click="() => this.state.quickTab = tab.key">
+                                                    <LuxIcon name="tab.icon" size="14" filled="tab.key === 'favorites' and this.state.quickTab === tab.key"/>
+                                                    <span t-out="tab.label"/>
+                                                    <span t-if="tab.count" class="o_lux_tab_count" t-out="tab.count"/>
+                                                </button>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <div class="o_lux_quick_row">
+                                        <t t-if="this.quickApps.length">
+                                            <t t-foreach="this.quickApps" t-as="app" t-key="this.state.quickTab + app.id">
+                                                <a class="o_lux_quick_app" t-att-href="app.href" t-att-style="'--i:' + app_index"
+                                                   t-att-class="{ 'o_lux_opening': this.state.openingId === app.id }"
+                                                   t-on-click="(ev) => this.openApp(app, ev)">
+                                                    <span class="o_lux_quick_icon">
+                                                        <LuxIcon t-if="this.appIcon(app)" name="this.appIcon(app)" size="20"/>
+                                                        <img t-elif="app.webIconData" t-att-src="app.webIconData" alt=""/>
+                                                        <LuxIcon t-else="" name="'default'" size="20"/>
+                                                    </span>
+                                                    <span class="o_lux_quick_name" t-out="app.label"/>
+                                                    <span t-if="this.state.quickTab === 'frequent'" class="o_lux_quick_meta">
+                                                        <t t-out="this.frequentCount(app)"/>×
+                                                    </span>
+                                                </a>
+                                            </t>
+                                        </t>
+                                        <div t-else="" class="o_lux_quick_empty">
+                                            <LuxIcon name="this.state.quickTab === 'favorites' ? 'star' : 'history'" size="18"/>
+                                            <span t-out="this.quickEmptyText"/>
+                                        </div>
+                                        <button t-if="this.state.quickTab !== 'favorites' and this.quickApps.length" type="button"
+                                                class="o_lux_text_btn o_lux_quick_clear" t-on-click="() => this.clearHistory()">Clear history</button>
+                                    </div>
+                                    <div class="o_lux_shortcuts">
+                                        <button type="button" class="o_lux_shortcut" t-on-click="() => this.openCommandPalette()">
+                                            <LuxIcon name="'search'" size="16"/><span>Search everything</span><kbd>Ctrl K</kbd>
+                                        </button>
+                                        <button t-if="this.discussApp" type="button" class="o_lux_shortcut" t-on-click="() => this.openInbox()">
+                                            <LuxIcon name="'inbox'" size="16"/><span>Inbox</span>
+                                            <span t-if="this.counts.notifications" class="o_lux_shortcut_badge" t-out="this.counts.notifications"/>
+                                        </button>
+                                        <button type="button" class="o_lux_shortcut" t-on-click="() => this.openMyActivities()">
+                                            <LuxIcon name="'activity'" size="16"/><span>My activities</span>
+                                            <span t-if="this.counts.today + this.counts.overdue" class="o_lux_shortcut_badge" t-out="this.counts.today + this.counts.overdue"/>
+                                        </button>
+                                        <button type="button" class="o_lux_shortcut" t-on-click="() => this.openPreferences()">
+                                            <LuxIcon name="'sliders'" size="16"/><span>My preferences</span>
+                                        </button>
+                                    </div>
+                                </section>
+
+                                <!-- ========================================== departments -->
+                                <section class="o_lux_section" data-lux-section="departments">
+                                    <div class="o_lux_section_head">
+                                        <h2 class="o_lux_section_title">Departments</h2>
+                                        <span class="o_lux_section_rule"/>
+                                        <button t-if="this.state.department !== 'all'" type="button" class="o_lux_text_btn"
+                                                t-on-click="() => this.state.department = 'all'">Show all</button>
+                                    </div>
+                                    <div class="o_lux_dept_grid">
+                                        <t t-foreach="this.departmentGroups" t-as="dep" t-key="dep.key">
+                                            <button type="button" class="o_lux_dept"
+                                                    t-att-style="'--i:' + dep_index"
+                                                    t-att-aria-pressed="this.state.department === dep.key ? 'true' : 'false'"
+                                                    t-att-class="{
+                                                        'o_lux_active': this.state.department === dep.key,
+                                                        'o_lux_dimmed': this.state.department !== 'all' and this.state.department !== dep.key,
+                                                    }"
+                                                    t-on-click="() => this.selectDepartment(dep.key)">
+                                                <span class="o_lux_dept_icon"><LuxIcon name="dep.icon" size="22"/></span>
+                                                <span class="o_lux_dept_count" t-out="dep.apps.length"/>
+                                                <span class="o_lux_dept_label" t-out="dep.label"/>
+                                                <span class="o_lux_dept_tagline" t-out="dep.tagline"/>
+                                                <span class="o_lux_dept_apps">
+                                                    <t t-foreach="dep.apps.slice(0, 5)" t-as="app" t-key="app.id">
+                                                        <span class="o_lux_dept_dot" t-att-title="app.label">
+                                                            <LuxIcon t-if="this.appIcon(app)" name="this.appIcon(app)" size="12"/>
+                                                            <img t-elif="app.webIconData" t-att-src="app.webIconData" alt=""/>
+                                                        </span>
+                                                    </t>
+                                                    <span t-if="dep.apps.length > 5" class="o_lux_dept_more">+<t t-out="dep.apps.length - 5"/></span>
+                                                </span>
+                                            </button>
+                                        </t>
+                                    </div>
+                                </section>
+
+                                <!-- ========================================== applications -->
+                                <section class="o_lux_section" data-lux-section="apps">
+                                    <div class="o_lux_section_head">
+                                        <h2 class="o_lux_section_title">My Applications</h2>
+                                        <span class="o_lux_section_rule"/>
+                                        <span class="o_lux_section_meta"><t t-out="this.state.apps.length"/> available</span>
+                                    </div>
+                                    <t t-foreach="this.visibleGroups" t-as="group" t-key="group.key">
+                                        <div class="o_lux_group">
+                                            <div class="o_lux_group_head">
+                                                <LuxIcon name="group.icon" size="15"/>
+                                                <span t-out="group.label"/>
+                                                <span class="o_lux_group_count" t-out="group.apps.length"/>
+                                            </div>
+                                            <div class="o_lux_app_grid">
+                                                <t t-foreach="group.apps" t-as="app" t-key="app.id">
+                                                    <t t-call="lux_executive_launcher.AppCard"/>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <div t-if="!this.state.apps.length" class="o_lux_empty">
+                                        <LuxIcon name="'apps'" size="26"/>
+                                        <p>No application is available for your account yet.</p>
+                                    </div>
+                                </section>
+                            </t>
+                        </main>
+
+                        <!-- ============================================== info panel -->
+                        <aside class="o_lux_panel" aria-label="Briefing">
+                            <!-- profile -->
+                            <section class="o_lux_card o_lux_profile" data-lux-section="profile">
+                                <div class="o_lux_profile_top">
+                                    <span class="o_lux_avatar">
+                                        <img t-att-src="this.avatarUrl" t-att-alt="this.firstName"/>
+                                        <span class="o_lux_avatar_ring" aria-hidden="true"/>
+                                    </span>
+                                    <span class="o_lux_profile_id">
+                                        <span class="o_lux_profile_name" t-out="this.firstName"/>
+                                        <span class="o_lux_profile_role">
+                                            <t t-if="this.state.data.profile.job_title" t-out="this.state.data.profile.job_title"/>
+                                            <t t-elif="this.state.data.profile.is_admin">Administrator</t>
+                                            <t t-else="">Team member</t>
+                                        </span>
+                                    </span>
+                                    <button type="button" class="o_lux_icon_btn o_lux_icon_btn_sm" title="My preferences" t-on-click="() => this.openPreferences()">
+                                        <LuxIcon name="'sliders'" size="16"/>
+                                    </button>
+                                </div>
+                                <dl class="o_lux_profile_facts">
+                                    <div t-if="this.state.data.profile.department"><dt>Department</dt><dd t-out="this.state.data.profile.department"/></div>
+                                    <div><dt>Company</dt><dd t-out="this.state.data.profile.company or this.company.name"/></div>
+                                    <div t-if="this.state.data.profile.email"><dt>Email</dt><dd t-out="this.state.data.profile.email"/></div>
+                                </dl>
+                                <div class="o_lux_stats">
+                                    <button type="button" class="o_lux_stat" t-att-class="{ 'o_lux_stat_alert': this.counts.overdue }" t-on-click="() => this.openMyActivities()">
+                                        <span class="o_lux_stat_value" t-out="this.counts.overdue"/><span class="o_lux_stat_label">Overdue</span>
+                                    </button>
+                                    <button type="button" class="o_lux_stat" t-on-click="() => this.openMyActivities()">
+                                        <span class="o_lux_stat_value" t-out="this.counts.today"/><span class="o_lux_stat_label">Today</span>
+                                    </button>
+                                    <button type="button" class="o_lux_stat" t-on-click="() => this.openInbox()">
+                                        <span class="o_lux_stat_value" t-out="this.counts.notifications"/><span class="o_lux_stat_label">Unread</span>
+                                    </button>
+                                </div>
+                            </section>
+
+                            <!-- today's activities -->
+                            <section class="o_lux_card" data-lux-section="activities">
+                                <header class="o_lux_card_head">
+                                    <LuxIcon name="'activity'" size="16"/>
+                                    <h3>Today's Activities</h3>
+                                    <button type="button" class="o_lux_icon_btn o_lux_icon_btn_sm o_lux_refresh"
+                                            t-att-class="{ 'o_lux_spinning': this.state.loadingPanel }"
+                                            title="Refresh" t-on-click="() => this.refreshPanel()">
+                                        <LuxIcon name="'refresh'" size="14"/>
+                                    </button>
+                                </header>
+                                <ul t-if="this.state.data.activities.length" class="o_lux_list">
+                                    <t t-foreach="this.state.data.activities" t-as="act" t-key="act.id">
+                                        <li>
+                                            <button type="button" class="o_lux_list_item" t-on-click="() => this.openActivity(act)">
+                                                <span class="o_lux_dot" t-att-class="'o_lux_dot_' + act.state"/>
+                                                <span class="o_lux_list_text">
+                                                    <span class="o_lux_list_title" t-out="act.summary or act.type"/>
+                                                    <span class="o_lux_list_sub" t-out="act.record"/>
+                                                </span>
+                                                <span class="o_lux_list_when" t-att-class="{ 'o_lux_late': act.state === 'overdue' }" t-out="this.relativeDate(act.deadline)"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                                <p t-else="" class="o_lux_card_empty">Nothing due today. Enjoy the calm.</p>
+                                <button type="button" class="o_lux_text_btn o_lux_card_more" t-on-click="() => this.openMyActivities()">
+                                    All my activities <LuxIcon name="'arrow'" size="13"/>
+                                </button>
+                            </section>
+
+                            <!-- pending tasks -->
+                            <section class="o_lux_card">
+                                <header class="o_lux_card_head">
+                                    <LuxIcon name="'tasks'" size="16"/>
+                                    <h3>Pending Tasks</h3>
+                                    <span t-if="this.counts.planned" class="o_lux_card_badge" t-out="this.counts.planned"/>
+                                </header>
+                                <ul t-if="this.pendingItems.length" class="o_lux_list">
+                                    <t t-foreach="this.pendingItems" t-as="item" t-key="item.key">
+                                        <li>
+                                            <button type="button" class="o_lux_list_item" t-on-click="item.onClick">
+                                                <span class="o_lux_dot o_lux_dot_planned"/>
+                                                <span class="o_lux_list_text">
+                                                    <span class="o_lux_list_title" t-out="item.title"/>
+                                                    <span class="o_lux_list_sub" t-out="item.subtitle"/>
+                                                </span>
+                                                <span class="o_lux_list_when" t-out="item.when"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                                <p t-else="" class="o_lux_card_empty">No pending tasks assigned to you.</p>
+                            </section>
+
+                            <!-- notifications -->
+                            <section class="o_lux_card">
+                                <header class="o_lux_card_head">
+                                    <span class="o_lux_bell" t-att-class="{ 'o_lux_bell_live': this.counts.notifications }">
+                                        <LuxIcon name="'bell'" size="16"/>
+                                    </span>
+                                    <h3>Notifications</h3>
+                                    <span t-if="this.counts.notifications" class="o_lux_card_badge o_lux_pulse" t-out="this.counts.notifications"/>
+                                </header>
+                                <ul t-if="this.state.data.notifications.length" class="o_lux_list o_lux_messages">
+                                    <t t-foreach="this.state.data.notifications" t-as="msg" t-key="msg.id">
+                                        <li>
+                                            <button type="button" class="o_lux_list_item" t-on-click="() => this.openMessage(msg)">
+                                                <img t-if="this.authorAvatar(msg)" class="o_lux_msg_avatar" t-att-src="this.authorAvatar(msg)" alt=""/>
+                                                <span class="o_lux_list_text">
+                                                    <span class="o_lux_list_title"><t t-out="msg.author"/><span t-if="msg.record" class="o_lux_list_on"> · <t t-out="msg.record"/></span></span>
+                                                    <span class="o_lux_list_sub" t-out="msg.preview"/>
+                                                </span>
+                                                <span class="o_lux_list_when" t-out="this.relativeTime(msg.date)"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                                <p t-else="" class="o_lux_card_empty">You are all caught up.</p>
+                                <button t-if="this.discussApp" type="button" class="o_lux_text_btn o_lux_card_more" t-on-click="() => this.openInbox()">
+                                    Open inbox <LuxIcon name="'arrow'" size="13"/>
+                                </button>
+                            </section>
+
+                            <!-- meetings (only when the Calendar app is installed) -->
+                            <section t-if="this.state.data.has_calendar" class="o_lux_card">
+                                <header class="o_lux_card_head">
+                                    <LuxIcon name="'calendar'" size="16"/>
+                                    <h3>Upcoming Meetings</h3>
+                                </header>
+                                <ul t-if="this.state.data.meetings.length" class="o_lux_list">
+                                    <t t-foreach="this.state.data.meetings" t-as="meeting" t-key="meeting.id">
+                                        <li>
+                                            <button type="button" class="o_lux_list_item" t-on-click="() => this.openRecord(meeting.res_model, meeting.res_id)">
+                                                <span class="o_lux_dot o_lux_dot_today"/>
+                                                <span class="o_lux_list_text">
+                                                    <span class="o_lux_list_title" t-out="meeting.name"/>
+                                                    <span class="o_lux_list_sub" t-out="meeting.location or this.meetingTime(meeting)"/>
+                                                </span>
+                                                <span class="o_lux_list_when" t-out="this.meetingTime(meeting)"/>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                                <p t-else="" class="o_lux_card_empty">No meetings scheduled.</p>
+                            </section>
+
+                            <!-- business updates -->
+                            <section class="o_lux_card">
+                                <header class="o_lux_card_head">
+                                    <LuxIcon name="'pulse'" size="16"/>
+                                    <h3>Recent Business Updates</h3>
+                                </header>
+                                <ul t-if="this.state.data.updates.length" class="o_lux_timeline">
+                                    <t t-foreach="this.state.data.updates" t-as="msg" t-key="msg.id">
+                                        <li>
+                                            <button type="button" class="o_lux_timeline_item" t-on-click="() => this.openMessage(msg)">
+                                                <span class="o_lux_timeline_record" t-out="msg.record or msg.subject"/>
+                                                <span class="o_lux_timeline_text" t-out="msg.preview"/>
+                                                <span class="o_lux_timeline_meta"><t t-out="msg.author"/> · <t t-out="this.relativeTime(msg.date)"/></span>
+                                            </button>
+                                        </li>
+                                    </t>
+                                </ul>
+                                <p t-else="" class="o_lux_card_empty">No recent updates on records you can access.</p>
+                            </section>
+                        </aside>
+                    </div>
+                    <footer class="o_lux_footer">
+                        <span class="o_lux_footer_mark"/>
+                        <span t-out="this.company.name"/> · Executive Suite
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

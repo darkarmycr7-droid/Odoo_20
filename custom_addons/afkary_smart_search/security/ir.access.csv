@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_afk_search_synonym_designer,Search synonyms: manage,afkary.search.synonym,website.group_website_designer,crud,
+access_afk_search_popular_designer,Popular searches: manage,afkary.search.popular,website.group_website_designer,crud,
+access_afk_search_log_designer,Search analytics: read and clean,afkary.search.log,website.group_website_designer,rd,

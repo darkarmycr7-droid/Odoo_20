@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_modern.PaymentScreen" t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension">
+        <!-- Desktop layout: [amounts + lines + quick cash + keypad] | [methods + options + validate] -->
+        <xpath expr="//div[hasclass('main-content')]" position="attributes">
+            <attribute name="class" add="pm-pay" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('left-content')]" position="attributes">
+            <attribute name="class" add="pm-pay-right" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('left-content')]/div[hasclass('flex-grow-1')]" position="before">
+            <div class="pm-pay-head d-flex align-items-baseline justify-content-between">
+                <h2>Payment Method</h2>
+                <span>Tap a method to add a payment; add several to split</span>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('center-content')]" position="attributes">
+            <attribute name="class" add="pm-pay-left" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[hasclass('center-content')]/t[@t-call='point_of_sale.PaymentScreenDue']" position="after">
+            <t t-set="pmStats" t-value="this.modernStats"/>
+            <div class="pm-pay-stats">
+                <div class="pm-stat">
+                    <span class="pm-stat-label">Amount Received</span>
+                    <span class="pm-stat-value" t-out="pmStats.received"/>
+                </div>
+                <div class="pm-stat" t-att-class="{'pm-stat-due': pmStats.hasRemaining}">
+                    <span class="pm-stat-label">Remaining</span>
+                    <span class="pm-stat-value" t-out="pmStats.remaining"/>
+                </div>
+                <div class="pm-stat" t-att-class="{'pm-stat-change': pmStats.hasChange}">
+                    <span class="pm-stat-label">Change</span>
+                    <span class="pm-stat-value" t-out="pmStats.change"/>
+                </div>
+            </div>
+            <div t-if="!this.paymentLines.length" class="pm-pay-empty">
+                <i class="oi" data-icon="arrow_forward" aria-hidden="true"/>
+                <span>Select a payment method to start</span>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('center-content')]" position="inside">
+            <div t-if="this.modernShowQuickCash" class="pm-quick-cash d-flex gap-2">
+                <button type="button" class="pm-qc pm-qc-exact" t-on-click="() => this.modernQuickCash('exact')">
+                    <span class="pm-qc-label">Exact</span>
+                    <span class="pm-qc-amount" t-out="this.formatModernAmount(this.modernCashTarget)"/>
+                </button>
+                <button type="button" class="pm-qc" t-foreach="this.modernQuickCashAmounts" t-as="amount" t-key="amount"
+                    t-on-click="() => this.modernQuickCash(amount)" t-out="this.formatModernAmount(amount)"/>
+            </div>
+            <xpath expr="//div[hasclass('left-content')]//Numpad" position="move"/>
+        </xpath>
+    </t>
+
+    <t t-name="pos_modern.PaymentScreenDue" t-inherit="point_of_sale.PaymentScreenDue" t-inherit-mode="extension">
+        <xpath expr="//section[hasclass('paymentlines-container')]/div[hasclass('total')]" position="before">
+            <span class="pm-due-label">Total Amount</span>
+        </xpath>
+    </t>
+
+    <t t-name="pos_modern.PaymentScreenMethods" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('paymentmethods')]/t/div[@t-else='']/div[hasclass('paymentmethod')]" position="attributes">
+            <attribute name="t-att-data-used">this.isModernMethodUsed(paymentMethod) ? '1' : null</attribute>
+        </xpath>
+        <!-- Crisp type icon unless the method has its own uploaded image -->
+        <xpath expr="//div[hasclass('paymentmethods')]/t/div[@t-else='']//img[hasclass('payment-method-icon')]" position="attributes">
+            <attribute name="t-if">paymentMethod.image</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('paymentmethods')]/t/div[@t-else='']//img[hasclass('payment-method-icon')]" position="after">
+            <span t-else="" class="payment-method-icon pm-pm-icon" t-attf-class="pm-pm-{{ paymentMethod.type }}">
+                <i class="oi" t-att-data-icon="this.modernMethodIcon(paymentMethod)" aria-hidden="true"/>
+            </span>
+        </xpath>
+    </t>
+
+    <t t-name="pos_modern.PaymentScreenValidate" t-inherit="point_of_sale.PaymentScreenValidate" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('validation-button')]/t[@t-if='this.paymentLines.length']/span" position="replace">
+            <span>Validate Payment</span>
+        </xpath>
+    </t>
+
+</templates>

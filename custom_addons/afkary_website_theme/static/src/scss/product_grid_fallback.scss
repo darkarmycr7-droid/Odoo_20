@@ -1,0 +1,18 @@
+// Odoo 20's "Products" grid block sets its column count with typed attr()
+// (grid-template-columns: repeat(attr(data-grid-columns number), ...)), which
+// only recent Chrome/Edge understand. Elsewhere (older Safari, Firefox) the grid
+// collapses to one product per row. Same result, written for every browser.
+.s_dynamic_snippet_products .s_dynamic_snippet_grid_container {
+    @for $i from 1 through 6 {
+        &[data-grid-columns="#{$i}"] {
+            grid-template-columns: repeat($i, minmax(0, 1fr));
+        }
+    }
+    @include media-breakpoint-down(md) {
+        @for $i from 1 through 2 {
+            &[data-mobile-columns="#{$i}"] {
+                grid-template-columns: repeat($i, minmax(0, 1fr));
+            }
+        }
+    }
+}

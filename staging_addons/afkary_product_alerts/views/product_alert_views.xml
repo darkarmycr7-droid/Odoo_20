@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_alert_view_list" model="ir.ui.view">
+        <field name="name">afkary.product.alert.list</field>
+        <field name="model">afkary.product.alert</field>
+        <field name="arch" type="xml">
+            <list string="Alert Subscriptions" decoration-muted="state in ('cancelled', 'done')" decoration-warning="state == 'pending'" sample="1">
+                <field name="create_date" string="Subscribed On" widget="date"/>
+                <field name="partner_id" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_id" optional="show"/>
+                <field name="alert_type" widget="badge" decoration-info="alert_type == 'price_drop'" decoration-success="alert_type == 'back_in_stock'"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="subscription_price" optional="show"/>
+                <field name="current_price" optional="show"/>
+                <field name="target_price" optional="show"/>
+                <field name="is_available" optional="show"/>
+                <field name="delivery_mode" optional="hide"/>
+                <field name="whatsapp_consent" optional="hide"/>
+                <field name="last_notified_date" optional="show"/>
+                <field name="website_id" optional="hide" groups="website.group_multi_website"/>
+                <field name="source" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state in ('pending', 'paused')" decoration-muted="state in ('done', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_alert_view_form" model="ir.ui.view">
+        <field name="name">afkary.product.alert.form</field>
+        <field name="model">afkary.product.alert</field>
+        <field name="arch" type="xml">
+            <form string="Alert Subscription">
+                <header>
+                    <button name="action_check_now" type="object" string="Check Now" class="btn-primary" invisible="state != 'active'" groups="afkary_product_alerts.group_alert_manager"/>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'pending'" groups="afkary_product_alerts.group_alert_manager"/>
+                    <button name="action_pause" type="object" string="Pause" invisible="state != 'active'" groups="afkary_product_alerts.group_alert_manager"/>
+                    <button name="action_activate" type="object" string="Activate" invisible="state not in ('paused', 'done', 'cancelled')" groups="afkary_product_alerts.group_alert_manager"/>
+                    <button name="action_unsubscribe" type="object" string="Unsubscribe" invisible="state == 'cancelled'" groups="afkary_product_alerts.group_alert_manager"
+                            confirm="The customer will receive no more notifications for this alert."/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_notifications" type="object" class="oe_stat_button" icon="mail">
+                            <field name="notification_count" widget="statinfo" string="Notifications"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="product_tmpl_id"/>
+                        <h1><field name="product_tmpl_id" options="{'no_create': True}"/></h1>
+                    </div>
+                    <group>
+                        <group string="Alert">
+                            <field name="product_id" options="{'no_create': True}" domain="[('product_tmpl_id', '=', product_tmpl_id)]" placeholder="Any variant"/>
+                            <field name="alert_type"/>
+                            <field name="target_price" invisible="alert_type != 'price_drop'"/>
+                            <field name="delivery_mode" invisible="alert_type != 'price_drop'"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                            <field name="source"/>
+                        </group>
+                        <group string="Customer">
+                            <field name="partner_id"/>
+                            <field name="email" widget="email"/>
+                            <field name="lang"/>
+                            <field name="whatsapp_number"/>
+                            <field name="whatsapp_consent"/>
+                            <field name="whatsapp_consent_date" invisible="not whatsapp_consent"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Prices">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="pricelist_id" readonly="1"/>
+                            <field name="subscription_price"/>
+                            <field name="current_price"/>
+                            <field name="reference_price"/>
+                            <field name="last_notified_price"/>
+                            <field name="target_reached" invisible="not target_price"/>
+                            <field name="target_reached_date" invisible="not target_reached"/>
+                        </group>
+                        <group string="Monitoring">
+                            <field name="is_available"/>
+                            <field name="last_checked_date"/>
+                            <field name="last_notified_date"/>
+                            <field name="needs_check"/>
+                            <field name="create_date" string="Subscribed On"/>
+                            <field name="confirmed_date"/>
+                            <field name="unsubscribed_date" invisible="not unsubscribed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notifications" name="notifications">
+                            <field name="notification_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="kind"/>
+                                    <field name="channel"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="old_price"/>
+                                    <field name="new_price"/>
+                                    <field name="sent_date"/>
+                                    <field name="click_count"/>
+                                    <field name="order_id"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-danger="state == 'failed'" decoration-info="state in ('pending', 'queued', 'digest')"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_alert_view_search" model="ir.ui.view">
+        <field name="name">afkary.product.alert.search</field>
+        <field name="model">afkary.product.alert</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="email"/>
+                <filter name="filter_live" string="Active and Paused" domain="[('state', 'in', ('active', 'paused', 'pending'))]"/>
+                <filter name="filter_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_inactive" string="Inactive" domain="[('state', 'in', ('paused', 'done', 'cancelled'))]"/>
+                <filter name="filter_pending" string="Awaiting Confirmation" domain="[('state', '=', 'pending')]"/>
+                <separator/>
+                <filter name="filter_price_drop" string="Price Drop" domain="[('alert_type', '=', 'price_drop')]"/>
+                <filter name="filter_target" string="With Target Price" domain="[('alert_type', '=', 'price_drop'), ('target_price', '>', 0)]"/>
+                <filter name="filter_target_reached" string="Target Reached" domain="[('target_reached', '=', True)]"/>
+                <filter name="filter_back_in_stock" string="Back in Stock" domain="[('alert_type', '=', 'back_in_stock')]"/>
+                <separator/>
+                <filter name="filter_guest" string="Guests" domain="[('is_guest', '=', True)]"/>
+                <filter name="filter_customers" string="Customer Accounts" domain="[('is_guest', '=', False)]"/>
+                <filter name="filter_whatsapp" string="WhatsApp Opt-in" domain="[('whatsapp_consent', '=', True)]"/>
+                <filter name="filter_digest" string="Weekly Digest" domain="[('delivery_mode', '=', 'digest')]"/>
+                <separator/>
+                <filter name="filter_create_date" string="Subscribed On" date="create_date"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_variant" string="Variant" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_type" string="Alert Type" context="{'group_by': 'alert_type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_month" string="Subscription Month" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="product_alert_view_pivot" model="ir.ui.view">
+        <field name="name">afkary.product.alert.pivot</field>
+        <field name="model">afkary.product.alert</field>
+        <field name="arch" type="xml">
+            <pivot string="Followed Products" sample="1">
+                <field name="product_tmpl_id" type="row"/>
+                <field name="alert_type" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="product_alert_view_graph" model="ir.ui.view">
+        <field name="name">afkary.product.alert.graph</field>
+        <field name="model">afkary.product.alert</field>
+        <field name="arch" type="xml">
+            <graph string="Most Followed Products" type="bar" order="desc" sample="1">
+                <field name="product_tmpl_id"/>
+                <field name="alert_type"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_product_alert" model="ir.actions.act_window">
+        <field name="name">Alert Subscriptions</field>
+        <field name="res_model">afkary.product.alert</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="context">{'search_default_filter_live': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No product alerts yet</p>
+            <p>Customers subscribe from the bell on product pages and product cards.</p>
+        </field>
+    </record>
+
+    <record id="action_product_alert_by_product" model="ir.actions.act_window">
+        <field name="name">Subscribers by Product</field>
+        <field name="res_model">afkary.product.alert</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{'search_default_filter_live': 1, 'search_default_group_product': 1}</field>
+    </record>
+
+    <record id="action_product_alert_price_drop" model="ir.actions.act_window">
+        <field name="name">Price Drop Subscribers</field>
+        <field name="res_model">afkary.product.alert</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_filter_live': 1, 'search_default_filter_price_drop': 1}</field>
+    </record>
+
+    <record id="action_product_alert_back_in_stock" model="ir.actions.act_window">
+        <field name="name">Back-in-Stock Subscribers</field>
+        <field name="res_model">afkary.product.alert</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_filter_live': 1, 'search_default_filter_back_in_stock': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="afkary_advanced_reports.ReportHub">
+        <div class="o_action afk-report afk-hub">
+            <ControlPanel>
+                <t t-set-slot="control-panel-actions">
+                    <div class="afk-hub-search">
+                        <i class="oi" data-icon="search" aria-hidden="true"/>
+                        <input type="search" class="form-control form-control-sm" placeholder="Find a report…"
+                               aria-label="Find a report" t-att-value="this.state.search"
+                               t-on-input="(ev) => this.onSearch(ev)"/>
+                    </div>
+                </t>
+            </ControlPanel>
+            <div class="o_content afk-content">
+                <div t-if="this.state.catalog and !this.categories.length" class="afk-empty-state">
+                    <i class="oi oi-2x mb-3" data-icon="folder_open" aria-hidden="true"/>
+                    <p t-if="this.state.search">No report matches “<t t-out="this.state.search"/>”.</p>
+                    <p t-else="">No reports are authorised for your reporting roles.</p>
+                </div>
+                <div class="afk-hub-grid">
+                    <t t-foreach="this.categories" t-as="category" t-key="category.id">
+                        <section class="afk-hub-card">
+                            <header class="afk-hub-card-head">
+                                <span class="afk-hub-icon"><i class="oi" t-att-data-icon="category.icon or 'description'" aria-hidden="true"/></span>
+                                <div>
+                                    <h2 t-out="category.name"/>
+                                    <p t-out="category.description"/>
+                                </div>
+                                <span class="afk-hub-count" t-att-title="category.availableCount + ' ready of ' + category.reports.length">
+                                    <t t-out="category.availableCount"/>/<t t-out="category.reports.length"/>
+                                </span>
+                            </header>
+                            <ul class="afk-hub-list">
+                                <t t-foreach="category.reports" t-as="report" t-key="report.key">
+                                    <li>
+                                        <button type="button" class="afk-hub-item" t-att-disabled="!report.available"
+                                                t-on-click="() => this.open(report)">
+                                            <span t-out="report.name"/>
+                                            <span t-if="report.available" class="afk-hub-go"><i class="oi" data-icon="chevron_right" aria-hidden="true"/></span>
+                                            <span t-else="" class="afk-hub-badge" t-out="report.reason"/>
+                                        </button>
+                                    </li>
+                                </t>
+                            </ul>
+                        </section>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

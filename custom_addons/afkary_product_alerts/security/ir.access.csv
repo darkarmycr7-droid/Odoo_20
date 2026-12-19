@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_alert_user,Product alerts: read,afkary.product.alert,group_alert_user,r,
+access_alert_manager,Product alerts: manage,afkary.product.alert,group_alert_manager,crud,
+access_alert_portal,Product alerts: own alerts,afkary.product.alert,base.group_portal,ru,"[('partner_id', '=', user.partner_id.id)]"
+access_alert_portal_internal,Product alerts: own alerts (employees shopping),afkary.product.alert,base.group_user,ru,"[('partner_id', '=', user.partner_id.id)]"
+access_notification_user,Alert notifications: read,afkary.product.alert.notification,group_alert_user,r,
+access_notification_manager,Alert notifications: manage,afkary.product.alert.notification,group_alert_manager,crud,
+access_notification_portal,Alert notifications: own website notifications,afkary.product.alert.notification,base.group_portal,r,"[('partner_id', '=', user.partner_id.id)]"
+access_price_history_user,Price history: read,afkary.product.price.history,group_alert_user,r,
+access_price_history_manager,Price history: manage,afkary.product.price.history,group_alert_manager,crud,

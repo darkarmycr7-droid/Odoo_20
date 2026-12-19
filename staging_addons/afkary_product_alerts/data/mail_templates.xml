@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_price_drop" model="mail.template">
+        <field name="name">Product Alerts: Price Drop</field>
+        <field name="model_id" ref="model_afkary_product_alert_notification"/>
+        <field name="subject">Price Drop Alert! Your Favourite Product Is Now Cheaper</field>
+        <field name="email_from">{{ (object.company_id.partner_id.email_formatted or object.company_id.email_formatted) or '' }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Sent by Afkary Smart Product Alerts. The email body is the view "Product Alert Email" (same design in every language).</field>
+        <field name="body_html" type="html"><div><t t-call="afkary_product_alerts.mail_alert_body"/></div></field>
+    </record>
+
+    <record id="mail_template_target_reached" model="mail.template">
+        <field name="name">Product Alerts: Target Price Reached</field>
+        <field name="model_id" ref="model_afkary_product_alert_notification"/>
+        <field name="subject">Your Target Price Has Been Reached!</field>
+        <field name="email_from">{{ (object.company_id.partner_id.email_formatted or object.company_id.email_formatted) or '' }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Sent by Afkary Smart Product Alerts. The email body is the view "Product Alert Email" (same design in every language).</field>
+        <field name="body_html" type="html"><div><t t-call="afkary_product_alerts.mail_alert_body"/></div></field>
+    </record>
+
+    <record id="mail_template_back_in_stock" model="mail.template">
+        <field name="name">Product Alerts: Back in Stock</field>
+        <field name="model_id" ref="model_afkary_product_alert_notification"/>
+        <field name="subject">Good News! Your Favourite Product Is Back in Stock</field>
+        <field name="email_from">{{ (object.company_id.partner_id.email_formatted or object.company_id.email_formatted) or '' }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Sent by Afkary Smart Product Alerts. The email body is the view "Product Alert Email" (same design in every language).</field>
+        <field name="body_html" type="html"><div><t t-call="afkary_product_alerts.mail_alert_body"/></div></field>
+    </record>
+
+    <record id="mail_template_digest" model="mail.template">
+        <field name="name">Product Alerts: Weekly Deal Digest</field>
+        <field name="model_id" ref="model_afkary_product_alert_notification"/>
+        <field name="subject">Your Weekly Deals: Prices Dropped on Products You Follow</field>
+        <field name="email_from">{{ (object.company_id.partner_id.email_formatted or object.company_id.email_formatted) or '' }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Sent by Afkary Smart Product Alerts. The email body is the view "Product Alert Email" (same design in every language).</field>
+        <field name="body_html" type="html"><div><t t-call="afkary_product_alerts.mail_digest_body"/></div></field>
+    </record>
+
+    <record id="mail_template_confirm" model="mail.template">
+        <field name="name">Product Alerts: Confirm Subscription</field>
+        <field name="model_id" ref="model_afkary_product_alert"/>
+        <field name="subject">Please Confirm Your Product Alert</field>
+        <field name="email_from">{{ (object.company_id.partner_id.email_formatted or object.company_id.email_formatted) or '' }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Sent by Afkary Smart Product Alerts. The email body is the view "Product Alert Email" (same design in every language).</field>
+        <field name="body_html" type="html"><div><t t-call="afkary_product_alerts.mail_confirm_body"/></div></field>
+    </record>
+
+</odoo>

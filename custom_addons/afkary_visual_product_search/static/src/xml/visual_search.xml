@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<!-- Camera button in the phone search window, which the browser draws. -->
+<t t-inherit="website.s_searchbar.modal" t-inherit-mode="extension">
+    <xpath expr="//button[@type='submit']" position="before">
+        <button type="button" class="btn afk_vs_trigger afk_vs_trigger_client" aria-controls="afk_vs_dialog"
+                title="Search by photo" aria-label="Search by photo">
+            <i class="oi" data-icon="photo_camera" aria-hidden="true"/>
+        </button>
+    </xpath>
+</t>
+
+<t t-name="afkary_visual_product_search.Observations">
+    <ul t-if="rows.length" class="afk_vs_chips">
+        <li t-foreach="rows" t-as="row" t-key="row.key" class="afk_vs_chip">
+            <span class="afk_vs_chip_label" t-out="row.label"/>
+            <strong dir="auto" t-out="row.value"/>
+        </li>
+    </ul>
+</t>
+
+<t t-name="afkary_visual_product_search.Notice">
+    <div t-attf-class="afk_vs_notice_box afk_vs_notice_{{kind}}">
+        <i class="oi" t-att-data-icon="kind === 'info' ? 'check_circle' : 'warning'" aria-hidden="true"/>
+        <div>
+            <p t-foreach="texts" t-as="text" t-key="text_index" dir="auto" t-out="text"/>
+            <p t-if="keyword" class="afk_vs_keyword">
+                <span>Try a normal search:</span>
+                <a class="btn btn-sm btn-primary" t-att-href="keywordUrl" dir="auto">
+                    <i class="oi" data-icon="search" aria-hidden="true"/> <t t-out="keyword"/>
+                </a>
+            </p>
+            <p t-elif="showSearch" class="afk_vs_keyword">
+                <a class="btn btn-sm btn-outline-primary" t-att-href="shopUrl">Search our catalogue with words</a>
+            </p>
+        </div>
+    </div>
+</t>
+
+<t t-name="afkary_visual_product_search.Card">
+    <article class="afk_vs_card" t-att-data-template-id="card.template_id">
+        <a class="afk_vs_card_image" t-att-href="card.url" data-action="view" tabindex="-1" aria-hidden="true">
+            <img t-att-src="card.image" alt="" loading="lazy" width="300" height="300"/>
+            <span t-attf-class="afk_vs_match {{card.exact ? 'afk_vs_match_exact' : ''}}"
+                  title="Estimated visual match: how much the product looks like your photo. It is not a guarantee that it is the same product.">
+                <t t-out="card.match_label"/> · <t t-out="card.score"/>%
+            </span>
+        </a>
+        <div class="afk_vs_card_body">
+            <div t-if="card.brand or card.category" class="afk_vs_card_meta" dir="auto">
+                <t t-out="card.brand or card.category"/>
+            </div>
+            <h3 class="afk_vs_card_name"><a t-att-href="card.url" data-action="view" dir="auto" t-out="card.name"/></h3>
+            <div t-if="card.variant" class="afk_vs_card_variant" dir="auto" t-out="card.variant"/>
+            <div t-if="card.rating_count" class="afk_vs_rating" t-attf-aria-label="Rated {{card.rating}} out of 5">
+                <span class="afk_vs_stars" t-attf-style="--afk-vs-rating: {{card.rating}}" aria-hidden="true">★★★★★</span>
+                <span class="afk_vs_rating_count">(<t t-out="card.rating_count"/>)</span>
+            </div>
+            <div class="afk_vs_price">
+                <strong t-if="card.price" t-out="card.price"/>
+                <del t-if="card.old_price" t-out="card.old_price"/>
+            </div>
+            <div t-attf-class="afk_vs_stock afk_vs_stock_{{card.stock.state}}" t-out="card.stock.label"/>
+            <div class="afk_vs_card_actions">
+                <a class="btn btn-outline-primary btn-sm" t-att-href="card.url" data-action="view">View Product</a>
+                <button t-if="card.can_add" type="button" class="btn btn-primary btn-sm" data-action="add"
+                        t-att-data-product-id="card.product_id"
+                        t-att-data-ptav-ids="card.ptav_ids.join(',')"
+                        t-att-data-no-variant-ids="card.no_variant_ids.join(',')">
+                    <i class="oi" data-icon="add_shopping_cart" aria-hidden="true"/> <span>Add to Cart</span>
+                </button>
+                <a t-elif="card.stock.state !== 'out'" class="btn btn-primary btn-sm" t-att-href="card.url" data-action="view">Choose options</a>
+            </div>
+        </div>
+    </article>
+</t>
+
+<t t-name="afkary_visual_product_search.Filters">
+    <div class="afk_vs_filter_group" t-if="facets.available">
+        <label class="form-check form-switch afk_vs_switch">
+            <input class="form-check-input" type="checkbox" data-filter="in_stock" t-att-checked="filters.in_stock"/>
+            <span class="form-check-label">In stock only (<t t-out="facets.available"/>)</span>
+        </label>
+    </div>
+    <div class="afk_vs_filter_group" t-if="facets.categories.length">
+        <h3>Category</h3>
+        <label t-foreach="facets.categories" t-as="f" t-key="f.id" class="form-check">
+            <input class="form-check-input" type="checkbox" data-filter="categories" t-att-value="f.id"
+                   t-att-checked="filters.categories.includes(f.id)"/>
+            <span class="form-check-label" dir="auto"><t t-out="f.name"/> <small>(<t t-out="f.count"/>)</small></span>
+        </label>
+    </div>
+    <div class="afk_vs_filter_group" t-if="facets.brands.length">
+        <h3>Brand</h3>
+        <label t-foreach="facets.brands" t-as="f" t-key="f.id" class="form-check">
+            <input class="form-check-input" type="checkbox" data-filter="brands" t-att-value="f.id"
+                   t-att-checked="filters.brands.includes(f.id)"/>
+            <span class="form-check-label" dir="auto"><t t-out="f.name"/> <small>(<t t-out="f.count"/>)</small></span>
+        </label>
+    </div>
+    <div class="afk_vs_filter_group" t-if="facets.colors.length">
+        <h3>Colour</h3>
+        <div class="afk_vs_swatches">
+            <label t-foreach="facets.colors" t-as="f" t-key="f.key" class="afk_vs_swatch" t-att-title="f.name">
+                <input class="visually-hidden" type="checkbox" data-filter="colors" t-att-value="f.key"
+                       t-att-checked="filters.colors.includes(f.key)"/>
+                <span class="afk_vs_swatch_dot" t-attf-style="background: {{f.html or '#ddd'}}"/>
+                <span class="afk_vs_swatch_name" dir="auto"><t t-out="f.name"/> <small>(<t t-out="f.count"/>)</small></span>
+            </label>
+        </div>
+    </div>
+    <div class="afk_vs_filter_group" t-if="facets.price.max > facets.price.min">
+        <h3>Price</h3>
+        <div class="afk_vs_price_range">
+            <input type="number" class="form-control form-control-sm" data-filter="price_min" min="0" step="any"
+                   t-att-placeholder="facets.price.min" t-att-value="filters.price_min ?? ''" aria-label="Minimum price"/>
+            <span>–</span>
+            <input type="number" class="form-control form-control-sm" data-filter="price_max" min="0" step="any"
+                   t-att-placeholder="facets.price.max" t-att-value="filters.price_max ?? ''" aria-label="Maximum price"/>
+            <span class="afk_vs_currency" t-out="facets.price.symbol"/>
+        </div>
+    </div>
+    <div class="afk_vs_filter_group" t-foreach="facets.attributes" t-as="group" t-key="group.id">
+        <h3 dir="auto" t-out="group.name"/>
+        <label t-foreach="group.values" t-as="f" t-key="f.id" class="form-check">
+            <input class="form-check-input" type="checkbox" data-filter="attributes" t-att-value="f.id"
+                   t-att-checked="filters.attributes.includes(f.id)"/>
+            <span class="form-check-label" dir="auto"><t t-out="f.name"/> <small>(<t t-out="f.count"/>)</small></span>
+        </label>
+    </div>
+</t>
+
+</templates>

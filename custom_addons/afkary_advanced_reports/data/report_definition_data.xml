@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Sales Reports -->
+    <record id="report_sales_daily" model="afkary.report.definition">
+        <field name="key">sales_daily</field>
+        <field name="name">Daily Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_weekly" model="afkary.report.definition">
+        <field name="key">sales_weekly</field>
+        <field name="name">Weekly Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_monthly" model="afkary.report.definition">
+        <field name="key">sales_monthly</field>
+        <field name="name">Monthly Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_yearly" model="afkary.report.definition">
+        <field name="key">sales_yearly</field>
+        <field name="name">Yearly Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_customer_wise_sales_report" model="afkary.report.definition">
+        <field name="key">sales_customer_wise_sales_report</field>
+        <field name="name">Customer-wise Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_product_wise_sales_report" model="afkary.report.definition">
+        <field name="key">sales_product_wise_sales_report</field>
+        <field name="name">Product-wise Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_category_wise_sales_report" model="afkary.report.definition">
+        <field name="key">sales_category_wise_sales_report</field>
+        <field name="name">Category-wise Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">70</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_salesperson_wise_sales_report" model="afkary.report.definition">
+        <field name="key">sales_salesperson_wise_sales_report</field>
+        <field name="name">Salesperson-wise Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">80</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_branch_wise_sales_report" model="afkary.report.definition">
+        <field name="key">sales_branch_wise_sales_report</field>
+        <field name="name">Branch-wise Sales Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">90</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_sales_order_details" model="afkary.report.definition">
+        <field name="key">sales_sales_order_details</field>
+        <field name="name">Sales Order Details</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">100</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_sales_return_report" model="afkary.report.definition">
+        <field name="key">sales_sales_return_report</field>
+        <field name="name">Sales Return Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">110</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_sales_discount_report" model="afkary.report.definition">
+        <field name="key">sales_sales_discount_report</field>
+        <field name="name">Sales Discount Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">120</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_sales_profitability_report" model="afkary.report.definition">
+        <field name="key">sales_sales_profitability_report</field>
+        <field name="name">Sales Profitability Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">130</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_top_100_customers" model="afkary.report.definition">
+        <field name="key">sales_top_100_customers</field>
+        <field name="name">Top 100 Customers</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">140</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_top_100_selling_products" model="afkary.report.definition">
+        <field name="key">sales_top_100_selling_products</field>
+        <field name="name">Top 100 Selling Products</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">150</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_sales_comparison_report" model="afkary.report.definition">
+        <field name="key">sales_sales_comparison_report</field>
+        <field name="name">Sales Comparison Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">160</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_customer_purchase_frequency" model="afkary.report.definition">
+        <field name="key">sales_customer_purchase_frequency</field>
+        <field name="name">Customer Purchase Frequency</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">170</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+    <record id="report_sales_inactive_customer_report" model="afkary.report.definition">
+        <field name="key">sales_inactive_customer_report</field>
+        <field name="name">Inactive Customer Report</field>
+        <field name="category_id" ref="category_sales"/>
+        <field name="sequence">180</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales')])]"/>
+    </record>
+
+    <!-- POS Reports -->
+    <record id="report_pos_daily_pos_sales" model="afkary.report.definition">
+        <field name="key">pos_daily_pos_sales</field>
+        <field name="name">Daily POS Sales</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_monthly_pos_sales" model="afkary.report.definition">
+        <field name="key">pos_monthly_pos_sales</field>
+        <field name="name">Monthly POS Sales</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_cashier_wise_sales" model="afkary.report.definition">
+        <field name="key">pos_cashier_wise_sales</field>
+        <field name="name">Cashier-wise Sales</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_pos_session_summary" model="afkary.report.definition">
+        <field name="key">pos_pos_session_summary</field>
+        <field name="name">POS Session Summary</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_pos_closing_report" model="afkary.report.definition">
+        <field name="key">pos_pos_closing_report</field>
+        <field name="name">POS Closing Report</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_payment_method_report" model="afkary.report.definition">
+        <field name="key">pos_payment_method_report</field>
+        <field name="name">Payment Method Report</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_cash_collection_report" model="afkary.report.definition">
+        <field name="key">pos_cash_collection_report</field>
+        <field name="name">Cash Collection Report</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">70</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_cash_difference_report" model="afkary.report.definition">
+        <field name="key">pos_cash_difference_report</field>
+        <field name="name">Cash Difference Report</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">80</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_refund_report" model="afkary.report.definition">
+        <field name="key">pos_refund_report</field>
+        <field name="name">Refund Report</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">90</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_discount_report" model="afkary.report.definition">
+        <field name="key">pos_discount_report</field>
+        <field name="name">Discount Report</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">100</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_hourly_sales_report" model="afkary.report.definition">
+        <field name="key">pos_hourly_sales_report</field>
+        <field name="name">Hourly Sales Report</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">110</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_pos_order_details" model="afkary.report.definition">
+        <field name="key">pos_pos_order_details</field>
+        <field name="name">POS Order Details</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">120</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_product_wise_pos_sales" model="afkary.report.definition">
+        <field name="key">pos_product_wise_pos_sales</field>
+        <field name="name">Product-wise POS Sales</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">130</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_customer_wise_pos_sales" model="afkary.report.definition">
+        <field name="key">pos_customer_wise_pos_sales</field>
+        <field name="name">Customer-wise POS Sales</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">140</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+    <record id="report_pos_branch_wise_pos_performance" model="afkary.report.definition">
+        <field name="key">pos_branch_wise_pos_performance</field>
+        <field name="name">Branch-wise POS Performance</field>
+        <field name="category_id" ref="category_pos"/>
+        <field name="sequence">150</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_pos')])]"/>
+    </record>
+
+    <!-- Inventory Reports -->
+    <record id="report_inventory_current_stock_report" model="afkary.report.definition">
+        <field name="key">inventory_current_stock_report</field>
+        <field name="name">Current Stock Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_product_wise_stock" model="afkary.report.definition">
+        <field name="key">inventory_product_wise_stock</field>
+        <field name="name">Product-wise Stock</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_warehouse_wise_stock" model="afkary.report.definition">
+        <field name="key">inventory_warehouse_wise_stock</field>
+        <field name="name">Warehouse-wise Stock</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_stock_valuation" model="afkary.report.definition">
+        <field name="key">inventory_stock_valuation</field>
+        <field name="name">Stock Valuation</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_stock_movement_history" model="afkary.report.definition">
+        <field name="key">inventory_stock_movement_history</field>
+        <field name="name">Stock Movement History</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_stock_in_report" model="afkary.report.definition">
+        <field name="key">inventory_stock_in_report</field>
+        <field name="name">Stock In Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_stock_out_report" model="afkary.report.definition">
+        <field name="key">inventory_stock_out_report</field>
+        <field name="name">Stock Out Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">70</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_internal_transfer_report" model="afkary.report.definition">
+        <field name="key">inventory_internal_transfer_report</field>
+        <field name="name">Internal Transfer Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">80</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_low_stock_report" model="afkary.report.definition">
+        <field name="key">inventory_low_stock_report</field>
+        <field name="name">Low Stock Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">90</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_slow_moving_products" model="afkary.report.definition">
+        <field name="key">inventory_slow_moving_products</field>
+        <field name="name">Slow-moving Products</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">100</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_dead_stock_report" model="afkary.report.definition">
+        <field name="key">inventory_dead_stock_report</field>
+        <field name="name">Dead Stock Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">110</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_inventory_aging" model="afkary.report.definition">
+        <field name="key">inventory_inventory_aging</field>
+        <field name="name">Inventory Aging</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">120</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_inventory_turnover" model="afkary.report.definition">
+        <field name="key">inventory_inventory_turnover</field>
+        <field name="name">Inventory Turnover</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">130</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_inventory_adjustment_report" model="afkary.report.definition">
+        <field name="key">inventory_inventory_adjustment_report</field>
+        <field name="name">Inventory Adjustment Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">140</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_expiry_report" model="afkary.report.definition">
+        <field name="key">inventory_expiry_report</field>
+        <field name="name">Expiry Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">150</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+    <record id="report_inventory_product_availability_report" model="afkary.report.definition">
+        <field name="key">inventory_product_availability_report</field>
+        <field name="name">Product Availability Report</field>
+        <field name="category_id" ref="category_inventory"/>
+        <field name="sequence">160</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory')])]"/>
+    </record>
+
+    <!-- Purchase Reports -->
+    <record id="report_purchase_daily_purchase_report" model="afkary.report.definition">
+        <field name="key">purchase_daily_purchase_report</field>
+        <field name="name">Daily Purchase Report</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_monthly_purchase_report" model="afkary.report.definition">
+        <field name="key">purchase_monthly_purchase_report</field>
+        <field name="name">Monthly Purchase Report</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_supplier_wise_purchase" model="afkary.report.definition">
+        <field name="key">purchase_supplier_wise_purchase</field>
+        <field name="name">Supplier-wise Purchase</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_product_wise_purchase" model="afkary.report.definition">
+        <field name="key">purchase_product_wise_purchase</field>
+        <field name="name">Product-wise Purchase</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_purchase_order_details" model="afkary.report.definition">
+        <field name="key">purchase_purchase_order_details</field>
+        <field name="name">Purchase Order Details</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_purchase_return_report" model="afkary.report.definition">
+        <field name="key">purchase_purchase_return_report</field>
+        <field name="name">Purchase Return Report</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_pending_purchase_orders" model="afkary.report.definition">
+        <field name="key">purchase_pending_purchase_orders</field>
+        <field name="name">Pending Purchase Orders</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">70</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_supplier_payment_report" model="afkary.report.definition">
+        <field name="key">purchase_supplier_payment_report</field>
+        <field name="name">Supplier Payment Report</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">80</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_purchase_price_comparison" model="afkary.report.definition">
+        <field name="key">purchase_purchase_price_comparison</field>
+        <field name="name">Purchase Price Comparison</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">90</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_purchase_trend_analysis" model="afkary.report.definition">
+        <field name="key">purchase_purchase_trend_analysis</field>
+        <field name="name">Purchase Trend Analysis</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">100</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_purchase_by_branch" model="afkary.report.definition">
+        <field name="key">purchase_purchase_by_branch</field>
+        <field name="name">Purchase by Branch</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">110</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_purchase_purchase_by_product_category" model="afkary.report.definition">
+        <field name="key">purchase_purchase_by_product_category</field>
+        <field name="name">Purchase by Product Category</field>
+        <field name="category_id" ref="category_purchase"/>
+        <field name="sequence">120</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+
+    <!-- Accounting & Financial Reports -->
+    <record id="report_accounting_profit_and_loss_statement" model="afkary.report.definition">
+        <field name="key">accounting_profit_and_loss_statement</field>
+        <field name="name">Profit and Loss Statement</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_balance_sheet" model="afkary.report.definition">
+        <field name="key">accounting_balance_sheet</field>
+        <field name="name">Balance Sheet</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_cash_flow_statement" model="afkary.report.definition">
+        <field name="key">accounting_cash_flow_statement</field>
+        <field name="name">Cash Flow Statement</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_trial_balance" model="afkary.report.definition">
+        <field name="key">accounting_trial_balance</field>
+        <field name="name">Trial Balance</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_general_ledger" model="afkary.report.definition">
+        <field name="key">accounting_general_ledger</field>
+        <field name="name">General Ledger</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_accounts_receivable" model="afkary.report.definition">
+        <field name="key">accounting_accounts_receivable</field>
+        <field name="name">Accounts Receivable</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_accounts_payable" model="afkary.report.definition">
+        <field name="key">accounting_accounts_payable</field>
+        <field name="name">Accounts Payable</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">70</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_customer_outstanding_report" model="afkary.report.definition">
+        <field name="key">accounting_customer_outstanding_report</field>
+        <field name="name">Customer Outstanding Report</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">80</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_supplier_outstanding_report" model="afkary.report.definition">
+        <field name="key">accounting_supplier_outstanding_report</field>
+        <field name="name">Supplier Outstanding Report</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">90</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_expense_report" model="afkary.report.definition">
+        <field name="key">accounting_expense_report</field>
+        <field name="name">Expense Report</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">100</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_income_report" model="afkary.report.definition">
+        <field name="key">accounting_income_report</field>
+        <field name="name">Income Report</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">110</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_tax_report" model="afkary.report.definition">
+        <field name="key">accounting_tax_report</field>
+        <field name="name">Tax Report</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">120</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_bank_transactions" model="afkary.report.definition">
+        <field name="key">accounting_bank_transactions</field>
+        <field name="name">Bank Transactions</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">130</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_cash_transactions" model="afkary.report.definition">
+        <field name="key">accounting_cash_transactions</field>
+        <field name="name">Cash Transactions</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">140</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_journal_entries" model="afkary.report.definition">
+        <field name="key">accounting_journal_entries</field>
+        <field name="name">Journal Entries</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">150</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_aged_receivables" model="afkary.report.definition">
+        <field name="key">accounting_aged_receivables</field>
+        <field name="name">Aged Receivables</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">160</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_accounting_aged_payables" model="afkary.report.definition">
+        <field name="key">accounting_aged_payables</field>
+        <field name="name">Aged Payables</field>
+        <field name="category_id" ref="category_accounting"/>
+        <field name="sequence">170</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+
+    <!-- Customer Reports -->
+    <record id="report_customer_complete_customer_list" model="afkary.report.definition">
+        <field name="key">customer_complete_customer_list</field>
+        <field name="name">Complete Customer List</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_top_customers_by_sales" model="afkary.report.definition">
+        <field name="key">customer_top_customers_by_sales</field>
+        <field name="name">Top Customers by Sales</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_new_customer_report" model="afkary.report.definition">
+        <field name="key">customer_new_customer_report</field>
+        <field name="name">New Customer Report</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_inactive_customers" model="afkary.report.definition">
+        <field name="key">customer_inactive_customers</field>
+        <field name="name">Inactive Customers</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customers_without_purchases_in_30_days" model="afkary.report.definition">
+        <field name="key">customer_customers_without_purchases_in_30_days</field>
+        <field name="name">Customers Without Purchases in 30 Days</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customers_without_purchases_in_60_days" model="afkary.report.definition">
+        <field name="key">customer_customers_without_purchases_in_60_days</field>
+        <field name="name">Customers Without Purchases in 60 Days</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customers_without_purchases_in_90_days" model="afkary.report.definition">
+        <field name="key">customer_customers_without_purchases_in_90_days</field>
+        <field name="name">Customers Without Purchases in 90 Days</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">70</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customer_purchase_history" model="afkary.report.definition">
+        <field name="key">customer_customer_purchase_history</field>
+        <field name="name">Customer Purchase History</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">80</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customer_outstanding_balances" model="afkary.report.definition">
+        <field name="key">customer_customer_outstanding_balances</field>
+        <field name="name">Customer Outstanding Balances</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">90</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customer_sales_comparison" model="afkary.report.definition">
+        <field name="key">customer_customer_sales_comparison</field>
+        <field name="name">Customer Sales Comparison</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">100</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customer_profitability" model="afkary.report.definition">
+        <field name="key">customer_customer_profitability</field>
+        <field name="name">Customer Profitability</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">110</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customer_segmentation" model="afkary.report.definition">
+        <field name="key">customer_customer_segmentation</field>
+        <field name="name">Customer Segmentation</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">120</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_customer_customer_purchase_frequency" model="afkary.report.definition">
+        <field name="key">customer_customer_purchase_frequency</field>
+        <field name="name">Customer Purchase Frequency</field>
+        <field name="category_id" ref="category_customer"/>
+        <field name="sequence">130</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_sales'), ref('group_reporting_finance')])]"/>
+    </record>
+
+    <!-- Supplier Reports -->
+    <record id="report_supplier_supplier_list" model="afkary.report.definition">
+        <field name="key">supplier_supplier_list</field>
+        <field name="name">Supplier List</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_supplier_top_suppliers" model="afkary.report.definition">
+        <field name="key">supplier_top_suppliers</field>
+        <field name="name">Top Suppliers</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_supplier_supplier_purchase_history" model="afkary.report.definition">
+        <field name="key">supplier_supplier_purchase_history</field>
+        <field name="name">Supplier Purchase History</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_supplier_supplier_outstanding" model="afkary.report.definition">
+        <field name="key">supplier_supplier_outstanding</field>
+        <field name="name">Supplier Outstanding</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_supplier_supplier_payment_history" model="afkary.report.definition">
+        <field name="key">supplier_supplier_payment_history</field>
+        <field name="name">Supplier Payment History</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_supplier_supplier_wise_product_purchases" model="afkary.report.definition">
+        <field name="key">supplier_supplier_wise_product_purchases</field>
+        <field name="name">Supplier-wise Product Purchases</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_supplier_supplier_price_comparison" model="afkary.report.definition">
+        <field name="key">supplier_supplier_price_comparison</field>
+        <field name="name">Supplier Price Comparison</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">70</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_supplier_supplier_performance" model="afkary.report.definition">
+        <field name="key">supplier_supplier_performance</field>
+        <field name="name">Supplier Performance</field>
+        <field name="category_id" ref="category_supplier"/>
+        <field name="sequence">80</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_inventory'), ref('group_reporting_finance')])]"/>
+    </record>
+
+    <!-- HR Reports -->
+    <record id="report_hr_employee_list" model="afkary.report.definition">
+        <field name="key">hr_employee_list</field>
+        <field name="name">Employee List</field>
+        <field name="category_id" ref="category_hr"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_hr')])]"/>
+    </record>
+    <record id="report_hr_attendance_report" model="afkary.report.definition">
+        <field name="key">hr_attendance_report</field>
+        <field name="name">Attendance Report</field>
+        <field name="category_id" ref="category_hr"/>
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_hr')])]"/>
+    </record>
+    <record id="report_hr_leave_report" model="afkary.report.definition">
+        <field name="key">hr_leave_report</field>
+        <field name="name">Leave Report</field>
+        <field name="category_id" ref="category_hr"/>
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_hr')])]"/>
+    </record>
+    <record id="report_hr_department_wise_employee_report" model="afkary.report.definition">
+        <field name="key">hr_department_wise_employee_report</field>
+        <field name="name">Department-wise Employee Report</field>
+        <field name="category_id" ref="category_hr"/>
+        <field name="sequence">40</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_hr')])]"/>
+    </record>
+    <record id="report_hr_employee_expense_report" model="afkary.report.definition">
+        <field name="key">hr_employee_expense_report</field>
+        <field name="name">Employee Expense Report</field>
+        <field name="category_id" ref="category_hr"/>
+        <field name="sequence">50</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_hr'), ref('group_reporting_finance')])]"/>
+    </record>
+    <record id="report_hr_employee_wise_expense_analysis" model="afkary.report.definition">
+        <field name="key">hr_employee_wise_expense_analysis</field>
+        <field name="name">Employee-wise Expense Analysis</field>
+        <field name="category_id" ref="category_hr"/>
+        <field name="sequence">60</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_reporting_hr'), ref('group_reporting_finance')])]"/>
+    </record>
+</odoo>

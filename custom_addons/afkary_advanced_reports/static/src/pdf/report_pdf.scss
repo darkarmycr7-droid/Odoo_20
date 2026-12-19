@@ -1,0 +1,75 @@
+// PDF export of the reporting app (wkhtmltopdf). Plain tables: no flex/grid.
+$afk-ink: #1f2933;
+$afk-muted: #6b7785;
+$afk-line: #d9dee5;
+$afk-accent: #2e6da4;
+
+.afk-pdf-header, .afk-pdf, .afk-pdf-footer {
+    font-family: Arial, Helvetica, sans-serif;
+    color: $afk-ink;
+}
+.afk-pdf-head {
+    width: 100%;
+    border-bottom: 2px solid $afk-accent;
+    td { vertical-align: middle; padding-bottom: 6px; }
+    .afk-pdf-logo { width: 130px; img { max-height: 48px; max-width: 120px; } }
+    .afk-pdf-eyebrow { color: $afk-accent; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: .04em; }
+    .afk-pdf-title { font-size: 19px; font-weight: bold; }
+    .afk-pdf-sub { color: $afk-muted; font-size: 11px; }
+    .afk-pdf-meta { text-align: right; font-size: 10px; color: $afk-muted; white-space: nowrap; }
+}
+.afk-pdf { font-size: 10px; }
+.afk-pdf-muted { color: $afk-muted; }
+.afk-pdf-filters {
+    margin-bottom: 8px;
+    .afk-pdf-filter { display: inline-block; margin-right: 18px; color: $afk-muted; white-space: nowrap; }
+}
+.afk-pdf-note {
+    background: #eef3f8; border-left: 3px solid $afk-accent; padding: 4px 8px; margin: 4px 0; color: #34404d;
+}
+.afk-pdf-kpis {
+    width: 100%; border-collapse: separate; border-spacing: 6px; margin: 2px -6px 6px;
+    td { border: 1px solid $afk-line; border-left: 3px solid $afk-accent; padding: 6px 8px; vertical-align: top; width: 20%; }
+    .afk-pdf-kpi-label { color: $afk-muted; font-size: 9px; font-weight: bold; text-transform: uppercase; }
+    .afk-pdf-kpi-value { font-size: 15px; font-weight: bold; }
+    .afk-pdf-kpi-prev { color: $afk-muted; font-size: 9px; }
+    .afk-up { color: #2f7d4f; }
+    .afk-down { color: #b0413e; }
+}
+.afk-pdf-chart {
+    page-break-inside: avoid; border: 1px solid $afk-line; padding: 6px 8px; margin: 6px 0;
+    .afk-pdf-chart-title { font-weight: bold; font-size: 11px; margin-bottom: 4px; }
+    .afk-pdf-legend { color: $afk-muted; margin-bottom: 4px; }
+}
+.afk-pdf-bars {
+    width: 100%;
+    td { padding: 1px 0; vertical-align: middle; }
+    .afk-pdf-bar-label { width: 28%; padding-right: 8px; text-align: right; color: #34404d; }
+    .afk-pdf-bar-row { white-space: nowrap; height: 12px; }
+    .afk-pdf-bar { display: inline-block; height: 9px; border-radius: 0 2px 2px 0; vertical-align: middle; }
+    .afk-pdf-bar-text { font-size: 9px; color: $afk-muted; margin-left: 4px; vertical-align: middle; }
+}
+.afk-swatch { display: inline-block; width: 9px; height: 9px; margin: 0 2px 0 8px; }
+.afk-slot-1 { background: #2e6da4; }
+.afk-slot-2 { background: #e39b3b; }
+.afk-slot-3 { background: #5a9e6f; }
+.afk-slot-4 { background: #8e6bb8; }
+.afk-neg { background: #b0413e; }
+.afk-neg-text { color: #b0413e; }
+.afk-pdf-table {
+    width: 100%; border-collapse: collapse; margin-top: 8px;
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    th { background: #e8eef5; border-bottom: 1px solid #9aa7b5; padding: 4px 5px; font-size: 9px; text-transform: uppercase; }
+    td { border-bottom: 1px solid #eceff3; padding: 3px 5px; }
+    tfoot td { font-weight: bold; border-top: 1.5px solid $afk-ink; border-bottom: none; }
+    .afk-row-section td { font-weight: bold; text-transform: uppercase; background: #f3f5f8; }
+    .afk-row-subtotal td { font-weight: bold; }
+    .afk-row-total td { font-weight: bold; border-top: 1px solid $afk-ink; }
+    .afk-row-check td { font-style: italic; color: $afk-muted; }
+}
+.afk-pdf-count { text-align: right; margin-top: 4px; }
+.afk-pdf-foot {
+    width: 100%; font-size: 9px; color: $afk-muted; border-top: 1px solid $afk-line;
+    td { padding-top: 4px; width: 33%; }
+}

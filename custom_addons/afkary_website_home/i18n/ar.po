@@ -1,0 +1,104 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_website_home
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 15:45+0000\n"
+"PO-Revision-Date: 2026-12-13 15:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: afkary_website_home
+#: model:ir.module.module,description:base.module_afkary_website_home
+msgid ""
+"\n"
+"Implements the approved Afkary homepage mockups (desktop and mobile):\n"
+"\n"
+"* Header: brown top bar (location, delivery messages, language links),\n"
+"  logo + rounded search + Sign In / Wishlist / Cart with labels,\n"
+"  an \"All Categories\" dropdown before the main menu.\n"
+"  Mobile: menu button, centred logo, wishlist and cart, full-width search.\n"
+"* Styles for the homepage sections (classes ``afk_*``): hero, trust strip,\n"
+"  category tiles, collection banners, product cards, rooms, newsletter, footer.\n"
+"* Photos taken from the mockups in ``static/img`` (replace them with real\n"
+"  photos in Website > Edit at any time).\n"
+"\n"
+"The page content itself stays editable in the website editor; it is written\n"
+"by ``scripts/afkary_website_phase6_home.py``.\n"
+msgstr ""
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.all_categories
+msgid "<span>All Categories</span>"
+msgstr "<span>جميع الفئات</span>"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_sales_two
+msgid "<span>Cart</span>"
+msgstr "<span>السلة</span>"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_mobile
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_sales_two
+msgid "<span>Kuwait</span>"
+msgstr "<span>الكويت</span>"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_sales_two
+msgid "<span>Sign In</span>"
+msgstr "<span>تسجيل الدخول</span>"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_sales_two
+msgid "<span>Wishlist</span>"
+msgstr "<span>المفضلة</span>"
+
+#. module: afkary_website_home
+#: model:ir.module.module,shortdesc:base.module_afkary_website_home
+msgid "Afkary Website Home"
+msgstr "واجهة متجر أفكاري"
+
+#. module: afkary_website_home
+#: model:ir.module.module,summary:base.module_afkary_website_home
+msgid ""
+"Afkary storefront look: header, homepage sections, product cards and footer"
+msgstr ""
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_sales_two
+msgid "Middle"
+msgstr "الوسط"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_mobile
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_sales_two
+msgid "Search for home décor, kitchenware, toys and more..."
+msgstr "ابحث عن ديكور المنزل وأدوات المطبخ والألعاب والمزيد..."
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.all_categories
+msgid "Shop all products"
+msgstr "تسوّق جميع المنتجات"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_mobile
+msgid "Toggle navigation"
+msgstr "إظهار القائمة"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_mobile
+msgid "Wishlist"
+msgstr "المفضلة"
+
+#. module: afkary_website_home
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_mobile
+#: model_terms:ir.ui.view,arch_db:afkary_website_home.template_header_sales_two
+msgid "eCommerce cart"
+msgstr "سلة التسوق"

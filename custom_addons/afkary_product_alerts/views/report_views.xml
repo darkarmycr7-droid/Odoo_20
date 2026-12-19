@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_alert_dashboard" model="ir.actions.client">
+        <field name="name">Product Alerts Analytics</field>
+        <field name="tag">afkary_product_alerts.dashboard</field>
+    </record>
+    <record id="action_alert_email_templates" model="ir.actions.act_window">
+        <field name="name">Email Templates</field>
+        <field name="res_model">mail.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('model', 'in', ('afkary.product.alert', 'afkary.product.alert.notification'))]</field>
+    </record>
+
+    <record id="action_alert_email_views" model="ir.actions.act_window">
+        <field name="name">Email Design (QWeb)</field>
+        <field name="res_model">ir.ui.view</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('key', '=like', 'afkary_product_alerts.mail_%')]</field>
+    </record>
+
+</odoo>

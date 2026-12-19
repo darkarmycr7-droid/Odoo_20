@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_modern.CategorySidebar">
+        <nav class="pm-sidebar d-flex flex-column flex-shrink-0" aria-label="Product categories">
+            <div class="pm-sidebar-title">Categories</div>
+            <div class="pm-sidebar-scroll flex-grow-1 overflow-y-auto">
+                <button class="pm-cat" t-att-class="{'active': this.isAllSelected}" t-on-click="() => this.selectAll()">
+                    <span class="pm-cat-icon pm-cat-icon-all"><i class="oi" data-icon="apps" aria-hidden="true"/></span>
+                    <span class="pm-cat-name">All Products</span>
+                </button>
+                <t t-foreach="this.getCategoriesAndSub()" t-as="category" t-key="category.id">
+                    <button class="pm-cat"
+                        t-att-class="{'active': category.isSelected and this.pos.selectedCategory?.id === category.id, 'pm-cat-ancestor': category.isSelected and this.pos.selectedCategory?.id !== category.id}"
+                        t-attf-style="--pm-depth: {{ category.depth }}"
+                        t-att-title="category.name"
+                        t-on-click="() => this.pos.setSelectedCategory(category.id)">
+                        <span class="pm-cat-icon" t-attf-class="o_colorlist_item_color_{{ category.color or 'none' }}">
+                            <img t-if="this.showCategoryImg(category)" t-att-src="category.imgSrc" alt="" loading="lazy" draggable="false"/>
+                            <t t-else="" t-out="category.initial"/>
+                        </span>
+                        <span class="pm-cat-name text-truncate" t-out="category.name"/>
+                        <i t-if="category.hasChildren" class="oi pm-cat-chevron" data-icon="chevron_right" aria-hidden="true"/>
+                    </button>
+                </t>
+            </div>
+            <div class="pm-sidebar-special">
+                <div class="pm-sidebar-title">Special</div>
+                <button class="pm-cat pm-cat-offers" t-att-class="{'active': this.pos.modernFilter === 'offers'}" t-on-click="() => this.pos.setModernFilter('offers')">
+                    <span class="pm-cat-icon"><i class="oi" data-icon="sell" aria-hidden="true"/></span>
+                    <span class="pm-cat-name">Special Offers</span>
+                </button>
+                <button class="pm-cat pm-cat-favorites" t-att-class="{'active': this.pos.modernFilter === 'favorites'}" t-on-click="() => this.pos.setModernFilter('favorites')">
+                    <span class="pm-cat-icon"><i class="oi oi-filled" data-icon="favorite" aria-hidden="true"/></span>
+                    <span class="pm-cat-name">Favourites</span>
+                    <span t-if="this.pos.modernFavoriteCount" class="pm-cat-badge" t-out="this.pos.modernFavoriteCount"/>
+                </button>
+            </div>
+        </nav>
+    </t>
+</templates>

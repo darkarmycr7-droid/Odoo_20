@@ -1,0 +1,499 @@
+// Cart panel (core leftpane, restyled and moved to the right).
+
+.pos .pm-product-screen > .leftpane {
+    width: var(--pm-cart-w);
+    max-width: var(--pm-cart-w);
+    background: var(--pm-surface) !important;
+    border-right: 0 !important;
+    border-left: 1px solid var(--pm-border);
+    box-shadow: -6px 0 18px rgba(15, 23, 42, 0.04);
+    padding-bottom: 0.75rem !important;
+    min-height: 0;
+
+    // Small screens: the cart is a full-width pane of its own.
+    &.flex-grow-1 {
+        width: 100%;
+        max-width: 100%;
+        border-left: 0;
+    }
+
+    // Core totals block: replaced by .pm-totals below the lines.
+    .order-summary {
+        display: none !important;
+    }
+
+    .order-container {
+        padding: 0.25rem 0.75rem;
+        gap: 0.5rem;
+        scrollbar-width: thin;
+    }
+
+    > .pads {
+        padding: 0 1rem !important;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Header: title + customer
+// ---------------------------------------------------------------------------
+
+.pos .pm-cart-head {
+    padding: 1rem 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.pos .pm-cart-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+}
+.pos .pm-cart-ref {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pm-purple);
+    background: var(--pm-gradient-soft);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+}
+.pos .pm-customer {
+    border: 1px solid var(--pm-border);
+    border-radius: var(--pm-radius);
+    background: #f8f9fd;
+    padding: 0.5rem 0.6rem;
+    min-height: 56px;
+    color: var(--pm-text);
+    transition: border-color 0.15s var(--pm-ease), background-color 0.15s var(--pm-ease);
+
+    &:hover:not(:disabled) {
+        border-color: rgba(124, 58, 237, 0.45);
+        background: #fff;
+    }
+    &:disabled {
+        opacity: 0.7;
+    }
+}
+.pos .pm-customer-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pm-gradient);
+    color: #fff;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+.pos .pm-customer-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+.pos .pm-customer-sub {
+    font-size: 0.75rem;
+    color: var(--pm-muted);
+}
+.pos .pm-customer-change {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--pm-purple);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: var(--pm-gradient-soft);
+    flex-shrink: 0;
+}
+
+// The partner button of the control row duplicates the customer card.
+.pos .pm-product-screen > .leftpane .control-buttons .set-partner {
+    display: none !important;
+}
+
+// ---------------------------------------------------------------------------
+// Order lines
+// ---------------------------------------------------------------------------
+
+.pos .pm-product-screen .orderline {
+    border: 1px solid var(--pm-border) !important;
+    border-radius: var(--pm-radius);
+    background: var(--pm-surface);
+    padding: 0.5rem;
+    gap: 0.25rem;
+    transition: border-color 0.15s var(--pm-ease), box-shadow 0.15s var(--pm-ease), background-color 0.15s;
+    animation: pm-line-in 0.22s var(--pm-ease);
+
+    &:hover {
+        background: #fafbff;
+    }
+    &.selected {
+        background: #f6f3ff !important;
+        border-color: rgba(124, 58, 237, 0.55) !important;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+    &.orderline-combo {
+        border-style: dashed !important;
+    }
+
+    .o_line_container {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        align-self: flex-start;
+
+        img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 12px !important;
+            background: #f6f7fb;
+        }
+    }
+
+    > .d-flex.flex-column {
+        padding: 0 0.25rem !important;
+        min-width: 0;
+    }
+    .product-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    .product-price {
+        font-weight: 700;
+        color: var(--pm-text);
+    }
+    .info-list {
+        margin-left: 0 !important;
+        font-size: 0.8rem;
+        color: var(--pm-muted);
+    }
+}
+@keyframes pm-line-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+// Lines with modern controls show quantity and unit price there instead.
+.pos .pm-product-screen .orderline:has(.pm-line-controls) {
+    .product-name > .qty {
+        display: none !important;
+    }
+    .info-list > .price-per-unit:not(:has(.oi)) {
+        display: none;
+    }
+}
+
+.pos .pm-line-controls {
+    list-style: none;
+    margin-top: 0.4rem;
+    cursor: default;
+}
+.pos .pm-stepper {
+    background: #f1f3fa;
+    border-radius: 999px;
+    padding: 2px;
+}
+.pos .pm-step {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--pm-surface);
+    color: var(--pm-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--pm-shadow-sm);
+    transition: background-color 0.15s, color 0.15s, transform 0.1s;
+
+    .oi { font-size: 1.05rem; }
+    &:hover { background: var(--pm-gradient); color: #fff; }
+    &:active { transform: scale(0.92); }
+}
+.pos .pm-step-qty {
+    min-width: 2.2rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--pm-text);
+    font-size: 0.92rem;
+}
+.pos .pm-line-unit {
+    font-size: 0.76rem;
+    color: var(--pm-muted);
+    min-width: 0;
+}
+.pos .pm-line-remove {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: var(--pm-danger);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s, color 0.15s;
+
+    &:hover:not(:disabled) { background: var(--pm-danger); color: #fff; }
+    &:disabled { opacity: 0.35; }
+}
+
+// Empty cart
+.pos .pm-cart-empty {
+    flex-grow: 1;
+    gap: 0.35rem;
+    padding: 1.5rem;
+    color: var(--pm-muted);
+}
+.pos .pm-cart-empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--pm-gradient-soft);
+    color: var(--pm-purple);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+
+    .oi { font-size: 2rem; }
+}
+.pos .pm-cart-empty-title {
+    font-weight: 700;
+    color: var(--pm-text);
+}
+.pos .pm-cart-empty-sub {
+    font-size: 0.82rem;
+}
+// The core (empty) OrderDisplay placeholder must not compete for space.
+.pos .pm-product-screen > .leftpane:has(.pm-cart-empty) > .d-flex.flex-column.align-items-center.flex-grow-1:not(.pm-cart-empty):empty {
+    display: none !important;
+}
+
+// ---------------------------------------------------------------------------
+// Totals + quick actions
+// ---------------------------------------------------------------------------
+
+.pos .pm-cart-foot {
+    margin: auto 1rem 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--pm-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.pos .pm-quick-actions {
+    .pm-quick {
+        flex: 1 1 0;
+        min-height: 40px;
+        border: 1px solid var(--pm-border);
+        border-radius: var(--pm-radius-sm);
+        background: var(--pm-surface);
+        color: var(--pm-text);
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+
+        .oi { font-size: 1.05rem; color: var(--pm-purple); }
+        &:hover:not(:disabled) { border-color: var(--pm-purple); color: var(--pm-purple); }
+        &:disabled { opacity: 0.45; }
+    }
+    .pm-quick-danger .oi { color: var(--pm-danger); }
+    .pm-quick-danger:hover:not(:disabled) { border-color: var(--pm-danger); color: var(--pm-danger); }
+}
+.pos .pm-totals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.pos .pm-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--pm-muted);
+
+    > span:last-child {
+        color: var(--pm-text);
+        font-weight: 600;
+    }
+}
+.pos .pm-total-discount > span:last-child {
+    color: var(--pm-success);
+}
+.pos .pm-total-grand {
+    margin-top: 0.3rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--pm-border);
+    align-items: baseline;
+    color: var(--pm-text);
+    font-weight: 700;
+    font-size: 1rem;
+
+    > span:last-child {
+        font-size: 1.75rem;
+        font-weight: 800;
+        background: var(--pm-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Control buttons, numpad and the Pay button
+// ---------------------------------------------------------------------------
+
+.pos .pm-product-screen > .leftpane {
+    .control-buttons .btn {
+        --btn-bg: #f1f3fa;
+        --btn-border-color: transparent;
+        --btn-hover-bg: #e8ebf7;
+        border-radius: var(--pm-radius-sm) !important;
+        font-weight: 600;
+    }
+
+    .numpad {
+        border-radius: var(--pm-radius);
+        overflow: hidden;
+        gap: 4px;
+        background: transparent;
+
+        .numpad-button {
+            --btn-bg: #f1f3fa;
+            --btn-hover-bg: #e5e8f5;
+            border-radius: var(--pm-radius-sm) !important;
+            font-size: 1.25rem !important;
+            font-weight: 600;
+
+            &.active {
+                background: var(--pm-gradient) !important;
+                color: #fff !important;
+            }
+        }
+    }
+
+    .pay-order-button {
+        min-height: 64px;
+        border: 0 !important;
+        border-radius: var(--pm-radius) !important;
+        background: var(--pm-gradient) !important;
+        color: #fff !important;
+        font-size: 1.2rem !important;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        box-shadow: 0 10px 24px rgba(91, 61, 245, 0.35);
+        transition: transform 0.15s var(--pm-ease), box-shadow 0.15s var(--pm-ease), filter 0.15s;
+
+        &::after {
+            content: "\2192";
+            margin-left: 0.6rem;
+            font-size: 1.35rem;
+            transition: transform 0.2s var(--pm-ease);
+        }
+        .o_rtl &::after {
+            content: "\2190";
+        }
+        &:hover:not(:disabled) {
+            filter: brightness(1.06);
+            box-shadow: 0 14px 28px rgba(91, 61, 245, 0.42);
+            &::after { transform: translateX(4px); }
+        }
+        &:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+    }
+
+    .fast-pay-button,
+    .back-button {
+        border-radius: var(--pm-radius) !important;
+    }
+}
+
+// Short screens (e.g. 1366x768): tighten vertical rhythm so order lines keep
+// room even while the numpad is open.
+@media (max-height: 820px) {
+    .pos .pm-cart-head {
+        padding: 0.5rem 0.75rem 0.4rem;
+        gap: 0.35rem;
+
+        > .d-flex:first-child {
+            display: none !important;
+        }
+    }
+    .pos .pm-customer {
+        min-height: 44px;
+        padding: 0.3rem 0.5rem;
+    }
+    .pos .pm-customer-avatar {
+        width: 32px;
+        height: 32px;
+    }
+    .pos .pm-cart-foot {
+        gap: 0.35rem;
+        padding-top: 0.4rem;
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+    }
+    .pos .pm-quick-actions .pm-quick {
+        min-height: 34px;
+    }
+    .pos .pm-totals {
+        gap: 0.1rem;
+    }
+    .pos .pm-total-row {
+        font-size: 0.82rem;
+    }
+    .pos .pm-total-grand {
+        margin-top: 0.15rem;
+        padding-top: 0.3rem;
+
+        > span:last-child {
+            font-size: 1.4rem;
+        }
+    }
+    .pos .pm-product-screen > .leftpane {
+        > .pads {
+            padding: 0 0.75rem !important;
+        }
+        .numpad {
+            gap: 3px;
+
+            .numpad-button {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                min-height: 36px;
+                line-height: 36px !important;
+                font-size: 1.05rem !important;
+            }
+        }
+        .control-buttons {
+            padding-top: 0.35rem !important;
+            padding-bottom: 0.35rem !important;
+
+            .btn {
+                padding-top: 0.25rem;
+                padding-bottom: 0.25rem;
+            }
+        }
+        .subpads {
+            gap: 0.35rem !important;
+        }
+        .pay-order-button {
+            min-height: 52px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pos .pm-product-screen .orderline { animation: none; }
+}

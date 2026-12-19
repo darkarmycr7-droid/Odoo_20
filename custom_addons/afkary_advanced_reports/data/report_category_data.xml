@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_sales" model="afkary.report.category">
+        <field name="name">Sales Reports</field>
+        <field name="code">sales</field>
+        <field name="sequence">10</field>
+        <field name="icon">show_chart</field>
+        <field name="description">Sales orders and POS sales by period, customer, product and salesperson</field>
+    </record>
+    <record id="category_pos" model="afkary.report.category">
+        <field name="name">POS Reports</field>
+        <field name="code">pos</field>
+        <field name="sequence">20</field>
+        <field name="icon">storefront</field>
+        <field name="description">Point of Sale sessions, cashiers, payments and refunds</field>
+    </record>
+    <record id="category_inventory" model="afkary.report.category">
+        <field name="name">Inventory Reports</field>
+        <field name="code">inventory</field>
+        <field name="sequence">30</field>
+        <field name="icon">inventory_2</field>
+        <field name="description">Stock levels, movements and valuation</field>
+    </record>
+    <record id="category_purchase" model="afkary.report.category">
+        <field name="name">Purchase Reports</field>
+        <field name="code">purchase</field>
+        <field name="sequence">40</field>
+        <field name="icon">local_shipping</field>
+        <field name="description">Purchase orders, suppliers and prices</field>
+    </record>
+    <record id="category_accounting" model="afkary.report.category">
+        <field name="name">Accounting &amp; Financial Reports</field>
+        <field name="code">accounting</field>
+        <field name="sequence">50</field>
+        <field name="icon">account_balance</field>
+        <field name="description">Financial statements from posted journal entries</field>
+    </record>
+    <record id="category_customer" model="afkary.report.category">
+        <field name="name">Customer Reports</field>
+        <field name="code">customer</field>
+        <field name="sequence">60</field>
+        <field name="icon">group</field>
+        <field name="description">Customer activity, balances and segmentation</field>
+    </record>
+    <record id="category_supplier" model="afkary.report.category">
+        <field name="name">Supplier Reports</field>
+        <field name="code">supplier</field>
+        <field name="sequence">70</field>
+        <field name="icon">factory</field>
+        <field name="description">Supplier activity, balances and performance</field>
+    </record>
+    <record id="category_hr" model="afkary.report.category">
+        <field name="name">HR Reports</field>
+        <field name="code">hr</field>
+        <field name="sequence">80</field>
+        <field name="icon">badge</field>
+        <field name="description">Employees, attendance, leave and expenses</field>
+    </record>
+</odoo>

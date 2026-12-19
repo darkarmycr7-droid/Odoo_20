@@ -1,0 +1,473 @@
+// Shopping assistant: floating button and panel.
+// The button shares the physical right corner with the support button and the
+// live chat in both languages, so its side is kept out of the RTL mirroring.
+
+.afk_finder {
+    --afk-finder-size: 3.5rem;
+    --afk-finder-margin: 1.5rem;
+    --afk-finder-base: var(--afk-finder-margin); // room for shop bars, see below
+    --afk-finder-lift: 0px; // room for the other floating buttons, set in JS
+    --afk-finder-shift: 0px;
+    --afk-finder-accent: var(--primary);
+    --afk-finder-accent-dark: #{mix(black, $primary, 18%)};
+    --afk-finder-tint: #{mix($primary, white, 8%)};
+    --afk-finder-line: #{mix($primary, white, 16%)};
+    --afk-finder-ink: #241d18;
+    --afk-finder-muted: #6a6059;
+
+    position: relative;
+    z-index: 18; // under an opened live chat (20) and the support popup (19)
+    &.afk_finder_open { z-index: $zindex-fixed + 6; }
+
+    .oi { line-height: 1; }
+    p { margin: 0; }
+
+    // ------------------------------------------------------------ button
+    .afk_finder_fab {
+        position: fixed;
+        /*rtl:ignore*/
+        right: var(--afk-finder-margin);
+        bottom: calc(max(var(--afk-finder-base), var(--afk-finder-lift)) + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--afk-finder-size);
+        height: var(--afk-finder-size);
+        translate: var(--afk-finder-shift) 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--afk-finder-accent);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(43, 33, 27, 0.3);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, bottom 0.25s ease, opacity 0.2s ease;
+
+        .oi { font-size: 1.75rem; }
+        &:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 10px 24px rgba(43, 33, 27, 0.36);
+        }
+        &:active { transform: scale(0.96); }
+    }
+    &.afk_finder_open .afk_finder_fab { opacity: 0; pointer-events: none; }
+
+    // ------------------------------------------------------------- panel
+    .afk_finder_panel {
+        position: fixed;
+        /*rtl:ignore*/
+        right: var(--afk-finder-margin);
+        bottom: var(--afk-finder-margin);
+        display: flex;
+        flex-direction: column;
+        width: 30rem;
+        max-width: calc(100vw - 2 * var(--afk-finder-margin));
+        max-height: #{"min(48rem, calc(100vh - 2 * var(--afk-finder-margin)))"};
+        overflow: hidden;
+        border-radius: 1.25rem;
+        outline: 0;
+        background: #fff;
+        color: var(--afk-finder-ink);
+        box-shadow: 0 1px 3px rgba(43, 33, 27, 0.08), 0 20px 56px rgba(43, 33, 27, 0.24);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(1rem) scale(0.98);
+        /*rtl:ignore*/
+        transform-origin: bottom right;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+    &.afk_finder_open .afk_finder_panel {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s;
+    }
+    &:not(.afk_finder_empty) .afk_finder_panel { height: #{"min(48rem, calc(100vh - 2 * var(--afk-finder-margin)))"}; }
+
+    .afk_finder_header {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    }
+    &:not(.afk_finder_empty) .afk_finder_header { border-bottom: 1px solid var(--afk-finder-line); }
+    .afk_finder_mark {
+        display: flex;
+        margin-right: 0.5rem;
+        color: var(--afk-finder-accent);
+        .oi { font-size: 1.5rem; }
+    }
+    .afk_finder_title {
+        flex: 1;
+        margin: 0;
+        color: inherit;
+        font-size: 1.1875rem;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+    .afk_finder_icon_btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--afk-finder-muted);
+        transition: background-color 0.15s ease, color 0.15s ease;
+        .oi { font-size: 1.3rem; }
+        &:hover { background: var(--afk-finder-tint); color: var(--afk-finder-ink); }
+    }
+    &.afk_finder_empty .afk_finder_clear { display: none; }
+
+    .afk_finder_body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.25rem 1.25rem 1rem;
+    }
+    .afk_finder_welcome { color: var(--afk-finder-muted); font-size: 0.9375rem; line-height: 1.55; }
+    &:not(.afk_finder_empty) .afk_finder_welcome { display: none; }
+    &:not(.afk_finder_empty) .afk_finder_body { padding-top: 1rem; }
+
+    // ---------------------------------------------------------- question
+    .afk_finder_form { position: relative; padding: 0 1.25rem 0.875rem; }
+    &:not(.afk_finder_empty) .afk_finder_form {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-end;
+        padding-top: 0.875rem;
+        border-top: 1px solid var(--afk-finder-line);
+    }
+    .afk_finder_input {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #b9ada3;
+        border-radius: 0.875rem;
+        background: #fff;
+        color: inherit;
+        font-size: 1rem; // below 16px, iPhones zoom into the field
+        line-height: 1.5;
+        resize: none;
+        unicode-bidi: plaintext;
+        &:placeholder-shown { unicode-bidi: normal; }
+        &::placeholder { color: var(--afk-finder-muted); opacity: 1; }
+        &:focus {
+            outline: 0;
+            border-color: var(--afk-finder-accent);
+            box-shadow: 0 0 0 3px #{rgba($primary, 0.2)};
+        }
+    }
+    &:not(.afk_finder_empty) .afk_finder_input {
+        height: 3.125rem;
+        &:placeholder-shown { overflow: hidden; white-space: nowrap; }
+    }
+    .afk_finder_submit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        min-height: 3rem;
+        margin-top: 0.625rem;
+        padding: 0.5rem 1rem;
+        border: 0;
+        border-radius: 0.875rem;
+        background: var(--afk-finder-accent);
+        color: #fff;
+        font-weight: 600;
+        transition: background-color 0.15s ease;
+        .oi { font-size: 1.25rem; }
+        &:hover { background: var(--afk-finder-accent-dark); }
+    }
+    &:not(.afk_finder_empty) .afk_finder_submit {
+        flex: none;
+        width: 3.125rem;
+        height: 3.125rem;
+        margin: 0;
+        padding: 0;
+        span { @include visually-hidden(); }
+    }
+    &.afk_finder_busy .afk_finder_submit { opacity: 0.55; }
+
+    .afk_finder_suggestions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0 1.25rem 1.25rem;
+        &:empty { display: none; }
+    }
+    &:not(.afk_finder_empty) .afk_finder_suggestions { display: none; }
+    .afk_finder_chip {
+        min-height: 2.5rem;
+        padding: 0.375rem 0.875rem;
+        border: 1px solid var(--afk-finder-line);
+        border-radius: 1.25rem;
+        background: var(--afk-finder-tint);
+        color: var(--afk-finder-accent-dark);
+        font-size: 0.875rem;
+        line-height: 1.35;
+        text-align: start;
+        transition: border-color 0.15s ease;
+        &:hover { border-color: var(--afk-finder-accent); }
+    }
+
+    // ------------------------------------------------------ conversation
+    .afk_finder_log { display: flex; flex-direction: column; gap: 1rem; }
+    .afk_finder_question {
+        align-self: flex-end;
+        max-width: 85%;
+        padding: 0.625rem 0.9375rem;
+        border-radius: 1.125rem;
+        border-end-end-radius: 0.25rem;
+        background: var(--afk-finder-accent);
+        color: #fff;
+        font-size: 0.9375rem;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+    .afk_finder_answer {
+        animation: afk-finder-in 0.28s ease both;
+        > p { font-size: 0.9375rem; line-height: 1.55; overflow-wrap: anywhere; }
+    }
+    .afk_finder_group {
+        margin: 1.125rem 0 0;
+        color: inherit;
+        font-family: inherit;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+    .afk_finder_loading {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: var(--afk-finder-muted);
+        font-size: 0.875rem;
+    }
+    .afk_finder_dots {
+        display: flex;
+        gap: 0.25rem;
+        i {
+            width: 0.4375rem;
+            height: 0.4375rem;
+            border-radius: 50%;
+            background: var(--afk-finder-accent);
+            animation: afk-finder-dot 1.1s ease-in-out infinite;
+            &:nth-child(2) { animation-delay: 0.15s; }
+            &:nth-child(3) { animation-delay: 0.3s; }
+        }
+    }
+
+    // ------------------------------------------------------------- cards
+    .afk_finder_grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+    }
+    .afk_finder_card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--afk-finder-line);
+        border-radius: 1rem;
+        background: #fff;
+        transition: box-shadow 0.2s ease;
+        &:hover { box-shadow: 0 8px 22px rgba(43, 33, 27, 0.1); }
+    }
+    .afk_finder_image {
+        position: relative;
+        display: block;
+        aspect-ratio: 1;
+        background: var(--afk-finder-tint);
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+    .afk_finder_number {
+        position: absolute;
+        top: 0.5rem;
+        left: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.5rem;
+        height: 1.5rem;
+        padding: 0 0.375rem;
+        border-radius: 0.75rem;
+        background: #fff;
+        color: var(--afk-finder-ink);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        box-shadow: 0 1px 4px rgba(43, 33, 27, 0.2);
+    }
+    .afk_finder_info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.1875rem;
+        padding: 0.75rem 0.75rem 0;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+    }
+    .afk_finder_brand, .afk_finder_variant, .afk_finder_muted { color: var(--afk-finder-muted); }
+    .afk_finder_name {
+        margin: 0;
+        font-family: inherit;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.35;
+        a {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            color: var(--afk-finder-ink);
+            text-decoration: none;
+            &:hover { text-decoration: underline; }
+        }
+    }
+    .afk_finder_rating .oi { color: #b7791f; }
+    .afk_finder_note { color: #8a4b12; }
+    .afk_finder_price {
+        margin-top: auto;
+        padding-top: 0.25rem;
+        font-size: 1rem;
+        font-weight: 600;
+        s { margin-inline-start: 0.25rem; color: var(--afk-finder-muted); font-size: 0.8125rem; font-weight: 400; }
+    }
+    .afk_finder_stock {
+        color: #1d6b3f;
+        &[data-state="low"] { color: #8a4b12; }
+        &[data-state="out"] { color: #a12a22; }
+    }
+    .afk_finder_buttons { display: grid; gap: 0.5rem; padding: 0.625rem 0.75rem 0.5rem; }
+    .afk_finder_btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.625rem;
+        padding: 0.25rem 0.5rem;
+        border: 1px solid var(--afk-finder-accent);
+        border-radius: 0.75rem;
+        background: #fff;
+        color: var(--afk-finder-accent);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+        &:hover { background: var(--afk-finder-tint); color: var(--afk-finder-accent-dark); text-decoration: none; }
+        &.afk_finder_add {
+            background: var(--afk-finder-accent);
+            color: #fff;
+            &:hover { background: var(--afk-finder-accent-dark); }
+            &:disabled { opacity: 0.6; }
+        }
+    }
+    .afk_finder_link {
+        min-height: 2.25rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--afk-finder-muted);
+        font-size: 0.8125rem;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        &:hover { color: var(--afk-finder-ink); }
+    }
+    .afk_finder_quantity {
+        display: grid;
+        grid-template-columns: 2.5rem 1fr 2.5rem;
+        border: 1px solid var(--afk-finder-line);
+        border-radius: 0.75rem;
+        button, input { min-width: 0; min-height: 2.5rem; padding: 0; border: 0; background: none; color: inherit; text-align: center; }
+        input { appearance: textfield; font-weight: 600; }
+        input::-webkit-inner-spin-button { display: none; }
+    }
+    // One result: a wide card reads better than half an empty row.
+    .afk_finder_single {
+        grid-template-columns: 1fr;
+        .afk_finder_card { display: grid; grid-template-columns: 10rem 1fr; grid-template-rows: 1fr auto; }
+        .afk_finder_image { grid-row: 1 / 3; aspect-ratio: auto; min-height: 100%; }
+    }
+    .afk_finder_more {
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        margin-top: 0.75rem;
+        border: 1px solid var(--afk-finder-line);
+        border-radius: 0.75rem;
+        background: var(--afk-finder-tint);
+        color: var(--afk-finder-accent-dark);
+        font-size: 0.875rem;
+        font-weight: 600;
+        &:hover { border-color: var(--afk-finder-accent); }
+    }
+
+    .afk_finder_table {
+        margin-top: 0.75rem;
+        overflow-x: auto;
+        border: 1px solid var(--afk-finder-line);
+        border-radius: 0.875rem;
+        table { width: 100%; font-size: 0.8125rem; line-height: 1.45; }
+        th, td { min-width: 7rem; padding: 0.625rem 0.75rem; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+        tbody tr { border-top: 1px solid var(--afk-finder-line); }
+        th { font-weight: 600; }
+        tbody th { min-width: 5.5rem; color: var(--afk-finder-muted); font-weight: 400; }
+    }
+
+    button, a, .afk_finder_table {
+        &:focus-visible { outline: 3px solid var(--afk-finder-accent-dark); outline-offset: 2px; }
+    }
+
+    // ------------------------------------------------------------ phones
+    @include media-breakpoint-down(sm) {
+        --afk-finder-margin: 1rem;
+
+        .afk_finder_panel, &:not(.afk_finder_empty) .afk_finder_panel {
+            inset: 0;
+            width: auto;
+            height: 100vh;
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            border-radius: 0;
+            z-index: 1;
+        }
+        &.afk_finder_empty .afk_finder_body { flex: none; padding-bottom: 1.25rem; }
+        .afk_finder_header { padding-inline: 1rem 0.5rem; }
+        .afk_finder_body, .afk_finder_form, .afk_finder_suggestions { padding-inline: 1rem; }
+        .afk_finder_single .afk_finder_card { grid-template-columns: 8rem 1fr; }
+    }
+
+    // -------------------------------------------------------- visibility
+    // Like the support button: away from dialogs, the cookies bar and the editor.
+    .modal-open &,
+    body.editor_enable &,
+    #wrapwrap:has(.s_popup_no_backdrop.show) & { display: none; }
+
+    // Bars of the shop that stick to the bottom of the screen.
+    body:has(.o_wsale_comparison_bottom_bar) &,
+    body:has(#o_wsale_floating_bar) & { --afk-finder-base: 6rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+        &, * { animation: none !important; transition: none !important; }
+    }
+}
+
+// The panel covers the other floating buttons, but live chat is drawn above the whole page.
+body:has(.afk_finder_open) .o-livechat-root { visibility: hidden; }
+@include media-breakpoint-down(sm) {
+    body:has(.afk_finder_open), body:has(.afk_finder_open) #wrapwrap { overflow: hidden; }
+}
+
+@keyframes afk-finder-in { from { opacity: 0; transform: translateY(0.5rem); } }
+@keyframes afk-finder-dot {
+    0%, 60%, 100% { opacity: 0.35; transform: none; }
+    30% { opacity: 1; transform: translateY(-0.25rem); }
+}

@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_product_alerts_header
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:17+0000\n"
+"PO-Revision-Date: 2026-12-17 09:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: afkary_product_alerts_header
+#: model:ir.module.module,shortdesc:base.module_afkary_product_alerts_header
+msgid "Afkary Product Alerts: Header Bell"
+msgstr "تنبيهات منتجات أفكاري: جرس رأس الصفحة"
+
+#. module: afkary_product_alerts_header
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts_header.bell
+msgid "Alerts"
+msgstr "التنبيهات"
+
+#. module: afkary_product_alerts_header
+#: model_terms:ir.ui.view,arch_db:afkary_product_alerts_header.bell
+msgid "My Product Alerts"
+msgstr "تنبيهات منتجاتي"
+
+#. module: afkary_product_alerts_header
+#: model:ir.module.module,summary:base.module_afkary_product_alerts_header
+msgid "Shows the product alerts bell in the Afkary Expo header"
+msgstr "يعرض جرس تنبيهات المنتجات في رأس صفحة معرض أفكاري"

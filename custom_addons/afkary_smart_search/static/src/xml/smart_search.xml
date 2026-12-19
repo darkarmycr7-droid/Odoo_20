@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+<!-- All dropdowns use the .afk_ss_menu container (not .o_dropdown_menu) so that
+     website's SearchBarResults interaction does not clamp them to the input
+     width or flip them above the input. Layout per device is done in SCSS:
+     phone = full-screen list, tablet = card grid, desktop = two panes. -->
+
+<!-- Empty-focus panel: recent / popular / categories. -->
+<div t-name="afkary_smart_search.panel" class="afk_ss_menu afk_ss_panel" t-att-id="menuId">
+    <div class="afk_ss_columns">
+        <section t-if="recent.length" class="afk_ss_group">
+            <div class="afk_ss_group_head">
+                <h3 class="afk_ss_heading">Recent searches</h3>
+                <button type="button" class="btn btn-link afk_ss_clear_recent">Clear</button>
+            </div>
+            <ul class="list-unstyled mb-0 afk_ss_recent_list" aria-label="Recent searches">
+                <li t-foreach="recent" t-as="item" t-key="item.term" class="o_search_result_item">
+                    <a t-att-href="item.url" class="afk_ss_row" t-att-data-afk-term="item.term">
+                        <i class="oi afk_ss_row_icon" data-icon="history" aria-hidden="true"/>
+                        <span class="afk_ss_row_label" t-out="item.term"/>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section t-if="popular.length or trending.length" class="afk_ss_group">
+            <h3 class="afk_ss_heading">Popular searches</h3>
+            <ul class="list-unstyled mb-0 afk_ss_chips" aria-label="Popular searches">
+                <li t-foreach="popular" t-as="link" t-key="link.url" class="o_search_result_item">
+                    <a t-att-href="link.url" class="afk_ss_chip" t-out="link.label"/>
+                </li>
+                <li t-foreach="trending" t-as="item" t-key="item.term" class="o_search_result_item">
+                    <a t-att-href="item.url" class="afk_ss_chip" t-att-data-afk-term="item.term">
+                        <i class="oi" data-icon="search" aria-hidden="true"/>
+                        <span t-out="item.term"/>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section t-if="categories.length" class="afk_ss_group">
+            <h3 class="afk_ss_heading">Shop by category</h3>
+            <ul class="list-unstyled mb-0 afk_ss_chips" aria-label="Shop by category">
+                <li t-foreach="categories" t-as="categ" t-key="categ.url" class="o_search_result_item">
+                    <a t-att-href="categ.url" class="afk_ss_chip afk_ss_chip_categ" t-out="categ.name"/>
+                </li>
+            </ul>
+        </section>
+    </div>
+    <p t-if="!recent.length and !popular.length and !trending.length and !categories.length"
+       class="afk_ss_hint mb-0">Search for products, categories or item codes.</p>
+</div>
+
+<!-- Loading state (replaces website's skeleton, which uses .o_dropdown_menu). -->
+<div t-name="afkary_smart_search.loading" class="afk_ss_menu afk_ss_loading" t-att-id="menuId" aria-busy="true">
+    <span class="visually-hidden" role="status">Searching...</span>
+    <div class="afk_ss_layout">
+        <div class="afk_ss_main">
+            <div class="afk_ss_products">
+                <div t-foreach="[1, 2, 3, 4]" t-as="i" t-key="i" class="afk_ss_product afk_ss_skeleton" aria-hidden="true">
+                    <span class="afk_ss_thumb"/>
+                    <span class="afk_ss_product_text">
+                        <span class="afk_ss_bar"/>
+                        <span class="afk_ss_bar afk_ss_bar_short"/>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live results. -->
+<div t-name="afkary_smart_search.results" class="afk_ss_menu afk_ss_results" t-att-id="menuId">
+    <p t-if="fuzzySearch and hasResults" class="afk_ss_notice">
+        No results for “<t t-out="search"/>”. Showing results for
+        “<a t-att-href="fuzzyUrl" class="afk_ss_fuzzy_link" t-out="fuzzySearch"/>”.
+    </p>
+
+    <div t-if="!hasResults" class="afk_ss_empty">
+        <p class="afk_ss_empty_title">No products found for “<t t-out="search"/>”</p>
+        <p class="afk_ss_empty_tip">Check the spelling or try another word, in English or Arabic.</p>
+        <ul t-if="popular.length" class="list-unstyled mb-0 afk_ss_chips" aria-label="Popular searches">
+            <li t-foreach="popular" t-as="link" t-key="link.url" class="o_search_result_item">
+                <a t-att-href="link.url" class="afk_ss_chip" t-out="link.label"/>
+            </li>
+        </ul>
+    </div>
+
+    <div t-else="" class="afk_ss_layout">
+        <section t-foreach="sideGroups" t-as="group" t-key="group.key" class="afk_ss_side">
+            <h3 class="afk_ss_heading" t-out="group.name"/>
+            <ul class="list-unstyled mb-0 afk_ss_side_list">
+                <li t-foreach="group.items" t-as="item" t-key="item_index" class="o_search_result_item">
+                    <a t-att-href="item.url" class="afk_ss_side_link">
+                        <span class="afk_ss_side_name" t-out="item.name"/>
+                        <small t-if="item.meta" class="afk_ss_side_meta" t-out="item.meta"/>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section t-if="products.length" class="afk_ss_main">
+            <h3 class="afk_ss_heading">Products</h3>
+            <ul class="list-unstyled mb-0 afk_ss_products">
+                <li t-foreach="products" t-as="product" t-key="product_index" class="o_search_result_item">
+                    <a t-att-href="product.url" class="afk_ss_product">
+                        <img t-if="product.image" t-att-src="product.image" class="afk_ss_thumb" alt="" loading="lazy" width="80" height="80"/>
+                        <span t-else="" class="afk_ss_thumb"/>
+                        <span class="afk_ss_product_text">
+                            <span class="afk_ss_product_name" t-out="product.name"/>
+                            <span t-if="product.price" class="afk_ss_price" t-out="product.price"/>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <ul t-if="hasResults" class="list-unstyled mb-0 afk_ss_footer">
+        <li class="o_search_result_item">
+            <a t-att-href="allUrl" class="afk_ss_all">
+                <span>See all results</span>
+                <span t-if="productCount" class="afk_ss_all_count">(<t t-out="productCount"/>)</span>
+                <i class="oi afk_ss_all_arrow" data-icon="arrow_forward" aria-hidden="true"/>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- Clear (×) button placed inside the search input group. -->
+<button t-name="afkary_smart_search.clear_button" type="button"
+        class="btn afk_ss_clear d-none" aria-label="Clear search" title="Clear search">
+    <i class="oi" data-icon="close" aria-hidden="true"/>
+</button>
+
+<!-- Back button of the full-screen phone search (website's modal has none). -->
+<button t-name="afkary_smart_search.back_button" type="button"
+        class="btn afk_ss_back" aria-label="Close search" title="Close search">
+    <i class="oi" data-icon="arrow_back" aria-hidden="true"/>
+</button>
+
+</templates>

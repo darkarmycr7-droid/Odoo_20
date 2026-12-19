@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_afk_report_category_user,Report categories: read,afkary.report.category,group_reporting_user,r,
+access_afk_report_category_admin,Report categories: manage,afkary.report.category,group_reporting_admin,crud,
+access_afk_report_definition_user,Report definitions: read those authorised,afkary.report.definition,group_reporting_user,r,"[('group_ids', 'in', user.all_group_ids.ids)]"
+access_afk_report_definition_admin,Report definitions: manage,afkary.report.definition,group_reporting_admin,crud,
+access_afk_report_config_read,Saved configurations: read own and shared ones of authorised reports,afkary.report.config,group_reporting_user,r,"['|', ('user_id', '=', user.id), '&', ('shared', '=', True), '|', ('report_key', '=', 'dashboard'), ('definition_id.group_ids', 'in', user.all_group_ids.ids)]"
+access_afk_report_config_own,Saved configurations: manage own,afkary.report.config,group_reporting_user,cud,"[('user_id', '=', user.id)]"
+access_afk_report_config_admin,Saved configurations: administrators,afkary.report.config,group_reporting_admin,crud,
+access_afk_report_schedule_own,Scheduled emails: manage own,afkary.report.schedule,group_reporting_export,crud,"[('user_id', '=', user.id)]"
+access_afk_report_schedule_admin,Scheduled emails: administrators,afkary.report.schedule,group_reporting_admin,crud,

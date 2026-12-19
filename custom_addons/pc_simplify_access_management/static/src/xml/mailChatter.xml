@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <!-- Odoo 20 (Owl 3): template expressions use the explicit "this." prefix -->
+    <t t-name="mailChatterBits" t-inherit="mail.Chatter" t-inherit-mode="extension" >
+        <xpath expr="//button[contains(@class,'o-mail-Chatter-sendMessage')]" position="attributes">
+            <attribute name="t-if">!this.access.hide_send_mail</attribute>
+        </xpath>
+        <xpath expr="//button[contains(@class,'o-mail-Chatter-logNote')]" position="attributes">
+            <attribute name="t-if">!this.access.hide_log_notes</attribute>
+        </xpath>
+        <xpath expr="//button[contains(@class,'o-mail-Chatter-activity')]" position="attributes">
+            <attribute name="t-if">this.webChatterProps.has_activities and !this.access.hide_schedule_activity</attribute>
+        </xpath>
+        <!-- Odoo 20: themes such as muk_web_chatter may *replace* the buttons above
+             after this extension is applied (dropping the t-if). The toolbar
+             classes below hide them in that case too (see hide_chatter.scss). -->
+        <xpath expr="//div[hasclass('o-mail-Chatter-topbar')]" position="attributes">
+            <attribute name="t-att-class">{
+                'o_am_hide_send_mail': this.access.hide_send_mail,
+                'o_am_hide_log_notes': this.access.hide_log_notes,
+                'o_am_hide_schedule_activity': this.access.hide_schedule_activity,
+            }</attribute>
+        </xpath>
+    </t>
+</templates>

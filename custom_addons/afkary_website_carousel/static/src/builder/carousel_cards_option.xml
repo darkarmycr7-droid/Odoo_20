@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<!-- No settings of its own: being an option target is what makes the editor
+     show move / duplicate / remove for the whole card, not just its picture. -->
+<t t-name="afkary_website_carousel.CardOption"/>
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <afk_carousel_card_option template="afkary_website_carousel.CardOption" selector=".afk_carousel > *"/>
+    </xpath>
+</t>
+
+</templates>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Inside #wrapwrap because website interactions only start there. -->
+<template id="layout" inherit_id="website.layout" name="AI Product Finder" priority="91">
+    <xpath expr="//footer[@id='bottom']" position="after">
+        <t t-if="website and website._is_afk_ai_enabled()" t-call="afkary_ai_product_finder.finder"/>
+    </xpath>
+</template>
+
+<template id="finder" name="AI Product Finder Panel">
+    <div class="afk_finder afk_finder_empty o_not_editable d-print-none">
+        <section id="afk_finder_panel" class="afk_finder_panel" role="dialog"
+                 aria-labelledby="afk_finder_title" tabindex="-1">
+            <header class="afk_finder_header">
+                <span class="afk_finder_mark" aria-hidden="true"><i class="oi" data-icon="wand_stars"/></span>
+                <h2 id="afk_finder_title" class="afk_finder_title">Find Your Perfect Product</h2>
+                <button type="button" class="afk_finder_icon_btn afk_finder_clear" data-action="clear"
+                        aria-label="Clear conversation" title="Clear conversation">
+                    <i class="oi" data-icon="refresh" aria-hidden="true"/>
+                </button>
+                <button type="button" class="afk_finder_icon_btn" data-action="close" aria-label="Close" title="Close">
+                    <i class="oi" data-icon="close" aria-hidden="true"/>
+                </button>
+            </header>
+            <div class="afk_finder_body">
+                <p class="afk_finder_welcome" t-out="website._get_afk_ai_welcome()"/>
+                <div class="afk_finder_log" role="log" aria-live="polite"/>
+            </div>
+            <form class="afk_finder_form">
+                <label class="visually-hidden" for="afk_finder_input">Describe the product you're looking for</label>
+                <textarea id="afk_finder_input" class="afk_finder_input" rows="3" maxlength="300"
+                          enterkeyhint="search" placeholder="Describe the product you're looking for..."/>
+                <button type="submit" class="afk_finder_submit">
+                    <i class="oi" data-icon="search" aria-hidden="true"/>
+                    <span>Search</span>
+                </button>
+            </form>
+            <div class="afk_finder_suggestions"/>
+        </section>
+        <button type="button" class="afk_finder_fab" data-action="toggle" aria-label="AI product finder"
+                title="AI product finder" aria-haspopup="dialog" aria-expanded="false" aria-controls="afk_finder_panel">
+            <i class="oi" data-icon="wand_stars" aria-hidden="true"/>
+        </button>
+    </div>
+</template>
+
+</odoo>

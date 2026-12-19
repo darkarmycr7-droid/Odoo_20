@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="afkary_advanced_reports.DataTable">
+        <section class="afk-table-card">
+            <div class="afk-table-scroll">
+                <table class="table table-sm table-hover afk-table mb-0">
+                    <thead>
+                        <tr>
+                            <t t-foreach="this.props.columns" t-as="column" t-key="column.key">
+                                <th t-att-class="{'text-end': this.isNumeric(column), 'afk-sortable': column.sortable}"
+                                    t-att-aria-sort="column.sortable ? ({'arrow_drop_down': 'descending', 'arrow_drop_up': 'ascending'}[this.sortIcon(column)] or 'none') : undefined"
+                                    t-on-click="() => this.sort(column)">
+                                    <t t-out="column.label"/>
+                                    <i t-if="column.sortable" class="oi ms-1" t-att-data-icon="this.sortIcon(column)" aria-hidden="true"/>
+                                </th>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="this.props.rows" t-as="row" t-key="row.id">
+                            <tr t-att-class="this.rowClass(row)" t-on-click="() => this.open(row)"
+                                t-att-title="row._drill ? 'Open the underlying records' : undefined">
+                                <t t-foreach="this.props.columns" t-as="column" t-key="column.key">
+                                    <td t-att-class="{'text-end afk-num': this.isNumeric(column), 'text-nowrap': this.isNumeric(column) or column.type === 'date' or column.type === 'datetime'}"
+                                        t-att-style="column_first and row._level ? 'padding-left: ' + (0.5 + row._level * 1.25) + 'rem' : undefined"
+                                        t-out="this.cell(row, column)"/>
+                                </t>
+                            </tr>
+                        </t>
+                        <tr t-if="!this.props.rows.length">
+                            <td t-att-colspan="this.props.columns.length" class="text-center text-muted py-4">
+                                No records match the selected filters.
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot t-if="this.hasTotals and this.props.rows.length">
+                        <tr class="afk-total-row">
+                            <t t-foreach="this.props.columns" t-as="column" t-key="column.key">
+                                <td t-att-class="{'text-end afk-num': this.isNumeric(column)}">
+                                    <t t-if="column_first">Total</t>
+                                    <t t-else="" t-out="this.total(column)"/>
+                                </td>
+                            </t>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <footer class="afk-pager" t-if="this.props.count > this.props.limit">
+                <span class="text-muted" t-out="this.rangeLabel"/>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary btn-sm" t-att-disabled="!this.hasPrevious"
+                            t-on-click="() => this.previous()" aria-label="Previous page">
+                        <i class="oi" data-icon="chevron_left" aria-hidden="true"/>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" t-att-disabled="!this.hasNext"
+                            t-on-click="() => this.next()" aria-label="Next page">
+                        <i class="oi" data-icon="chevron_right" aria-hidden="true"/>
+                    </button>
+                </div>
+            </footer>
+        </section>
+    </t>
+</templates>

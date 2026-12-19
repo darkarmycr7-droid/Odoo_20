@@ -1,0 +1,8 @@
+// "Shop by Category" on desktop: six cards fill the row, exactly as designed.
+// From the seventh card on, cards keep that width and the row scrolls.
+// (Below 992px afkary_website_home already gives the cards a fixed width.)
+@media (min-width: 992px) {
+    .afk_cats_row.afk_carousel > .afk_cat {
+        min-width: calc((100% - 5 * 1rem) / 6);
+    }
+}

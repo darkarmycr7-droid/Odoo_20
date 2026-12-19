@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_modern.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//article" position="attributes">
+            <attribute name="t-att-data-pm">this.modernEnabled ? 'card' : null</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('product-name')]" position="after">
+            <div t-if="this.modernEnabled" class="pm-card-meta d-flex align-items-center justify-content-between gap-1">
+                <span class="pm-card-price" t-out="this.modernPrice"/>
+                <span t-if="this.modernHasVariants" class="pm-card-variants" title="Several variants">
+                    <i class="oi" data-icon="tune" aria-hidden="true"/>
+                </span>
+            </div>
+            <div t-if="this.modernEnabled and this.modernStock" class="pm-card-stock" t-attf-class="pm-stock-{{ this.modernStock.level }}">
+                <span class="pm-stock-dot"/>
+                <t t-if="this.modernStock.level === 'out'">Out of stock</t>
+                <t t-else=""><t t-out="this.modernStock.label"/> in stock</t>
+            </div>
+        </xpath>
+        <xpath expr="//article" position="inside">
+            <t t-if="this.modernEnabled">
+                <span t-if="this.modernIsOffer" class="pm-card-offer">Offer</span>
+                <button type="button" class="pm-card-fav"
+                    t-att-class="{'is-fav': this.props.product.is_favorite}"
+                    t-att-aria-pressed="this.props.product.is_favorite ? 'true' : 'false'"
+                    title="Favourite"
+                    t-att-disabled="!this.modernCanToggleFavorite"
+                    t-on-pointerdown.stop="() => {}"
+                    t-on-pointerup.stop="() => {}"
+                    t-on-click.stop="() => this.onModernFavorite()">
+                    <i class="oi" t-att-class="{'oi-filled': this.props.product.is_favorite}" data-icon="favorite" aria-hidden="true"/>
+                </button>
+            </t>
+        </xpath>
+    </t>
+</templates>

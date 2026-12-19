@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_afk_portrait" model="report.paperformat">
+        <field name="name">Afkary Reports (A4 portrait)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">16</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_spacing">26</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="paperformat_afk_landscape" model="report.paperformat">
+        <field name="name">Afkary Reports (A4 landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">16</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_spacing">26</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Not bound to any model menu: rendered by the export service with prepared data -->
+    <record id="action_report_pdf" model="ir.actions.report">
+        <field name="name">Afkary Report (PDF)</field>
+        <field name="model">afkary.report.definition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">afkary_advanced_reports.report_document</field>
+        <field name="paperformat_id" ref="paperformat_afk_portrait"/>
+    </record>
+    <record id="action_report_pdf_landscape" model="ir.actions.report">
+        <field name="name">Afkary Report (PDF, landscape)</field>
+        <field name="model">afkary.report.definition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">afkary_advanced_reports.report_document</field>
+        <field name="paperformat_id" ref="paperformat_afk_landscape"/>
+    </record>
+
+    <template id="report_document">
+        <t t-call="web.html_container">
+            <t t-set="h" t-value="afk['header']"/>
+            <div class="header afk-pdf-header">
+                <table class="afk-pdf-head">
+                    <tr>
+                        <td class="afk-pdf-logo">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                        </td>
+                        <td>
+                            <div class="afk-pdf-eyebrow" t-out="', '.join(h.get('companies') or [h['company_name']])"/>
+                            <div class="afk-pdf-title" t-out="h['title']"/>
+                            <div class="afk-pdf-sub" t-out="afk['period_text']"/>
+                        </td>
+                        <td class="afk-pdf-meta">
+                            <div>Currency: <b t-out="h['currency_name']"/></div>
+                            <div>Generated <t t-out="afk['generated']"/></div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="article afk-pdf">
+                <div t-if="afk['filter_lines']" class="afk-pdf-filters">
+                    <t t-foreach="afk['filter_lines']" t-as="line">
+                        <span class="afk-pdf-filter"><b t-out="line[0]"/>: <t t-out="line[1]"/></span>
+                    </t>
+                </div>
+
+                <table t-if="afk['kpi_rows']" class="afk-pdf-kpis">
+                    <tr t-foreach="afk['kpi_rows']" t-as="kpi_row">
+                        <t t-foreach="kpi_row" t-as="kpi">
+                            <td>
+                                <div class="afk-pdf-kpi-label" t-out="kpi['label']"/>
+                                <div class="afk-pdf-kpi-value" t-out="kpi['value']"/>
+                                <div t-if="kpi['previous']" class="afk-pdf-kpi-prev">
+                                    vs <t t-out="kpi['previous']"/>
+                                    <span t-if="kpi['growth']" t-att-class="kpi['up'] and 'afk-up' or 'afk-down'">
+                                        (<t t-out="kpi['growth']"/>)
+                                    </span>
+                                </div>
+                            </td>
+                        </t>
+                    </tr>
+                </table>
+
+                <div t-foreach="afk['notes']" t-as="note" class="afk-pdf-note" t-out="note"/>
+
+                <div t-foreach="afk['charts']" t-as="chart" class="afk-pdf-chart">
+                    <div class="afk-pdf-chart-title"><t t-out="chart['title']"/>
+                        <span class="afk-pdf-muted" t-if="chart['subtitle']"> · <t t-out="chart['subtitle']"/></span>
+                    </div>
+                    <div t-if="chart['legend']" class="afk-pdf-legend">
+                        <t t-foreach="chart['legend']" t-as="name">
+                            <span t-attf-class="afk-swatch afk-slot-#{name_index + 1}"/> <t t-out="name"/>
+                        </t>
+                    </div>
+                    <table class="afk-pdf-bars">
+                        <tr t-foreach="chart['lines']" t-as="line">
+                            <td class="afk-pdf-bar-label" t-out="line['label']"/>
+                            <td class="afk-pdf-bar-cell">
+                                <div t-foreach="line['bars']" t-as="bar" class="afk-pdf-bar-row">
+                                    <span t-attf-class="afk-pdf-bar afk-slot-#{bar['slot']} #{bar['negative'] and 'afk-neg' or ''}"
+                                          t-attf-style="width: #{max(bar['width'] * 0.8, 0.5)}%"/>
+                                    <span class="afk-pdf-bar-text" t-out="bar['text']"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <table t-if="afk['columns']" class="afk-pdf-table">
+                    <thead>
+                        <tr>
+                            <th t-foreach="afk['columns']" t-as="col" t-att-class="col['type'] in ('monetary','float','integer','percent') and 'text-end' or ''"
+                                t-out="col['label']"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="afk['rows']" t-as="row" t-attf-class="afk-row-#{row['style']}">
+                            <td t-foreach="row['cells']" t-as="cell"
+                                t-attf-class="#{cell['numeric'] and 'text-end text-nowrap' or ''} #{cell['negative'] and 'afk-neg-text' or ''}"
+                                t-attf-style="#{cell_first and row['level'] and ('padding-left: %spx' % (4 + 14 * row['level'])) or ''}"
+                                t-out="cell['text']"/>
+                        </tr>
+                        <tr t-if="not afk['rows']">
+                            <td t-att-colspan="len(afk['columns'])" class="afk-pdf-muted">No records match the selected filters.</td>
+                        </tr>
+                    </tbody>
+                    <tfoot t-if="afk['total_cells']">
+                        <tr>
+                            <td t-foreach="afk['total_cells']" t-as="cell" t-att-class="cell['numeric'] and 'text-end text-nowrap' or ''">
+                                <t t-if="cell_first and not cell['text']">Total</t>
+                                <t t-else="" t-out="cell['text']"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div t-if="afk['columns']" class="afk-pdf-muted afk-pdf-count">
+                    <t t-out="afk['shown']"/> of <t t-out="afk['count']"/> rows
+                </div>
+            </div>
+
+            <div class="footer afk-pdf-footer">
+                <table class="afk-pdf-foot">
+                    <tr>
+                        <td>Generated by <t t-out="h['generated_by']"/> on <t t-out="afk['generated']"/></td>
+                        <td class="text-center"><t t-out="h['title']"/></td>
+                        <td class="text-end">Page <span class="page"/> / <span class="topage"/></td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

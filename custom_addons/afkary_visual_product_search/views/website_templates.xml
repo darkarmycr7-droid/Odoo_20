@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Camera button in every product search box (header, shop page). -->
+<template id="search_box_camera" inherit_id="website.website_search_box" name="Visual Search: camera button" priority="91">
+    <xpath expr="//button[@type='submit']" position="before">
+        <t t-set="afk_vs_on" t-value="search_type in (None, 'products', 'all') and website and website._afk_vs_options()"/>
+        <button t-if="afk_vs_on" type="button" class="btn afk_vs_trigger o_not_editable"
+                aria-haspopup="dialog" aria-controls="afk_vs_dialog"
+                title="Search by photo" aria-label="Search by photo">
+            <i class="oi" data-icon="photo_camera" aria-hidden="true"/>
+        </button>
+    </xpath>
+</template>
+
+<!-- The upload window, once per page, inside #wrapwrap where website interactions start. -->
+<template id="layout" inherit_id="website.layout" name="Visual Search" priority="92">
+    <xpath expr="//footer[@id='bottom']" position="after">
+        <t t-set="afk_vs_options" t-value="website and website._afk_vs_options()"/>
+        <t t-if="afk_vs_options" t-call="afkary_visual_product_search.dialog"/>
+    </xpath>
+</template>
+
+<template id="dialog" name="Visual Search Window">
+    <div id="afk_vs_dialog" class="afk_vs_dialog o_not_editable d-print-none" role="dialog" aria-modal="true"
+         aria-labelledby="afk_vs_title" aria-describedby="afk_vs_intro" tabindex="-1" hidden="hidden"
+         t-att-data-upload="'1' if afk_vs_options['upload'] else '0'"
+         t-att-data-camera="'1' if afk_vs_options['camera'] else '0'"
+         t-att-data-max-mb="afk_vs_options['max_mb']"
+         t-att-data-results-url="url_for('/shop/visual-search')">
+        <div class="afk_vs_backdrop" data-action="close"/>
+        <section class="afk_vs_sheet">
+            <header class="afk_vs_head">
+                <span class="afk_vs_mark" aria-hidden="true"><i class="oi" data-icon="photo_camera"/></span>
+                <div>
+                    <h2 id="afk_vs_title" class="afk_vs_title">Find Products Using an Image</h2>
+                    <p id="afk_vs_intro" class="afk_vs_intro">Upload a photo of the product you're looking for, and we'll find similar products from our collection.</p>
+                </div>
+                <button type="button" class="afk_vs_close" data-action="close" aria-label="Close" title="Close">
+                    <i class="oi" data-icon="close" aria-hidden="true"/>
+                </button>
+            </header>
+
+            <form class="afk_vs_form" novalidate="novalidate">
+                <div class="afk_vs_pick">
+                    <label t-if="afk_vs_options['upload']" class="afk_vs_drop" for="afk_vs_file" data-action="drop">
+                        <input id="afk_vs_file" type="file" class="afk_vs_file visually-hidden"
+                               accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"/>
+                        <span class="afk_vs_drop_icon" aria-hidden="true"><i class="oi" data-icon="upload"/></span>
+                        <strong>Upload Image</strong>
+                        <span class="afk_vs_drop_text d-none d-md-block">Drag and drop a photo here, or click to browse</span>
+                        <span class="afk_vs_drop_text d-md-none">Choose a photo from your device</span>
+                        <small>JPG, PNG or WEBP, up to <t t-out="afk_vs_options['max_mb']"/> MB</small>
+                    </label>
+                    <button t-if="afk_vs_options['camera']" type="button" class="afk_vs_camera_btn" data-action="camera">
+                        <input type="file" class="afk_vs_capture visually-hidden" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true"/>
+                        <span class="afk_vs_drop_icon" aria-hidden="true"><i class="oi" data-icon="photo_camera"/></span>
+                        <strong>Take a Photo</strong>
+                        <span class="afk_vs_drop_text">Use your camera to photograph a product</span>
+                    </button>
+                </div>
+
+                <div class="afk_vs_live" hidden="hidden">
+                    <video class="afk_vs_video" playsinline="playsinline" muted="muted" autoplay="autoplay"/>
+                    <div class="afk_vs_live_bar">
+                        <button type="button" class="btn btn-light" data-action="stop-camera">Cancel</button>
+                        <button type="button" class="afk_vs_shutter" data-action="shoot" aria-label="Take the photo" title="Take the photo"/>
+                        <span/>
+                    </div>
+                </div>
+
+                <div class="afk_vs_preview" hidden="hidden">
+                    <div class="afk_vs_preview_frame">
+                        <img class="afk_vs_preview_img" alt="Your photo"/>
+                        <span class="afk_vs_scan" aria-hidden="true"/>
+                    </div>
+                    <button type="button" class="afk_vs_remove" data-action="remove">
+                        <i class="oi" data-icon="close" aria-hidden="true"/> <span>Remove image</span>
+                    </button>
+                </div>
+
+                <fieldset class="afk_vs_mode">
+                    <legend class="visually-hidden">What are you looking for?</legend>
+                    <label><input type="radio" name="afk_vs_mode" value="similar" checked="checked"/><span>Find similar products</span></label>
+                    <label><input type="radio" name="afk_vs_mode" value="exact"/><span>Find the exact product</span></label>
+                </fieldset>
+
+                <label class="afk_vs_words">
+                    <span>Add details (optional)</span>
+                    <input type="text" class="form-control afk_vs_message" maxlength="200" dir="auto"
+                           placeholder="e.g. in black, under 10 KWD, cheaper"/>
+                </label>
+
+                <p class="afk_vs_error" role="alert" hidden="hidden"/>
+
+                <button type="submit" class="btn btn-primary afk_vs_submit" disabled="disabled">
+                    <span class="afk_vs_submit_idle"><i class="oi" data-icon="search" aria-hidden="true"/> Search</span>
+                    <span class="afk_vs_submit_busy"><span class="spinner-border spinner-border-sm" aria-hidden="true"/> Analysing your photo…</span>
+                </button>
+                <p class="afk_vs_privacy">
+                    <t t-if="afk_vs_options['cloud']">Your photo is used only for this search: it is analysed by our AI provider and is not stored.</t>
+                    <t t-else="">Your photo is used only for this search and is not stored.</t>
+                </p>
+            </form>
+        </section>
+    </div>
+</template>
+
+<!-- Results -->
+<template id="visual_search_page" name="Visual Search Results">
+    <t t-call="website.layout">
+        <t t-set="additional_title">Products Similar to Your Image</t>
+        <div id="wrap" class="afk_vs_page o_not_editable" t-att-data-shop-url="url_for('/shop')">
+            <div class="container py-4 py-lg-5">
+                <div class="afk_vs_page_head">
+                    <div class="afk_vs_query">
+                        <div class="afk_vs_thumb"><img class="afk_vs_thumb_img" alt="Your photo" hidden="hidden"/><i class="oi" data-icon="image" aria-hidden="true"/></div>
+                        <div class="afk_vs_query_text">
+                            <h1 class="afk_vs_heading h3">Products Similar to Your Image</h1>
+                            <div class="afk_vs_observations" aria-live="polite"/>
+                            <p class="afk_vs_disclaimer">What we see in your photo is an estimate. Product details always come from our catalogue.</p>
+                        </div>
+                    </div>
+                    <div class="afk_vs_actions">
+                        <button type="button" class="btn btn-outline-primary afk_vs_trigger" aria-controls="afk_vs_dialog">
+                            <i class="oi" data-icon="photo_camera" aria-hidden="true"/> <span>New photo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <form class="afk_vs_refine" role="search">
+                    <div class="afk_vs_mode afk_vs_mode_inline" role="radiogroup" aria-label="Search mode">
+                        <label><input type="radio" name="afk_vs_page_mode" value="similar"/><span>Similar products</span></label>
+                        <label><input type="radio" name="afk_vs_page_mode" value="exact"/><span>Exact product</span></label>
+                    </div>
+                    <div class="input-group afk_vs_refine_group">
+                        <label class="visually-hidden" for="afk_vs_refine_input">Refine with words</label>
+                        <input id="afk_vs_refine_input" type="text" class="form-control afk_vs_refine_input" maxlength="200" dir="auto"
+                               placeholder="Refine: in black, under 10 KWD, cheaper, same brand…"/>
+                        <button type="submit" class="btn btn-primary">Refine</button>
+                    </div>
+                </form>
+
+                <div class="afk_vs_notice" role="status" aria-live="polite"/>
+
+                <div class="afk_vs_body">
+                    <aside class="afk_vs_filters" id="afk_vs_filters" aria-label="Filters">
+                        <div class="afk_vs_filters_head">
+                            <h2 class="h6 mb-0">Filters</h2>
+                            <button type="button" class="btn btn-link btn-sm afk_vs_clear" data-action="clear-filters">Clear all</button>
+                            <button type="button" class="afk_vs_close d-lg-none" data-action="hide-filters" aria-label="Close filters">
+                                <i class="oi" data-icon="close" aria-hidden="true"/>
+                            </button>
+                        </div>
+                        <div class="afk_vs_filters_body"/>
+                        <button type="button" class="btn btn-primary w-100 d-lg-none afk_vs_filters_done" data-action="hide-filters">Show results</button>
+                    </aside>
+                    <section class="afk_vs_main">
+                        <div class="afk_vs_toolbar">
+                            <span class="afk_vs_count"/>
+                            <button type="button" class="btn btn-light btn-sm d-lg-none afk_vs_filters_toggle" data-action="show-filters" aria-controls="afk_vs_filters">
+                                <i class="oi" data-icon="filter_alt" aria-hidden="true"/> Filters
+                            </button>
+                        </div>
+                        <div class="afk_vs_grid" aria-live="polite"/>
+                        <div class="afk_vs_loading" hidden="hidden">
+                            <div t-foreach="range(4)" t-as="i" class="afk_vs_skeleton"/>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-outline-primary afk_vs_more" data-action="more" hidden="hidden">Load More</button>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="afk_vs_start" hidden="hidden">
+                    <i class="oi" data-icon="photo_camera" aria-hidden="true"/>
+                    <h2 class="h4">Find Products Using an Image</h2>
+                    <p>Upload a photo of the product you're looking for, and we'll find similar products from our collection.</p>
+                    <button type="button" class="btn btn-primary afk_vs_trigger" aria-controls="afk_vs_dialog">Search by photo</button>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+</odoo>

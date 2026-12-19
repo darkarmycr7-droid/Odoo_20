@@ -1,0 +1,482 @@
+# Arabic for Odoo 20 storefront phrases that are empty in Odoo's own ar.po.
+# Written for the Afkary website; review wording with the Afkary team.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: payment
+#: model_terms:ir.ui.view,arch_db:payment.amount_input
+msgid "<small>Amount</small>"
+msgstr "<small>المبلغ</small>"
+
+#. module: payment
+#: model_terms:ir.ui.view,arch_db:payment.payment_status
+msgid "Your payment is being processed."
+msgstr "جارٍ معالجة الدفع."
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.address_form_fields
+msgid "City..."
+msgstr "المدينة..."
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.address_form_fields
+msgid "Company"
+msgstr "الشركة"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.address_form_fields
+msgid "Country..."
+msgstr "الدولة..."
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.address_form_fields
+msgid "Name"
+msgstr "الاسم"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.address_form_fields
+msgid "State / Province..."
+msgstr "المحافظة..."
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.message_thread
+msgid "Communication History"
+msgstr "سجل المراسلات"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.my_addresses
+msgid "<i class=\"oi me-1\" data-icon=\"add\"/>Add"
+msgstr "<i class=\"oi me-1\" data-icon=\"add\"/>إضافة"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.my_addresses
+msgid "Billing addresses"
+msgstr "عناوين الفوترة"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.my_addresses
+msgid "Delivery addresses"
+msgstr "عناوين التوصيل"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:portal.portal_my_details
+msgid "Account Details"
+msgstr "بيانات الحساب"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.portal_my_contact
+msgid "<i class=\"oi m-auto ms-auto me-3\" data-icon=\"mail\" role=\"img\" aria-label=\"Send Message\"/>"
+msgstr "<i class=\"oi m-auto ms-auto me-3\" data-icon=\"mail\" role=\"img\" aria-label=\"إرسال رسالة\"/>"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.portal_my_contact
+msgid "<span class=\"small text-muted\">Your Contact</span>"
+msgstr "<span class=\"small text-muted\">مسؤول التواصل</span>"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.portal_my_security
+msgid "Discard"
+msgstr "إلغاء"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.user_dropdown
+msgid "<i class=\"oi oi-fw small text-primary-emphasis\" data-icon=\"logout\"/> Logout"
+msgstr "<i class=\"oi oi-fw small text-primary-emphasis\" data-icon=\"logout\"/> تسجيل الخروج"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.payment_form_hide_tokens_heading
+msgid "Your payment methods"
+msgstr "طرق الدفع المحفوظة"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.portal_my_orders
+msgid "Not Available"
+msgstr "غير متوفر"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.portal_my_orders
+msgid "Shipping Status"
+msgstr "حالة الشحن"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "<span class=\"badge text-bg-info\">Billing</span>"
+msgstr "<span class=\"badge text-bg-info\">الفوترة</span>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "<span class=\"badge text-bg-info\">Delivery &amp; Billing</span>"
+msgstr "<span class=\"badge text-bg-info\">التوصيل والفوترة</span>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "<span class=\"badge text-bg-info\">Delivery</span>"
+msgstr "<span class=\"badge text-bg-info\">التوصيل</span>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "<span>Discount</span>"
+msgstr "<span>الخصم</span>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "<span>Tax:</span>"
+msgstr "<span>الضريبة:</span>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Download"
+msgstr "تنزيل"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "Quotation for"
+msgstr "عرض سعر لـ"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "Ref:"
+msgstr "المرجع:"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "Sales Order for"
+msgstr "طلب بيع لـ"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "Valid until"
+msgstr "صالح حتى"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "<i class=\"oi me-1\" data-icon=\"redo\"/>Order Again"
+msgstr "<i class=\"oi me-1\" data-icon=\"redo\"/>اطلب مرة أخرى"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "<span class=\"text-muted fw-normal\">saved</span>"
+msgstr "<span class=\"text-muted fw-normal\">وفّرت</span>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "<strong class=\"smaller text-uppercase text-muted\">Invoices</strong>"
+msgstr "<strong class=\"smaller text-uppercase text-muted\">الفواتير</strong>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "<strong class=\"smaller text-uppercase text-muted\">Your advantage</strong>"
+msgstr "<strong class=\"smaller text-uppercase text-muted\">ميزتك</strong>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Down payment:"
+msgstr "الدفعة المقدمة:"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Paid:"
+msgstr "المدفوع:"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Provide feedback"
+msgstr "شاركنا رأيك"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Reject"
+msgstr "رفض"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Reject this quotation"
+msgstr "رفض عرض السعر هذا"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Tax Included"
+msgstr "شامل الضريبة"
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.login_successful
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.contactus_thanks_ir_ui_view
+msgid "Your message has been sent. <br/>We will get back to you shortly."
+msgstr "تم إرسال رسالتك. <br/>سنتواصل معك قريباً."
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.list_hybrid
+msgid "Load More"
+msgstr "عرض المزيد"
+
+#. module: website
+#: model_terms:ir.ui.view,arch_db:website.website_search_box
+msgid "result(s)"
+msgstr "نتيجة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.accordion_more_information
+msgid "More Information"
+msgstr "معلومات إضافية"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.accordion_specs_item
+#: model_terms:ir.ui.view,arch_db:website_sale.specifications_table
+msgid "Others"
+msgstr "أخرى"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.accordion_specs_item
+#: model_terms:ir.ui.view,arch_db:website_sale.product_attributes_body
+msgid "Specifications"
+msgstr "المواصفات"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.billing_address_list
+#: model_terms:ir.ui.view,arch_db:website_sale.delivery_address_list
+msgid "<i class=\"oi me-1\" data-icon=\"add\"/>Add"
+msgstr "<i class=\"oi me-1\" data-icon=\"add\"/>إضافة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cart_summary_content
+msgid "items - Scroll for more\n                        <i class=\"oi ms-1\" data-icon=\"south\" aria-hidden=\"true\"/>"
+msgstr "منتجات - مرّر للمزيد\n                        <i class=\"oi ms-1\" data-icon=\"south\" aria-hidden=\"true\"/>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.checkout_layout
+msgid "items - Scroll for more\n                                    <i class=\"oi ms-1\" data-icon=\"south\" aria-hidden=\"true\"/>"
+msgstr "منتجات - مرّر للمزيد\n                                    <i class=\"oi ms-1\" data-icon=\"south\" aria-hidden=\"true\"/>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "<i class=\"oi me-2\" data-icon=\"article\"/>Invoice"
+msgstr "<i class=\"oi me-2\" data-icon=\"article\"/>الفاتورة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "<i class=\"oi me-2\" data-icon=\"download\"/>Download"
+msgstr "<i class=\"oi me-2\" data-icon=\"download\"/>تنزيل"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "<i class=\"oi me-2\" data-icon=\"shopping_cart_checkout\"/>Order"
+msgstr "<i class=\"oi me-2\" data-icon=\"shopping_cart_checkout\"/>الطلب"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Download"
+msgstr "تنزيل"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Download Invoice"
+msgstr "تنزيل الفاتورة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.confirmation
+msgid "Download Sale Order"
+msgstr "تنزيل الطلب"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cta_wrapper
+msgid "<i class=\"oi me-2\" data-icon=\"mail\"/>\n                    Notify me"
+msgstr "<i class=\"oi me-2\" data-icon=\"mail\"/>\n                    أعلمني عند التوفر"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cta_wrapper
+msgid "<i class=\"oi oi-filled me-2\" data-icon=\"notifications\"/>\n                    Subscribed"
+msgstr "<i class=\"oi oi-filled me-2\" data-icon=\"notifications\"/>\n                    تم الاشتراك"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cta_wrapper
+msgid "Subscribe"
+msgstr "اشترك"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.cta_wrapper
+msgid "youremail@gmail.com"
+msgstr "youremail@gmail.com"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.documents
+msgid "<span>Documents</span>"
+msgstr "<span>المستندات</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.dynamic_filter_template_product_product_products_item
+msgid "<i class=\"oi oi-fw oi-filled\" data-icon=\"mail\" role=\"presentation\"/>\n                                            <span class=\"o_label small ms-1\">Contact Us</span>"
+msgstr "<i class=\"oi oi-fw oi-filled\" data-icon=\"mail\" role=\"presentation\"/>\n                                            <span class=\"o_label small ms-1\">تواصل معنا</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.dynamic_filter_template_product_product_products_item
+msgid "<i class=\"oi oi-fw\" data-icon=\"shopping_cart\" role=\"presentation\"/><span class=\"o_label small ms-1\">Add to Cart</span>"
+msgstr "<i class=\"oi oi-fw\" data-icon=\"shopping_cart\" role=\"presentation\"/><span class=\"o_label small ms-1\">أضف إلى السلة</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.filter_products_price
+msgid "Price Range"
+msgstr "نطاق السعر"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.header_wishlist_link
+#: model_terms:ir.ui.view,arch_db:website_sale.product_cart_lines
+msgid "Wishlist"
+msgstr "المفضلة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.o_wsale_offcanvas
+msgid "Apply Filters"
+msgstr "تطبيق الفلاتر"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.order_tax_lines
+msgid "Including"
+msgstr "شامل"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_add_to_wishlist
+msgid "<i class=\"oi me-2 me-lg-0\" data-icon=\"favorite\" role=\"img\" aria-label=\"Add to wishlist\"/>"
+msgstr "<i class=\"oi me-2 me-lg-0\" data-icon=\"favorite\" role=\"img\" aria-label=\"أضف إلى المفضلة\"/>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_add_to_wishlist
+#: model_terms:ir.ui.view,arch_db:website_sale.wishlist_button
+msgid "Add to wishlist"
+msgstr "أضف إلى المفضلة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_cart_lines
+msgid "Save for Later"
+msgstr "احفظ لوقت لاحق"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_wishlist
+msgid "<i class=\"oi oi-filled text-danger me-1\" data-icon=\"circle\" aria-hidden=\"true\"/>\n                                            Out of stock"
+msgstr "<i class=\"oi oi-filled text-danger me-1\" data-icon=\"circle\" aria-hidden=\"true\"/>\n                                            نفدت الكمية"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_wishlist
+msgid "<span class=\"d-inline-flex align-items-baseline\">\n                                                    <i class=\"oi oi-fw o_not-animable\" data-icon=\"shopping_cart\" role=\"presentation\"/>\n                                                    <span class=\"o_label small ms-1\">\n                                                        Add to Cart\n                                                    </span>\n                                                </span>"
+msgstr "<span class=\"d-inline-flex align-items-baseline\">\n                                                    <i class=\"oi oi-fw o_not-animable\" data-icon=\"shopping_cart\" role=\"presentation\"/>\n                                                    <span class=\"o_label small ms-1\">\n                                                        أضف إلى السلة\n                                                    </span>\n                                                </span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_wishlist
+msgid "<span class=\"d-inline-flex align-items-baseline\">\n                                                    <i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"mail\" role=\"presentation\"/>\n                                                    <span class=\"o_label small ms-1\">\n                                                        Contact Us\n                                                    </span>\n                                                </span>"
+msgstr "<span class=\"d-inline-flex align-items-baseline\">\n                                                    <i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"mail\" role=\"presentation\"/>\n                                                    <span class=\"o_label small ms-1\">\n                                                        تواصل معنا\n                                                    </span>\n                                                </span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_wishlist
+msgid "My Wishlist"
+msgstr "مفضلتي"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_wishlist
+msgid "Remove from wishlist"
+msgstr "إزالة من المفضلة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_wishlist
+msgid "Shop Wishlist"
+msgstr "المفضلة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.product_wishlist
+msgid "Your wishlist is empty!"
+msgstr "قائمة المفضلة فارغة!"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "Search in {{0}}"
+msgstr "ابحث في {{0}}"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.products
+msgid "Try to refine your search criteria."
+msgstr "جرّب تعديل كلمات البحث."
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.quick_reorder_button
+msgid "<i class=\"oi me-2\" data-icon=\"undo\"/>Quick reorder"
+msgstr "<i class=\"oi me-2\" data-icon=\"undo\"/>إعادة الطلب السريع"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.ribbon_filter_pills
+msgid "Filter by in stock products"
+msgstr "عرض المنتجات المتوفرة فقط"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.ribbon_filter_pills
+msgid "Filter by on sale products"
+msgstr "عرض المنتجات المخفّضة فقط"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.ribbon_filter_pills
+msgid "In stock"
+msgstr "متوفر"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.ribbon_filter_pills
+msgid "On sale"
+msgstr "عروض"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.s_add_to_cart
+msgid "<i class=\"oi me-2\" data-icon=\"add_shopping_cart\"/>Add to Cart"
+msgstr "<i class=\"oi me-2\" data-icon=\"add_shopping_cart\"/>أضف إلى السلة"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.shop_product_buttons
+msgid "<i class=\"oi oi-fw o_not-animable\" data-icon=\"shopping_cart\" role=\"presentation\"/>\n                    <span class=\"o_label small ms-1\">Add to Cart</span>"
+msgstr "<i class=\"oi oi-fw o_not-animable\" data-icon=\"shopping_cart\" role=\"presentation\"/>\n                    <span class=\"o_label small ms-1\">أضف إلى السلة</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.shop_product_buttons
+msgid "<i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"mail\" role=\"presentation\"/>\n                    <span class=\"o_label small ms-1\">Contact Us</span>"
+msgstr "<i class=\"oi oi-fw oi-filled o_not-animable\" data-icon=\"mail\" role=\"presentation\"/>\n                    <span class=\"o_label small ms-1\">تواصل معنا</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.suggested_products_list
+msgid "<i class=\"oi d-md-none\" data-icon=\"shopping_cart\" role=\"presentation\"/>\n                                <span class=\"d-none d-md-inline\">Add to cart</span>"
+msgstr "<i class=\"oi d-md-none\" data-icon=\"shopping_cart\" role=\"presentation\"/>\n                                <span class=\"d-none d-md-inline\">أضف إلى السلة</span>"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.total
+msgid "Paid"
+msgstr "المدفوع"
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.wishlist_button
+msgid "Handle your wishlist from the menu icon."
+msgstr "يمكنك إدارة المفضلة من أيقونة القائمة."
+
+#. module: website_sale
+#: model_terms:ir.ui.view,arch_db:website_sale.wishlist_button
+msgid "In your wishlist"
+msgstr "في مفضلتك"
+
+#. module: website_sale_stock
+#: model_terms:ir.ui.view,arch_db:website_sale_stock.pickup_address_on_checkout
+msgid "Pickup point"
+msgstr "نقطة الاستلام"
+
+#. module: auth_signup
+#: model_terms:ir.ui.view,arch_db:auth_signup.reset_password_email
+msgid ",<br/><br/>\n        A password reset was requested for the account linked to this email.\n        You may change your password by following this link which will remain valid during"
+msgstr "،<br/><br/>\n        طُلبت إعادة تعيين كلمة المرور للحساب المرتبط بهذا البريد الإلكتروني.\n        يمكنك تغيير كلمة المرور عبر الرابط التالي، وهو صالح لمدة"
+
+#. module: auth_signup
+#: model_terms:ir.ui.view,arch_db:auth_signup.reset_password_email
+msgid "If you do not expect this, you can safely ignore this email.<br/><br/>\n        Thanks,"
+msgstr "إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة.<br/><br/>\n        مع الشكر،"

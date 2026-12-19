@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Email bodies. The mail templates (Product Alerts > Configuration > Email Templates)
+        hold the subject, sender and recipient and call these views for the body, so the
+        texts below are translated term by term (i18n/ar.po) and the design stays the same
+        in every language. Colours: brand brown #6B4A33, cream #FBF7F3, offer clay #9A4B32.
+    -->
+
+    <template id="mail_alert_frame" name="Product Alert Email: frame">
+        <t t-set="is_rtl" t-value="(lang or '').startswith('ar')"/>
+        <div t-att-dir="'rtl' if is_rtl else 'ltr'" t-attf-style="margin:0;padding:24px 8px;background-color:#FBF7F3;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#262626;text-align:{{'right' if is_rtl else 'left'}};">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border-radius:14px;overflow:hidden;border:1px solid #EFE6DC;">
+                <tr>
+                    <td style="padding:22px 28px;border-bottom:1px solid #F1EAE2;text-align:center;">
+                        <a t-att-href="base_url" style="text-decoration:none;">
+                            <img t-att-src="logo_url" t-att-alt="company.name" style="max-height:52px;max-width:240px;border:0;"/>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td t-attf-style="padding:0;background-color:{{accent}};">
+                        <div style="padding:14px 28px;color:#FFFFFF;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:600;" t-out="badge"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:28px 28px 8px 28px;">
+                        <h1 style="margin:0 0 14px 0;font-size:24px;line-height:1.3;color:#262626;font-weight:700;" t-out="headline"/>
+                        <p style="margin:0 0 6px 0;font-size:15px;line-height:1.6;">
+                            <t t-if="customer_name">Hello <t t-out="customer_name"/>,</t>
+                            <t t-else="">Hello,</t>
+                        </p>
+                        <p style="margin:0 0 18px 0;font-size:15px;line-height:1.6;color:#4A4A4A;" t-out="intro"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:0 28px;">
+                        <t t-out="0"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:8px 28px 26px 28px;">
+                        <p style="margin:18px 0 0 0;font-size:15px;line-height:1.6;" t-out="closing"/>
+                        <p style="margin:6px 0 0 0;font-size:15px;line-height:1.6;color:#6B4A33;font-weight:600;" t-out="company.name"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:18px 28px;background-color:#F7F1EA;font-size:12px;line-height:1.6;color:#7A6E64;text-align:center;">
+                        <div>You receive this email because you asked to follow this product on our website.</div>
+                        <div style="margin-top:6px;">
+                            <a t-att-href="manage_url" style="color:#6B4A33;">Manage my alerts</a>
+                            <span style="color:#C9BBAE;"> · </span>
+                            <a t-att-href="unsubscribe_url" style="color:#6B4A33;">Unsubscribe from this alert</a>
+                        </div>
+                        <div style="margin-top:8px;" t-if="company.phone or company.email">
+                            <t t-out="company.phone or ''"/><t t-if="company.phone and company.email"> · </t><t t-out="company.email or ''"/>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="mail_product_block" name="Product Alert Email: product">
+        <!-- notif: afkary.product.alert.notification -->
+        <t t-set="product" t-value="notif._product()"/>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid #EFE6DC;border-radius:12px;">
+            <tr>
+                <td width="150" style="padding:14px;vertical-align:top;">
+                    <a t-att-href="notif._tracking_url()">
+                        <img t-att-src="notif._image_url()" t-att-alt="product.display_name" width="140" style="width:140px;max-width:140px;height:auto;border-radius:10px;border:0;display:block;background-color:#FBF7F3;"/>
+                    </a>
+                </td>
+                <td style="padding:14px;vertical-align:top;">
+                    <div style="font-size:17px;font-weight:700;line-height:1.4;margin-bottom:10px;">
+                        <a t-att-href="notif._tracking_url()" style="color:#262626;text-decoration:none;" t-out="product.display_name"/>
+                    </div>
+                    <t t-if="notif.kind == 'price_drop'">
+                        <div style="font-size:14px;color:#7A6E64;">Previous price: <span style="text-decoration:line-through;" t-out="notif._amount('old_price')"/></div>
+                        <div style="font-size:20px;color:#9A4B32;font-weight:700;margin-top:4px;">New price: <t t-out="notif._amount('new_price')"/></div>
+                        <div t-if="notif._savings()" style="display:inline-block;margin-top:8px;padding:3px 10px;border-radius:20px;background-color:#F6E7E1;color:#9A4B32;font-size:13px;font-weight:600;" t-out="notif._savings()"/>
+                    </t>
+                    <t t-elif="notif.kind == 'target_reached'">
+                        <div style="font-size:14px;color:#7A6E64;">Your target price: <strong t-out="notif._amount('target_price')"/></div>
+                        <div style="font-size:20px;color:#9A4B32;font-weight:700;margin-top:4px;">Current price: <t t-out="notif._amount('new_price')"/></div>
+                    </t>
+                    <t t-else="">
+                        <div style="font-size:14px;color:#3D7A4F;font-weight:600;">● In stock now</div>
+                        <div t-if="notif.new_price" style="font-size:20px;color:#262626;font-weight:700;margin-top:4px;">Current price: <t t-out="notif._amount('new_price')"/></div>
+                    </t>
+                </td>
+            </tr>
+        </table>
+        <div style="text-align:center;padding:24px 0 6px 0;">
+            <a t-att-href="notif._tracking_url()" style="display:inline-block;padding:14px 38px;background-color:#6B4A33;color:#FFFFFF;text-decoration:none;border-radius:30px;font-size:15px;font-weight:700;letter-spacing:1px;">SHOP NOW</a>
+        </div>
+    </template>
+
+    <!-- One alert (price drop / target price / back in stock) -->
+    <template id="mail_alert_body" name="Product Alert Email: alert">
+        <t t-set="notif" t-value="object"/>
+        <t t-set="alert" t-value="object.alert_id"/>
+        <t t-set="company" t-value="object._company()"/>
+        <t t-set="lang" t-value="object.lang"/>
+        <t t-if="object.kind == 'price_drop'">
+            <t t-set="badge">Price drop alert</t>
+            <t t-set="headline">Your favourite product is now cheaper!</t>
+            <t t-set="intro">Good news! The price of a product you are following has decreased.</t>
+            <t t-set="closing">Thank you for shopping with</t>
+            <t t-set="accent" t-value="'#9A4B32'"/>
+        </t>
+        <t t-elif="object.kind == 'target_reached'">
+            <t t-set="badge">Target price reached</t>
+            <t t-set="headline">Your target price has been reached!</t>
+            <t t-set="intro">Great news! Your selected product has reached your preferred price.</t>
+            <t t-set="closing">Thank you for shopping with</t>
+            <t t-set="accent" t-value="'#9A4B32'"/>
+        </t>
+        <t t-else="">
+            <t t-set="badge">Back in stock</t>
+            <t t-set="headline">Good news! Your favourite product is back!</t>
+            <t t-set="intro">The product you were waiting for is now available again! Hurry and visit our website to purchase it.</t>
+            <t t-set="closing">Thank you for choosing</t>
+            <t t-set="accent" t-value="'#5B6150'"/>
+        </t>
+        <t t-call="afkary_product_alerts.mail_alert_frame"
+           base_url="object._base_url()"
+           logo_url="object._logo_url()"
+           customer_name="object._customer_name()"
+           manage_url="alert._manage_url()"
+           unsubscribe_url="alert._unsubscribe_url()">
+            <t t-call="afkary_product_alerts.mail_product_block"/>
+        </t>
+    </template>
+
+    <!-- Weekly digest: object = the digest notification, items in digest_item_ids -->
+    <template id="mail_digest_body" name="Product Alert Email: weekly digest">
+        <t t-set="company" t-value="object._company()"/>
+        <t t-set="lang" t-value="object.lang"/>
+        <t t-set="badge">Your weekly deals</t>
+        <t t-set="headline">Price drops on the products you follow</t>
+        <t t-set="intro">Here are this week's price reductions, all in one email.</t>
+        <t t-set="closing">Thank you for shopping with</t>
+        <t t-set="accent" t-value="'#9A4B32'"/>
+        <t t-call="afkary_product_alerts.mail_alert_frame"
+           base_url="object._base_url()"
+           logo_url="object._logo_url()"
+           customer_name="object._customer_name()"
+           manage_url="object.alert_id._manage_url()"
+           unsubscribe_url="object.alert_id._unsubscribe_url()">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                <t t-foreach="object.digest_item_ids.sorted(lambda n: n.old_price and (n.old_price - n.new_price) / n.old_price, reverse=True)" t-as="item">
+                    <tr>
+                        <td width="84" style="padding:10px 0;border-bottom:1px solid #F1EAE2;vertical-align:middle;">
+                            <a t-att-href="item._tracking_url()"><img t-att-src="item._image_url()" width="72" style="width:72px;border-radius:8px;border:0;display:block;background-color:#FBF7F3;" t-att-alt="item._product().display_name"/></a>
+                        </td>
+                        <td style="padding:10px 12px;border-bottom:1px solid #F1EAE2;vertical-align:middle;">
+                            <a t-att-href="item._tracking_url()" style="color:#262626;text-decoration:none;font-weight:700;font-size:15px;" t-out="item._product().display_name"/>
+                            <div style="font-size:13px;color:#7A6E64;margin-top:2px;">
+                                <span style="text-decoration:line-through;" t-out="item._amount('old_price')"/>
+                                <span style="color:#9A4B32;font-weight:700;font-size:15px;padding:0 6px;" t-out="item._amount('new_price')"/>
+                            </div>
+                        </td>
+                        <td width="90" style="padding:10px 0;border-bottom:1px solid #F1EAE2;vertical-align:middle;text-align:center;">
+                            <a t-att-href="item._tracking_url()" style="display:inline-block;padding:8px 14px;background-color:#6B4A33;color:#FFFFFF;text-decoration:none;border-radius:20px;font-size:12px;font-weight:700;">SHOP NOW</a>
+                        </td>
+                    </tr>
+                </t>
+            </table>
+        </t>
+    </template>
+
+    <!-- Guest double opt-in: object = afkary.product.alert -->
+    <template id="mail_confirm_body" name="Product Alert Email: confirm subscription">
+        <t t-set="company" t-value="object.website_id.company_id"/>
+        <t t-set="lang" t-value="object.lang"/>
+        <t t-set="badge">One last step</t>
+        <t t-set="headline">Please confirm your product alert</t>
+        <t t-set="intro">Click the button below to start receiving alerts for this product. If you did not ask for it, simply ignore this email.</t>
+        <t t-set="closing">Thank you for choosing</t>
+        <t t-set="accent" t-value="'#6B4A33'"/>
+        <t t-set="product" t-value="(object.product_id or object.product_tmpl_id).sudo().with_context(display_default_code=False)"/>
+        <t t-call="afkary_product_alerts.mail_alert_frame"
+           base_url="object._get_base_url()"
+           logo_url="'%s/web/image/website/%s/logo/300x80' % (object._get_base_url(), object.website_id.id)"
+           customer_name="object.partner_id.name"
+           manage_url="object._manage_url()"
+           unsubscribe_url="object._unsubscribe_url()">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid #EFE6DC;border-radius:12px;">
+                <tr>
+                    <td style="padding:14px;">
+                        <div style="font-size:17px;font-weight:700;" t-out="product.display_name"/>
+                        <div style="font-size:14px;color:#7A6E64;margin-top:4px;">
+                            <t t-if="object.alert_type == 'price_drop' and object.target_price">Alert when the price reaches <strong t-out="object._format_amount(object.target_price, object.currency_id, object.lang)"/></t>
+                            <t t-elif="object.alert_type == 'price_drop'">Alert when the price drops</t>
+                            <t t-else="">Alert when it is back in stock</t>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div style="text-align:center;padding:24px 0 6px 0;">
+                <a t-att-href="object._confirm_url()" style="display:inline-block;padding:14px 38px;background-color:#6B4A33;color:#FFFFFF;text-decoration:none;border-radius:30px;font-size:15px;font-weight:700;">CONFIRM MY ALERT</a>
+            </div>
+        </t>
+    </template>
+</odoo>

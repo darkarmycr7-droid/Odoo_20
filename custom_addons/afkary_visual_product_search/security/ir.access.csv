@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_afk_vs_search_designer,Visual searches: read and clean,afkary.visual.search,website.group_website_designer,rd,
+access_afk_vs_event_designer,Visual search products: read and clean,afkary.visual.event,website.group_website_designer,rd,
+access_afk_vs_overview_designer,Visual search overview,afkary.visual.overview,website.group_website_designer,crud,
+access_afk_vs_index_designer,Visual search image index: read,afkary.visual.index,website.group_website_designer,r,
+access_afk_vs_index_system,Visual search image index: retry,afkary.visual.index,base.group_system,ru,
+access_afk_vs_label_system,Visual search labels: read,afkary.visual.label,base.group_system,r,

@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- ============================================================
+     Product page
+     ============================================================ -->
+<template id="product_page_follow" inherit_id="website_sale.cta_wrapper" name="Product Alerts: follow" priority="60">
+    <!-- Out of stock: our button replaces Odoo's own "Notify me" (hidden by CSS) -->
+    <xpath expr="//div[@id='out_of_stock_buttons_wrapper']" position="inside">
+        <t t-set="afk_pa_cfg" t-value="website._afk_pa_config()"/>
+        <button t-if="afk_pa_cfg['back_in_stock_enabled']" type="button"
+                class="btn btn-primary flex-grow-1 align-items-center afk_pa_notify_available"
+                data-afk-pa-open="back_in_stock" t-att-data-product-id="product_variant.id"
+                t-att-data-afk-template-id="product.id">
+            <i class="oi me-2" data-icon="notifications" aria-hidden="true"/>Notify Me When Available
+        </button>
+    </xpath>
+    <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="after">
+        <t t-set="afk_pa_cfg" t-value="website._afk_pa_config()"/>
+        <div t-if="afk_pa_cfg['price_drop_enabled'] or afk_pa_cfg['show_price_history']"
+             class="afk_pa_follow o_not_editable d-print-none" t-att-data-afk-template-id="product.id">
+            <div class="afk_pa_follow_row">
+                <span class="afk_pa_follow_icon" aria-hidden="true"><i class="oi" data-icon="notifications"/></span>
+                <div class="afk_pa_follow_links">
+                    <button t-if="afk_pa_cfg['price_drop_enabled']" type="button" class="afk_pa_link"
+                            data-afk-pa-open="price_drop" t-att-data-product-id="product_variant.id"
+                            t-att-data-afk-template-id="product.id">Notify Me About Price Drops</button>
+                    <button t-if="afk_pa_cfg['show_price_history']" type="button" class="afk_pa_link afk_pa_history_toggle"
+                            t-att-data-product-id="product_variant.id" aria-expanded="false">
+                        <i class="oi" data-icon="show_chart" aria-hidden="true"/> Price history
+                    </button>
+                </div>
+            </div>
+            <div t-if="afk_pa_cfg['show_price_history']" class="afk_pa_history d-none" aria-live="polite">
+                <div class="afk_pa_history_head">
+                    <span class="afk_pa_history_title">Price over the last <span class="afk_pa_history_days"/> days</span>
+                    <span class="afk_pa_history_badge d-none">Lowest price</span>
+                </div>
+                <div class="afk_pa_history_chart"/>
+                <div class="afk_pa_history_stats">
+                    <span>Lowest <strong class="afk_pa_history_low"/></span>
+                    <span>Highest <strong class="afk_pa_history_high"/></span>
+                    <span>Now <strong class="afk_pa_history_now"/></span>
+                </div>
+                <div class="afk_pa_history_empty d-none">No price change recorded yet.</div>
+            </div>
+        </div>
+    </xpath>
+</template>
+
+<!-- ============================================================
+     Product cards (shop, categories, search results, homepage snippets)
+     ============================================================ -->
+<template id="product_card_bell" inherit_id="website_sale.product_image_and_ribbon" name="Product Alerts: card bell" priority="60">
+    <xpath expr="//div[hasclass('oe_product_image')]" position="inside">
+        <t t-set="afk_pa_cfg" t-value="website._afk_pa_config()"/>
+        <t t-if="afk_pa_cfg['show_card_bell'] and (afk_pa_cfg['price_drop_enabled'] or afk_pa_cfg['back_in_stock_enabled']) and product and product._name == 'product.template'">
+            <t t-set="afk_pa_single" t-value="len(product.product_variant_ids) == 1"/>
+            <button type="button" class="afk_pa_card_bell o_not_editable d-print-none"
+                    data-afk-pa-open="card" t-att-data-afk-template-id="product.id"
+                    t-att-data-afk-variant-id="product.product_variant_id.id if afk_pa_single else None"
+                    title="Get price and stock alerts" aria-label="Get price and stock alerts">
+                <i class="oi" data-icon="notifications" aria-hidden="true"/>
+            </button>
+        </t>
+    </xpath>
+</template>
+
+<!-- ============================================================
+     Header bell with unread count (customers with an account)
+     ============================================================ -->
+<template id="header_alerts_link" inherit_id="website_sale.header_cart_link" name="Product Alerts: header bell" priority="60">
+    <xpath expr="//li[contains(@t-attf-class, 'o_wsale_my_cart')]" position="after">
+        <t t-if="not website.is_public_user() and website._afk_pa_config()['website_enabled']">
+            <t t-set="afk_pa_unread" t-value="website._afk_pa_unread_count()"/>
+            <li t-attf-class="o_afk_pa_header_bell #{_item_class}">
+                <a href="/my/product-alerts" t-attf-class="#{_link_class}" title="My Product Alerts" aria-label="My Product Alerts">
+                    <div t-attf-class="#{_icon_wrap_class}">
+                        <i t-if="_icon" class="oi oi-stack" data-icon="notifications"/>
+                        <sup t-attf-class="afk_pa_unread badge bg-primary #{_badge_class} #{'d-none' if not afk_pa_unread else ''}" t-out="afk_pa_unread"/>
+                    </div>
+                    <span t-if="_text" t-attf-class="#{_text_class}">Alerts</span>
+                </a>
+            </li>
+        </t>
+    </xpath>
+</template>
+
+<!-- ============================================================
+     Popup (one per page, filled by alert_popup.js)
+     ============================================================ -->
+<template id="layout" inherit_id="website.layout" name="Product Alerts: popup" priority="91">
+    <xpath expr="//footer[@id='bottom']" position="after">
+        <t t-if="website">
+            <t t-set="afk_pa_cfg" t-value="website._afk_pa_config()"/>
+            <t t-if="afk_pa_cfg['price_drop_enabled'] or afk_pa_cfg['back_in_stock_enabled']" t-call="afkary_product_alerts.alert_modal"/>
+        </t>
+    </xpath>
+</template>
+
+<template id="alert_modal" name="Product Alerts: popup content">
+    <div class="modal fade afk_pa_modal o_not_editable d-print-none" id="afk_pa_modal" tabindex="-1"
+         aria-labelledby="afk_pa_modal_title" aria-hidden="true"
+         t-att-data-logged-in="'1' if not website.is_public_user() else '0'">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <form class="modal-content afk_pa_form" novalidate="novalidate">
+                <div class="modal-header">
+                    <div class="afk_pa_head">
+                        <span class="afk_pa_head_icon" aria-hidden="true"><i class="oi" data-icon="notifications"/></span>
+                        <div>
+                            <h4 class="modal-title" id="afk_pa_modal_title">Stay Updated on This Product</h4>
+                            <p class="afk_pa_sub">Get notified when the price drops or this product becomes available again.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
+                </div>
+                <div class="modal-body">
+                    <div class="afk_pa_loading text-center py-4"><span class="spinner-border spinner-border-sm" role="status"/></div>
+                    <div class="afk_pa_body d-none">
+                        <div class="afk_pa_product">
+                            <img class="afk_pa_product_img" alt="" loading="lazy"/>
+                            <div class="afk_pa_product_info">
+                                <div class="afk_pa_product_name"/>
+                                <div class="afk_pa_product_variant small text-muted"/>
+                                <div class="afk_pa_product_any small text-muted d-none">Any variant of this product</div>
+                                <div class="afk_pa_product_meta">
+                                    <span class="afk_pa_product_price"/>
+                                    <span class="afk_pa_stock afk_pa_stock_in d-none">In stock</span>
+                                    <span class="afk_pa_stock afk_pa_stock_out d-none">Out of Stock</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- A. price drops -->
+                        <label class="afk_pa_option" data-option="price_drop">
+                            <input type="checkbox" class="form-check-input afk_pa_opt_price" name="price_drop"/>
+                            <span class="afk_pa_option_text">
+                                <span class="afk_pa_option_title">Notify Me About Price Drops</span>
+                                <span class="afk_pa_option_hint">Any price decrease, or only when it reaches your price.</span>
+                                <span class="afk_pa_following d-none">You're following the price</span>
+                            </span>
+                        </label>
+                        <div class="afk_pa_price_box d-none">
+                            <label class="form-label small mb-1" for="afk_pa_target">My target price <span class="text-muted">(optional)</span></label>
+                            <div class="input-group afk_pa_target_group">
+                                <span class="input-group-text afk_pa_currency_before"/>
+                                <input type="number" step="any" min="0" inputmode="decimal" class="form-control" id="afk_pa_target" name="target_price" placeholder="e.g. 3.500"/>
+                                <span class="input-group-text afk_pa_currency_after"/>
+                            </div>
+                            <div class="afk_pa_target_msg small"/>
+                            <div class="afk_pa_target_error small text-danger d-none">Your target price must be lower than the current price.</div>
+                            <label class="form-check afk_pa_digest_row mt-2 d-none">
+                                <input type="checkbox" class="form-check-input" name="digest"/>
+                                <span class="form-check-label small">Send me one weekly email with all my price drops instead</span>
+                            </label>
+                        </div>
+
+                        <!-- B. back in stock -->
+                        <label class="afk_pa_option" data-option="back_in_stock">
+                            <input type="checkbox" class="form-check-input afk_pa_opt_stock" name="back_in_stock"/>
+                            <span class="afk_pa_option_text">
+                                <span class="afk_pa_option_title">Notify Me When Available</span>
+                                <span class="afk_pa_option_hint afk_pa_hint_out">We'll tell you as soon as it is back in stock.</span>
+                                <span class="afk_pa_option_hint afk_pa_hint_in d-none">Available right now: no need to wait.</span>
+                                <span class="afk_pa_following d-none">You're on the waiting list</span>
+                            </span>
+                        </label>
+
+                        <!-- contact -->
+                        <div class="afk_pa_contact">
+                            <div class="afk_pa_contact_user d-none small text-muted">
+                                <i class="oi" data-icon="mail" aria-hidden="true"/> Alerts will be sent to <strong class="afk_pa_email_masked"/>
+                            </div>
+                            <div class="afk_pa_contact_guest d-none">
+                                <label class="form-label small mb-1" for="afk_pa_email">Your email</label>
+                                <input type="email" class="form-control" id="afk_pa_email" name="email" autocomplete="email" placeholder="you@example.com"/>
+                                <div class="form-text">No account needed. We'll send you a link to confirm.</div>
+                            </div>
+                            <div class="afk_pa_whatsapp d-none">
+                                <label class="form-label small mb-1 mt-2" for="afk_pa_whatsapp">WhatsApp number <span class="text-muted">(optional)</span></label>
+                                <input type="tel" class="form-control" id="afk_pa_whatsapp" name="whatsapp_number" autocomplete="tel" placeholder="+965 5000 0000" dir="ltr"/>
+                                <label class="form-check mt-1">
+                                    <input type="checkbox" class="form-check-input" name="whatsapp_consent"/>
+                                    <span class="form-check-label small">I agree to receive these product alerts on WhatsApp.</span>
+                                </label>
+                            </div>
+                            <!-- honeypot -->
+                            <input type="text" name="website_hp" class="afk_pa_hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+                        </div>
+                        <div class="afk_pa_error alert alert-danger small d-none" role="alert"/>
+                    </div>
+
+                    <div class="afk_pa_done d-none text-center" role="status">
+                        <span class="afk_pa_done_icon" aria-hidden="true"><i class="oi" data-icon="check"/></span>
+                        <h5 class="afk_pa_done_title">You're all set!</h5>
+                        <h5 class="afk_pa_confirm_title d-none">Check your inbox</h5>
+                        <p class="afk_pa_confirm_text d-none small">We sent you an email: click the link in it to start your alerts.</p>
+                        <ul class="afk_pa_done_messages list-unstyled small"/>
+                        <a href="/my/product-alerts" class="afk_pa_manage btn btn-link btn-sm d-none">See My Product Alerts</a>
+                    </div>
+
+                    <!-- texts used by the script (translated with the page) -->
+                    <div class="d-none">
+                        <span class="afk_pa_t_target">Your target price is <b class="afk_pa_v"/>. We'll notify you when this product reaches your preferred price.</span>
+                        <span class="afk_pa_t_any">We'll notify you of any price decrease.</span>
+                        <span class="afk_pa_t_choose">Choose at least one alert.</span>
+                        <span class="afk_pa_t_email">Please enter a valid email address.</span>
+                        <span class="afk_pa_t_network">Something went wrong. Please try again.</span>
+                        <span class="afk_pa_t_save">Save Changes</span>
+                        <span class="afk_pa_t_from">From</span>
+                    </div>
+                </div>
+                <div class="modal-footer afk_pa_footer d-none">
+                    <button type="button" class="btn btn-link afk_pa_stop d-none">Stop these alerts</button>
+                    <button type="submit" class="btn btn-primary afk_pa_submit">
+                        <i class="oi me-1" data-icon="notifications" aria-hidden="true"/><span class="afk_pa_submit_label">Notify Me</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</template>
+
+<!-- ============================================================
+     Pages opened from emails
+     ============================================================ -->
+<template id="page_message" name="Product Alerts: message page">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure_not_nearest">
+            <div class="container py-5 afk_pa_page">
+                <div class="afk_pa_page_card">
+                    <span class="afk_pa_done_icon" aria-hidden="true"><i class="oi" data-icon="check"/></span>
+                    <h1 class="h3" t-out="title"/>
+                    <p class="lead" t-out="message"/>
+                    <t t-if="alert">
+                        <t t-set="afk_product" t-value="(alert.product_id or alert.product_tmpl_id).sudo()"/>
+                        <a t-att-href="afk_product.website_url" class="btn btn-primary">View the product</a>
+                    </t>
+                    <a t-if="manage_url" t-att-href="manage_url" class="btn btn-link">Manage my alerts</a>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+<template id="page_unsubscribe" name="Product Alerts: unsubscribe page">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure_not_nearest">
+            <div class="container py-5 afk_pa_page">
+                <div class="afk_pa_page_card">
+                    <h1 class="h3">Stop this alert?</h1>
+                    <p class="lead">You will no longer receive alerts for <strong t-out="product_name"/>.</p>
+                    <form t-attf-action="/product-alerts/unsubscribe/#{token}" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-primary">Unsubscribe</button>
+                        <a t-att-href="alert._manage_url()" class="btn btn-link">Manage my alerts</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+<template id="page_guest_manage" name="Product Alerts: guest alerts page">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure_not_nearest">
+            <div class="container py-5 afk_pa_page">
+                <h1 class="h3 mb-1">My Product Alerts</h1>
+                <p class="text-muted">Alerts sent to <strong t-out="email"/></p>
+                <div t-if="notice" class="alert alert-info" t-out="notice"/>
+                <t t-if="alerts" t-call="afkary_product_alerts.alert_cards">
+                    <t t-set="action_url_prefix" t-value="'/product-alerts/manage/%s' % token"/>
+                    <t t-set="guest_mode" t-value="True"/>
+                </t>
+                <p t-else="" class="text-muted">You don't follow any product right now.</p>
+                <form t-if="alerts" t-attf-action="/product-alerts/manage/#{token}" method="post" class="mt-4">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="action" value="unsubscribe_all"/>
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">Stop all my alerts</button>
+                </form>
+            </div>
+        </div>
+    </t>
+</template>
+</odoo>

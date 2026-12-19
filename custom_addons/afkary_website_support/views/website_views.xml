@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- The texts edited on the website record, where Odoo shows its translate button. -->
+<record id="website_view_form_support_texts" model="ir.ui.view">
+    <field name="name">website.view.form.support.texts</field>
+    <field name="model">website</field>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+        <form string="Support Popup Texts">
+            <p class="text-muted">
+                Leave a text empty to use the standard one. Use the language button at the end
+                of a field to write it in each language.
+            </p>
+            <group>
+                <field name="afk_support_heading" string="Heading" placeholder="How Can We Help You?"/>
+                <field name="afk_support_description" string="Description"
+                       placeholder="Our support team is here to assist you. Choose your preferred way to contact us."/>
+                <field name="afk_support_message" string="WhatsApp message"
+                       placeholder="Hello Afkary Expo Support Team, I need assistance. Can you please help me?"/>
+            </group>
+        </form>
+    </field>
+</record>
+
+</odoo>

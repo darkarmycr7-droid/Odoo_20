@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Starter popular-search links: edit or add more in
+         Website > Configuration > Search > Popular Searches. -->
+    <record id="popular_new_arrivals" model="afkary.search.popular">
+        <field name="sequence">10</field>
+        <field name="name">New arrivals</field>
+        <field name="url">/shop?order=publish_date+desc</field>
+    </record>
+    <record id="popular_best_sellers" model="afkary.search.popular">
+        <field name="sequence">15</field>
+        <field name="name">Best sellers</field>
+        <field name="url">/shop?order=afk_units_sold+desc</field>
+    </record>
+    <record id="popular_offers" model="afkary.search.popular">
+        <field name="sequence">20</field>
+        <field name="name">Offers</field>
+        <field name="url">/shop?on_sale=1</field>
+    </record>
+
+    <!-- Starter synonym groups (English and Arabic, Kuwait wording). -->
+    <record id="synonym_bottle" model="afkary.search.synonym">
+        <field name="terms">bottle, قارورة, زجاجة, غرشة</field>
+    </record>
+    <record id="synonym_toys" model="afkary.search.synonym">
+        <field name="terms">toy, toys, لعبة, ألعاب</field>
+    </record>
+    <record id="synonym_organizer" model="afkary.search.synonym">
+        <field name="terms">organizer, organiser, منظم</field>
+    </record>
+    <record id="synonym_storage" model="afkary.search.synonym">
+        <field name="terms">storage, تخزين</field>
+    </record>
+    <record id="synonym_box" model="afkary.search.synonym">
+        <field name="terms">box, صندوق, علبة</field>
+    </record>
+    <record id="synonym_kitchen" model="afkary.search.synonym">
+        <field name="terms">kitchen, مطبخ</field>
+    </record>
+    <record id="synonym_cup" model="afkary.search.synonym">
+        <field name="terms">mug, cup, كوب, فنجان</field>
+    </record>
+    <record id="synonym_cushion" model="afkary.search.synonym">
+        <field name="terms">cushion, pillow, وسادة, مخدة, كوشن</field>
+    </record>
+    <record id="synonym_vase" model="afkary.search.synonym">
+        <field name="terms">vase, مزهرية, فازة</field>
+    </record>
+    <record id="synonym_candle" model="afkary.search.synonym">
+        <field name="terms">candle, شمعة, شموع</field>
+    </record>
+    <record id="synonym_basket" model="afkary.search.synonym">
+        <field name="terms">basket, سلة</field>
+    </record>
+</odoo>

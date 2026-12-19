@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Inside #wrapwrap because website interactions only start there. -->
+<template id="layout" inherit_id="website.layout" name="Support Popup" priority="90">
+    <xpath expr="//footer[@id='bottom']" position="after">
+        <t t-set="afk_support" t-value="website and website._get_afk_support_data()"/>
+        <t t-if="afk_support" t-call="afkary_website_support.support_popup"/>
+    </xpath>
+</template>
+
+<template id="support_popup" name="Support Popup Content">
+    <t t-set="hours" t-value="afk_support['hours']"/>
+    <div t-attf-class="afk_support afk_support_#{afk_support['position']} afk_support_on_#{afk_support['visibility']} #{'' if afk_support['whatsapp_url'] else 'afk_support_call_only'} o_not_editable d-print-none">
+        <div class="afk_support_backdrop"/>
+        <div id="afk_support_panel" class="afk_support_panel" role="dialog"
+             aria-labelledby="afk_support_title" aria-describedby="afk_support_text" tabindex="-1">
+            <button type="button" class="afk_support_close" aria-label="Close">
+                <i class="oi" data-icon="close" aria-hidden="true"/>
+            </button>
+            <h2 id="afk_support_title" class="afk_support_title" t-out="afk_support['heading']"/>
+            <p id="afk_support_text" class="afk_support_text" t-out="afk_support['description']"/>
+            <div t-if="hours" class="afk_support_hours"
+                 t-att-data-from="hours['from']" t-att-data-to="hours['to']"
+                 t-att-data-days="hours['days']" t-att-data-tz="hours['tz']">
+                <span class="afk_support_status afk_support_status_open d-none">We're available now</span>
+                <span class="afk_support_status afk_support_status_closed d-none">We're closed right now</span>
+                <span class="afk_support_hours_label" t-out="hours['label']"/>
+            </div>
+            <div class="afk_support_options">
+                <div t-if="afk_support['whatsapp_url']" class="afk_support_card afk_support_whatsapp">
+                    <span class="afk_support_icon"><i class="oi" data-icon="oi_whatsapp" aria-hidden="true"/></span>
+                    <div class="afk_support_info">
+                        <h3 class="afk_support_name">Chat with Us</h3>
+                        <p>Get instant assistance from our support team through WhatsApp.</p>
+                    </div>
+                    <a class="afk_support_btn" t-att-href="afk_support['whatsapp_url']" target="_blank" rel="noopener">
+                        <i class="oi" data-icon="oi_whatsapp" aria-hidden="true"/>
+                        <span>Start WhatsApp Chat</span>
+                    </a>
+                </div>
+                <div t-if="afk_support['phone']" class="afk_support_card afk_support_call">
+                    <span class="afk_support_icon"><i class="oi oi-filled" data-icon="phone" aria-hidden="true"/></span>
+                    <div class="afk_support_info">
+                        <h3 class="afk_support_name">Call Our Support Team</h3>
+                        <p>Speak directly with our customer support team.</p>
+                    </div>
+                    <a class="afk_support_btn" t-att-href="afk_support['phone_url']">
+                        <i class="oi oi-filled" data-icon="phone" aria-hidden="true"/>
+                        <span>Call Now</span>
+                        <bdi class="afk_support_number" dir="ltr" t-out="afk_support['phone']"/>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="afk_support_fab" aria-label="Contact support"
+                aria-haspopup="dialog" aria-expanded="false" aria-controls="afk_support_panel">
+            <i t-if="afk_support['whatsapp_url']" class="oi" data-icon="oi_whatsapp" aria-hidden="true"/>
+            <i t-else="" class="oi oi-filled" data-icon="phone" aria-hidden="true"/>
+        </button>
+    </div>
+</template>
+
+</odoo>

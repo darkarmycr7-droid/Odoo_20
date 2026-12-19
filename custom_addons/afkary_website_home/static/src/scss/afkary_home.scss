@@ -1,0 +1,786 @@
+// Afkary storefront (homepage mockups, desktop + mobile).
+// Written left-to-right: Odoo builds the Arabic (RTL) bundle with rtlcss,
+// which mirrors left/right, paddings and gradients automatically.
+
+$afk-brown-dark: #4e3424;
+$afk-brown: #6b4a33;
+$afk-brown-hover: #5a3c28;
+$afk-cream: #fbf7f3;
+$afk-sand: #f4ece5;
+$afk-line: #e6dad0;
+$afk-text: #2b211b;
+$afk-muted: #6e625a;
+$afk-serif: 'Playfair Display', Georgia, serif;
+$afk-radius: 0.75rem;
+
+@mixin afk-mobile {
+    @media (max-width: 991.98px) { @content; }
+}
+@mixin afk-lg-up {
+    @media (min-width: 992px) { @content; }
+}
+
+.afk_icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 auto;
+    &.afk_icon_sm { width: 1rem; height: 1rem; }
+}
+
+// ---------------------------------------------------------------- header
+header#top {
+    .afk_topbar {
+        background: $afk-brown-dark !important;
+        color: #f6efe8 !important;
+        font-size: 0.875rem;
+        a, .btn, .nav-link, small { color: #f6efe8 !important; }
+        .afk_icon { width: 1.15rem; height: 1.15rem; }
+    }
+    .afk_topbar_row { min-height: 2.5rem; }
+    .afk_topbar_loc { font-weight: 500; }
+    .afk_topbar_text small { font-size: 0.875rem; }
+    .afk_tb_item { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .afk_tb_sep { opacity: 0.6; margin: 0 1.25rem; }
+    .o_header_language_selector {
+        .list-inline-item { margin: 0 0.35rem; }
+        a { text-decoration: none; }
+        .active, [aria-current] { font-weight: 600; }
+    }
+
+    .afk_header_middle {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        // The logo is fine calligraphy: it needs height to be read.
+        .navbar-brand { height: auto; padding: 0; }
+        .navbar-brand img { height: 4rem; max-height: none; width: auto; }
+    }
+    .afk_header_search { max-width: 40rem; margin: 0 auto; }
+    .afk_search {
+        .input-group {
+            flex-direction: row-reverse;
+            border: 1px solid $afk-line;
+            border-radius: 50rem;
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(43, 33, 27, 0.04);
+        }
+        .oe_search_box {
+            padding: 0.7rem 1rem 0.7rem 0.25rem;
+            font-size: 0.95rem;
+            box-shadow: none !important;
+            &::placeholder { color: $afk-muted; }
+        }
+        .oe_search_button {
+            padding-left: 1.1rem;
+            padding-right: 0.5rem;
+            color: $afk-text;
+            border-radius: 0 !important;
+            .oi { font-size: 1.25rem; }
+        }
+    }
+    .afk_header_icons {
+        gap: 1.5rem;
+        .afk_icon_link > .nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.15rem;
+            padding: 0;
+            font-size: 0.8rem;
+            color: $afk-text;
+            &:hover { color: $afk-brown; }
+            .afk_icon { width: 1.6rem; height: 1.6rem; }
+            .oi { font-size: 1.5rem; }
+        }
+        .afk_user_name { max-width: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
+    .afk_badge {
+        position: absolute;
+        top: -0.35rem;
+        right: -0.55rem;
+        min-width: 1.1rem;
+        padding: 0.2rem 0.3rem;
+        border-radius: 50rem;
+        background: $afk-brown !important;
+        color: #fff !important;
+        font-size: 0.65rem;
+        line-height: 1;
+    }
+
+    .afk_header_bottom {
+        border-top: 0 !important;
+        padding-bottom: 0.75rem;
+    }
+    .afk_allcat_btn {
+        background: $afk-brown;
+        color: #fff;
+        border-radius: 0.375rem;
+        padding: 0.5rem 1.1rem;
+        font-weight: 500;
+        white-space: nowrap;
+        &:hover, &:focus, &.show { background: $afk-brown-hover; color: #fff; }
+    }
+    .afk_allcat_menu {
+        min-width: 15rem;
+        padding: 0.5rem 0;
+        border-color: $afk-line;
+        border-radius: 0.5rem;
+        .dropdown-item { padding: 0.5rem 1.25rem; }
+    }
+    .afk_menu {
+        .nav-link {
+            color: $afk-text;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.5rem 0.25rem !important;
+            &:hover, &.active { color: $afk-brown; }
+        }
+    }
+
+    // Mobile
+    .o_header_mobile { padding: 0; }
+    .afk_m_topbar {
+        background: $afk-brown-dark;
+        color: #f6efe8;
+        font-size: 0.85rem;
+        padding: 0.45rem 0.9rem;
+        a, small { color: #f6efe8 !important; }
+        .afk_icon { width: 1.05rem; height: 1.05rem; }
+        .afk_topbar_text {
+            .afk_tb_hide_m, .afk_tb_sep { display: none !important; }
+            small { font-size: 0.85rem; }
+        }
+    }
+    .afk_m_nav {
+        position: relative;
+        padding: 0.6rem 0.9rem 0.75rem;
+        > .d-flex { order: 2; }
+        .navbar-brand {
+            position: absolute;
+            left: 50%;
+            top: 0.4rem;
+            height: auto;
+            transform: translateX(-50%);
+            margin: 0;
+            img { height: 2.75rem; max-height: none; width: auto; }
+            @media (max-width: 349.98px) { top: 0.75rem; img { height: 2rem; } }
+        }
+        .afk_m_toggler { order: 1; color: $afk-text; margin-right: auto; .afk_icon { width: 1.75rem; height: 1.75rem; } }
+        .afk_m_icons {
+            gap: 0.75rem !important;
+            .nav-link { color: $afk-text; }
+            .afk_icon { width: 1.6rem; height: 1.6rem; }
+            .o_wsale_my_wish { order: 1; }
+            .o_wsale_my_cart { order: 2; }
+        }
+        .afk_m_search { order: 3; margin-top: 0.75rem; }
+    }
+}
+
+// ---------------------------------------------------------------- shared
+#wrapwrap {
+    background-color: $afk-cream;
+}
+.afk_section { padding: 1.75rem 0 0.5rem; }
+.afk_title_row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    h2 {
+        margin: 0;
+        font-family: $afk-serif;
+        font-weight: 400;
+        font-size: 2rem;
+        color: $afk-text;
+        @include afk-mobile { font-size: 1.6rem; }
+    }
+    .afk_more {
+        color: $afk-brown;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        &::after { content: "\203A"; margin-left: 0.4rem; font-size: 1.35em; line-height: 0; }
+        &:hover { color: $afk-brown-hover; }
+    }
+}
+.afk_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: $afk-brown;
+    color: #fff !important;
+    border-radius: 0.375rem;
+    padding: 0.8rem 2.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    &::after { content: "\203A"; font-size: 1.4em; line-height: 0; }
+    &:hover { background: $afk-brown-hover; }
+    &.afk_btn_sm { padding: 0.45rem 1.25rem; font-size: 0.875rem; }
+}
+.afk_italic {
+    font-family: $afk-serif;
+    font-style: italic;
+    font-weight: 400;
+    color: $afk-text;
+    line-height: 1.05;
+}
+
+// Horizontal scrolling rows on mobile (categories, products, rooms)
+@mixin afk-scroll-row($basis) {
+    @include afk-mobile {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+        > *, > .afk_cat, > .afk_room { flex: 0 0 $basis; max-width: $basis; scroll-snap-align: start; }
+    }
+}
+
+// ---------------------------------------------------------------- hero
+.afk_hero {
+    position: relative;
+    background: #f3e8de;
+    .carousel-item { min-height: 25rem; }
+    .afk_hero_slide {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        min-height: 25rem;
+        overflow: hidden;
+        background: linear-gradient(90deg, #efe2d6 0%, #f6ede5 60%, #f2e6dc 100%);
+    }
+    .afk_hero_img {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 70%;
+        height: 100%;
+        object-fit: cover;
+        -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+    }
+    .afk_hero_text {
+        position: relative;
+        z-index: 1;
+        width: 34%;
+        margin-right: 3%;
+        padding: 2rem 0;
+        h1 { font-size: 3.6rem; margin-bottom: 1.25rem; }
+        p { font-size: 1.2rem; color: $afk-text; margin-bottom: 1.75rem; max-width: 22rem; }
+    }
+    .carousel-indicators {
+        margin-bottom: 0.9rem;
+        [data-bs-target] {
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: 50%;
+            border: 0;
+            margin: 0 0.3rem;
+            background: #fff;
+            opacity: 0.6;
+            &.active { opacity: 1; }
+        }
+    }
+    @include afk-mobile {
+        .carousel-item, .afk_hero_slide { min-height: 22rem; }
+        .afk_hero_img {
+            width: 100%;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+        .afk_hero_slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(246, 237, 229, 0) 35%, rgba(246, 237, 229, 0.9) 68%);
+        }
+        .afk_hero_text {
+            z-index: 2;
+            width: 48%;
+            margin-right: 4%;
+            h1 { font-size: 2.15rem; margin-bottom: 0.75rem; }
+            p { font-size: 0.95rem; margin-bottom: 1rem; }
+            .afk_btn { padding: 0.55rem 1.3rem; }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- trust strip
+.afk_trust {
+    background: $afk-sand;
+    padding: 0.9rem 0;
+    .afk_trust_row { display: flex; justify-content: space-between; }
+    .afk_trust_item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        flex: 1 1 0;
+        font-size: 0.875rem;
+        line-height: 1.25;
+        color: $afk-text;
+        & + .afk_trust_item { border-left: 1px solid $afk-line; }
+        strong { display: block; font-weight: 600; }
+        svg { width: 2.25rem; height: 2.25rem; flex: 0 0 auto; color: $afk-text; }
+    }
+    @include afk-mobile {
+        padding: 0.75rem 0;
+        .container { padding: 0 0.25rem; }
+        .afk_trust_item {
+            flex-direction: column;
+            text-align: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            svg { width: 1.9rem; height: 1.9rem; }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- categories
+.afk_cats_row {
+    display: flex;
+    gap: 1rem;
+    @include afk-mobile { gap: 0.6rem; }
+    @include afk-scroll-row(20%);
+}
+.afk_cat {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    color: $afk-text;
+    text-decoration: none;
+    img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: $afk-radius;
+        background: #f3ebe3;
+        transition: transform 0.3s ease;
+    }
+    span { display: block; margin-top: 0.6rem; font-size: 1.05rem; font-weight: 500; }
+    &:hover { color: $afk-brown; img { transform: translateY(-3px); } }
+    @include afk-mobile { span { font-size: 0.8rem; margin-top: 0.4rem; line-height: 1.2; } }
+}
+
+// ---------------------------------------------------------------- collections
+.afk_collections {
+    padding: 1.75rem 0 0.25rem;
+    .afk_collections_row { display: flex; gap: 1.25rem; }
+    .afk_collection {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        min-height: 11.5rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: #f1e6dc;
+        color: $afk-text;
+        text-decoration: none;
+        box-shadow: 0 1px 3px rgba(43, 33, 27, 0.06);
+        img {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 64%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-mask-image: linear-gradient(to right, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to right, #000 70%, transparent 100%);
+        }
+        .afk_collection_text {
+            position: relative;
+            z-index: 1;
+            width: 38%;
+            margin-right: 3.5%;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        h3 { font-size: 2.35rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 0.75rem; font-size: 0.95rem; line-height: 1.3; }
+    }
+    @include afk-mobile {
+        padding-top: 1rem;
+        .afk_collections_row { gap: 0.75rem; padding: 0 0.1rem; }
+        .afk_collection {
+            min-height: 8.5rem;
+            border-radius: 0.75rem;
+            img { width: 52%; -webkit-mask-image: linear-gradient(to right, #000 60%, transparent 100%); mask-image: linear-gradient(to right, #000 60%, transparent 100%); }
+            .afk_collection_text { width: 50%; margin-right: 3%; text-align: left; }
+            h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+            p { font-size: 0.62rem; margin-bottom: 0.4rem; }
+            .afk_btn_sm { padding: 0.3rem 0.7rem; font-size: 0.7rem; }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- products (native "Products" block)
+.afk_products {
+    padding: 1.5rem 0 0.25rem !important;
+    .s_dynamic_snippet_title { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+    .s_dynamic_snippet_title .afk_title_row { margin-bottom: 0.25rem; }
+    .s_dynamic_snippet_grid_container { padding-top: 0.5rem !important; }
+    .o_carousel_product_card, .oe_product_cart {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .oe_product_image {
+        border-radius: $afk-radius !important;
+        overflow: hidden;
+        background: #f6eee7;
+        aspect-ratio: 16 / 10 !important;
+        img { object-fit: cover !important; }
+    }
+    .o_ribbons, .o_ribbon, .o_wsale_badge { display: none !important; }
+    .oe_subdescription_wrapper { display: none !important; }
+    .o_wsale_product_information { padding: 0.55rem 0.4rem 0 !important; }
+    .o_wsale_products_item_title, .o_wsale_product_information h6, .o_wsale_product_information a {
+        font-family: inherit !important;
+        font-size: 0.95rem !important;
+        font-weight: 400 !important;
+        color: $afk-text !important;
+        margin-bottom: 0 !important;
+    }
+    .o_wsale_product_sub {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 0.1rem;
+    }
+    .product_price, .product_price * {
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        color: $afk-text !important;
+    }
+    .o_wsale_product_btn {
+        position: static !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+    .o_wsale_product_action_row { display: flex; gap: 0.4rem; }
+    .o_wsale_product_btn_primary {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        padding: 0 !important;
+        border-radius: 0.375rem !important;
+        background: $afk-brown !important;
+        border: 0 !important;
+        color: #fff !important;
+        opacity: 1 !important;
+        .o_label { display: none !important; }
+        &:hover { background: $afk-brown-hover !important; }
+    }
+    .o_add_compare, .o_add_compare_dyn { display: none !important; }
+    // Wishlist: white circle in the image's top corner
+    .o_add_wishlist, .o_add_wishlist_dyn {
+        position: absolute !important;
+        top: 0.6rem;
+        right: 0.6rem;
+        z-index: 3;
+        width: 2.1rem;
+        height: 2.1rem;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50% !important;
+        background: #fff !important;
+        border: 0 !important;
+        color: $afk-text !important;
+        box-shadow: 0 1px 3px rgba(43, 33, 27, 0.12);
+        opacity: 1 !important;
+        span:not(.oi), .o_label { display: none !important; }
+    }
+    @include afk-mobile {
+        .s_dynamic_snippet_grid_container {
+            display: flex !important;
+            gap: 0.75rem !important;
+            padding-top: 0.25rem !important;
+            @include afk-scroll-row(31%);
+        }
+        .o_add_wishlist, .o_add_wishlist_dyn { width: 1.8rem; height: 1.8rem; top: 0.4rem; right: 0.4rem; }
+        .o_wsale_product_information { padding: 0.4rem 0.2rem 0 !important; }
+        .o_wsale_products_item_title, .o_wsale_product_information a { font-size: 0.85rem !important; }
+        .product_price, .product_price * { font-size: 0.95rem !important; }
+        .o_wsale_product_btn_primary { width: 1.9rem; height: 1.9rem; }
+    }
+}
+
+// ---------------------------------------------------------------- rooms
+.afk_rooms_row {
+    display: flex;
+    gap: 0.75rem;
+    @include afk-scroll-row(23.5%);
+}
+.afk_room {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #f3ebe3;
+    border-radius: $afk-radius;
+    overflow: hidden;
+    color: $afk-text;
+    text-align: center;
+    text-decoration: none;
+    img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; transition: transform 0.3s ease; }
+    span { display: block; padding: 0.45rem 0 0.55rem; font-size: 1.1rem; }
+    &:hover { color: $afk-brown; img { transform: scale(1.03); } }
+    @include afk-mobile { span { font-size: 0.85rem; padding: 0.3rem 0 0.4rem; } }
+}
+
+// ---------------------------------------------------------------- newsletter
+.afk_newsletter {
+    margin-top: 2rem;
+    background: $afk-sand;
+    padding: 0.85rem 0;
+    .afk_news_row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .afk_news_title {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $afk-text;
+        svg { width: 2rem; height: 2rem; flex: 0 0 auto; }
+    }
+    .s_newsletter_subscribe_form { flex: 0 1 24rem; }
+    .input-group {
+        border: 1px solid $afk-line;
+        border-radius: 50rem;
+        background: #fff;
+        overflow: hidden;
+        .form-control { border: 0; box-shadow: none; padding: 0.55rem 1.4rem; font-size: 0.9rem; }
+        .btn { border-radius: 50rem !important; background: $afk-brown; color: #fff; border: 0; padding: 0.55rem 1.7rem; font-weight: 600; }
+    }
+    @include afk-mobile {
+        padding: 1rem 0 1.1rem;
+        .afk_news_row { flex-direction: column; gap: 0.75rem; }
+        .s_newsletter_subscribe_form { flex: none; width: 100%; }
+    }
+}
+
+// ---------------------------------------------------------------- footer
+// Copyright line: no "Powered by" text (the footer already carries the brand)
+.o_footer_copyright .o_brand_promotion { display: none !important; }
+.o_footer_copyright { background: $afk-cream !important; font-size: 0.8rem; color: $afk-muted !important; }
+
+#footer.o_footer {
+    background: $afk-cream !important;
+    color: $afk-text !important;
+    border-top: 0;
+    a { color: $afk-text; text-decoration: none; &:hover { color: $afk-brown; } }
+}
+.afk_footer {
+    padding: 1.75rem 0 0.75rem;
+    font-size: 0.875rem;
+    .afk_f_logo { max-height: 4rem; width: auto; margin-bottom: 0.5rem; }
+    .afk_f_tagline { margin-bottom: 0.9rem; line-height: 1.35; }
+    .afk_f_social {
+        display: flex;
+        gap: 1rem;
+        a { font-size: 1.35rem; color: $afk-text; }
+    }
+    .afk_f_links {
+        border-left: 1px solid $afk-line;
+        border-right: 1px solid $afk-line;
+    }
+    .afk_f_head {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        margin-bottom: 0.35rem;
+        border: 0;
+        background: none;
+        font-weight: 700;
+        color: $afk-text;
+        text-align: left;
+        .afk_icon { display: none; }
+    }
+    .afk_f_list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        li { line-height: 1.45; }
+    }
+    .afk_f_contact {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        > a { display: flex; align-items: center; gap: 0.75rem; line-height: 1.25; }
+        .afk_f_wa {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex: 0 0 auto;
+        }
+        strong { font-size: 1.2rem; }
+        svg { width: 2rem; height: 2rem; }
+    }
+    .afk_f_bottom {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-top: 1rem;
+        font-weight: 600;
+        img { height: 1.75rem; width: auto; }
+    }
+    @include afk-lg-up {
+        .afk_f_head { pointer-events: none; }
+    }
+    @include afk-mobile {
+        padding-top: 0.5rem;
+        .afk_f_links { border: 0; }
+        .afk_f_col { border-bottom: 1px solid $afk-line; }
+        .afk_f_head {
+            padding: 0.7rem 0.5rem;
+            margin: 0;
+            font-size: 1rem;
+            .afk_icon { display: block; width: 1.1rem; height: 1.1rem; transition: transform 0.2s; }
+            &[aria-expanded="true"] .afk_icon { transform: rotate(90deg); }
+        }
+        .afk_f_list { padding: 0 0.5rem 0.75rem; }
+        .afk_f_contact {
+            flex-direction: row;
+            justify-content: space-around;
+            padding: 1rem 0;
+            border-bottom: 1px solid $afk-line;
+        }
+        .afk_f_bottom {
+            justify-content: space-between;
+            align-items: flex-start;
+            .afk_f_follow, .afk_f_accept { display: flex; flex-direction: column; gap: 0.5rem; }
+            img { height: 1.6rem; }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- product cards: aligned rows
+// Name on top, price + cart button on one line pinned to the card bottom,
+// so buttons line up even when a name takes two lines.
+.afk_products {
+    .s_dynamic_snippet_grid_container > * { display: flex; }
+    .oe_product_cart { flex-direction: column; width: 100%; }
+    .o_wsale_product_information { display: flex; flex-direction: column; }
+    .o_wsale_product_info_attributes_wrapper { flex: 1 1 auto; }
+    .o_wsale_product_sub {
+        flex-wrap: nowrap !important;
+        margin-top: auto;
+        gap: 0.35rem !important;
+    }
+    .product_price { min-width: 0; white-space: nowrap; }
+    // Discounted product: the old price moves under the new one when both do not
+    // fit beside the cart button. Two lines are no taller than that button.
+    .product_price:has(del) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 0.35rem;
+        line-height: 1.15;
+        del { margin: 0 !important; opacity: 0.75; }
+        del, del * { font-size: 0.8rem !important; font-weight: 400 !important; }
+        @include afk-mobile { del, del * { font-size: 0.7rem !important; } }
+    }
+    .o_wsale_product_btn { flex: 0 0 auto; }
+    // Narrowest phones: room for five-digit prices (12.500 KD) beside the button.
+    @media (max-width: 379.98px) { .o_wsale_product_action_row { padding-inline-end: 0 !important; } }
+}
+
+// ---------------------------------------------------------------- small phones (up to 575px)
+@media (max-width: 575.98px) {
+    header#top .afk_m_topbar {
+        gap: 0.6rem !important;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.75rem;
+        .afk_topbar_text small { font-size: 0.75rem; white-space: nowrap; }
+        .afk_topbar_text .afk_icon { width: 0.95rem; height: 0.95rem; }
+        .afk_tb_item { gap: 0.3rem; }
+    }
+
+    .afk_hero {
+        .carousel-item, .afk_hero_slide { min-height: 19rem; }
+        .afk_hero_text {
+            width: 52%;
+            margin-right: 3%;
+            h1 { font-size: 1.6rem; }
+            p { font-size: 0.8rem; line-height: 1.35; }
+            .afk_btn { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+        }
+    }
+
+    .afk_title_row {
+        h2 { font-size: 1.3rem; white-space: nowrap; }
+        .afk_more { font-size: 0.85rem; }
+    }
+
+    .afk_trust .afk_trust_item { font-size: 0.62rem; svg { width: 1.6rem; height: 1.6rem; } }
+
+    .afk_collections .afk_collection {
+        min-height: 7.5rem;
+        h3 { font-size: 0.9rem; }
+        p { font-size: 0.56rem; }
+        .afk_btn_sm {
+            white-space: nowrap;
+            padding: 0.25rem 0.55rem;
+            font-size: 0.62rem;
+            gap: 0.25rem;
+        }
+    }
+
+    .afk_products {
+        .o_wsale_products_item_title, .o_wsale_product_information a {
+            font-size: 0.78rem !important;
+            line-height: 1.25;
+        }
+        .product_price, .product_price * { font-size: 0.8rem !important; }
+        .o_wsale_product_btn_primary { width: 1.65rem; height: 1.65rem; .oi { font-size: 0.85rem; } }
+        .o_add_wishlist, .o_add_wishlist_dyn {
+            width: 1.5rem !important; height: 1.5rem !important; min-width: 0 !important;
+            top: 0.3rem !important; right: 0.3rem !important;
+            .oi { font-size: 0.8rem !important; }
+        }
+    }
+    .afk_newsletter .afk_news_title {
+        font-size: 0.92rem;
+        gap: 0.6rem;
+        svg { width: 1.6rem; height: 1.6rem; }
+        .o_wsale_product_information { padding: 0.35rem 0.1rem 0 !important; }
+    }
+}
+
+// ---------------------------------------------------------------- Arabic
+// Playfair Display has no Arabic letters, and slanted Arabic reads badly:
+// Arabic pages use IBM Plex Sans Arabic (afkary_website_theme), upright.
+html[lang^="ar"] {
+    .afk_italic, .afk_title_row h2 {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+    .afk_hero .afk_hero_text h1 { font-size: 3rem; }
+    .afk_collection h3 { font-size: 1.9rem; }
+    .afk_title_row h2 { font-size: 1.75rem; }
+    @media (max-width: 991.98px) {
+        .afk_hero .afk_hero_text h1 { font-size: 1.8rem; }
+        .afk_collections .afk_collection h3 { font-size: 0.95rem; }
+        .afk_title_row h2 { font-size: 1.35rem; }
+    }
+}

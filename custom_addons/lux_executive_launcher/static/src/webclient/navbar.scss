@@ -1,0 +1,24 @@
+// Navbar "Home" button opening the Executive Launcher (replaces the MuK apps dropdown).
+.o_main_navbar .o_navbar_apps_menu .o_lux_home_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: var(--o-navbar-height, 46px);
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+
+    .oi {
+        font-size: 1.15rem;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    &:hover {
+        color: #d9b36c;
+        background: rgba(217, 179, 108, 0.08);
+        .oi { transform: scale(1.12) rotate(45deg); }
+    }
+}

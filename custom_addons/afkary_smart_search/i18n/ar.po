@@ -1,0 +1,559 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_smart_search
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 07:17+0000\n"
+"PO-Revision-Date: 2026-12-15 07:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: afkary_smart_search
+#: model:ir.module.module,description:base.module_afkary_smart_search
+msgid ""
+"\n"
+"Adds to Odoo's native website search only what it does not already do:\n"
+"\n"
+"* Cross-language matching: a product or category is found by its English or\n"
+"  Arabic name whatever the language of the site.\n"
+"* Arabic spelling variants (أ/إ/آ/ا, ة/ه, ى/ي, ؤ, ئ, tashkeel, tatweel,\n"
+"  Arabic digits, the article \"ال\") and Latin accents are ignored.\n"
+"* Synonym groups managed in Website > Configuration > Search > Synonyms.\n"
+"* Relevance ranking (exact code, name start, word start, contains) with units\n"
+"  sold in the last 90 days as tie-breaker, in the header suggestions and on\n"
+"  /shop when no sort order is chosen.\n"
+"* Empty-focus panel: recent searches (stored in the browser), popular search\n"
+"  links, trending searches and top categories; a clear (×) button.\n"
+"* Old (crossed-out) price and an \"Out of stock\" label in suggestions.\n"
+"* Search analytics in Website > Reporting > Searches (no customer data).\n"
+"* Popular searches and categories on the /shop \"no results\" page.\n"
+"\n"
+"Live suggestions, typo tolerance, filters, sorting and pagination stay Odoo's.\n"
+msgstr ""
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_popular_view_list
+msgid "/shop?search=water+bottle"
+msgstr ""
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,help:afkary_smart_search.field_afkary_search_popular__url
+msgid ""
+"A page of this website, e.g. /shop?order=publish_date+desc or "
+"/shop/category/kitchen-3. To run a search, use /shop?search=your+words."
+msgstr ""
+"صفحة من هذا الموقع، مثل /shop?order=publish_date+desc أو "
+"/shop/category/kitchen-3. لتنفيذ بحث استخدم /shop?search=كلمات+البحث."
+
+#. module: afkary_smart_search
+#. odoo-python
+#: code:addons/afkary_smart_search/models/search_synonym.py:0
+msgid ""
+"A synonym group needs at least two different words, separated by commas."
+msgstr ""
+"تحتاج مجموعة المرادفات إلى كلمتين مختلفتين على الأقل، مفصولتين بفواصل."
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__active
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: afkary_smart_search
+#: model_terms:ir.actions.act_window,help:afkary_smart_search.afkary_search_synonym_action
+msgid "Add a group of words that mean the same thing"
+msgstr "أضف مجموعة كلمات لها المعنى نفسه"
+
+#. module: afkary_smart_search
+#: model_terms:ir.actions.act_window,help:afkary_smart_search.afkary_search_popular_action
+msgid "Add a popular search link"
+msgstr "أضف رابط بحث شائع"
+
+#. module: afkary_smart_search
+#: model:ir.module.module,shortdesc:base.module_afkary_smart_search
+msgid "Afkary Smart Search"
+msgstr "البحث الذكي من أفكاري"
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_synonym_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: afkary_smart_search
+#: model:ir.module.module,summary:base.module_afkary_smart_search
+msgid ""
+"Bilingual (English/Arabic) product search with synonyms, relevance, recent "
+"and popular searches, and search analytics"
+msgstr ""
+"بحث منتجات ثنائي اللغة (عربي/إنجليزي) مع المرادفات وترتيب حسب الصلة وعمليات "
+"البحث الأخيرة والشائعة وتحليلات البحث"
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.shop_zero_results
+msgid "Browse categories"
+msgstr "تصفّح الفئات"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Check the spelling or try another word, in English or Arabic."
+msgstr "تحقّق من الإملاء أو جرّب كلمة أخرى، بالعربية أو الإنجليزية."
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.shop_zero_results
+msgid ""
+"Check the spelling, try fewer or more general words, or search in English or"
+" Arabic."
+msgstr ""
+"تحقّق من الإملاء، أو جرّب كلمات أقل أو أعمّ، أو ابحث بالعربية أو الإنجليزية."
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Clear"
+msgstr "مسح"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Clear search"
+msgstr "مسح البحث"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Close search"
+msgstr "إغلاق البحث"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__create_uid
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__create_uid
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__create_date
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__create_date
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__display_name
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__display_name
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__display_name
+#: model:ir.model.fields,field_description:afkary_smart_search.field_ir_http__display_name
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_public_category__display_name
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_template__display_name
+#: model:ir.model.fields,field_description:afkary_smart_search.field_website__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: afkary_smart_search
+#: model_terms:ir.actions.act_window,help:afkary_smart_search.afkary_search_log_action
+msgid ""
+"Every search made on the shop page is recorded here (words, language and\n"
+"                number of results only; no customer data). Use the \"No results\" filter to\n"
+"                find products customers look for but cannot find."
+msgstr ""
+"تُسجَّل هنا كل عملية بحث في صفحة المتجر (الكلمات واللغة وعدد النتائج فقط، "
+"دون أي بيانات للعملاء). استخدم فلتر \"بدون نتائج\" لمعرفة المنتجات التي يبحث"
+" عنها العملاء ولا يجدونها."
+
+#. module: afkary_smart_search
+#: model:ir.model,name:afkary_smart_search.model_ir_http
+msgid "HTTP Routing"
+msgstr "مسار HTTP"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__id
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__id
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__id
+#: model:ir.model.fields,field_description:afkary_smart_search.field_ir_http__id
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_public_category__id
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_template__id
+#: model:ir.model.fields,field_description:afkary_smart_search.field_website__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__name
+msgid "Label"
+msgstr "العنوان"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__lang
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_search
+msgid "Language"
+msgstr "اللغة"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__write_uid
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__write_uid
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__write_date
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__write_date
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,help:afkary_smart_search.field_afkary_search_popular__website_id
+msgid "Leave empty to show it on every website."
+msgstr "اتركه فارغاً لعرضه في جميع المواقع."
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__url
+msgid "Link"
+msgstr "الرابط"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_product__afk_name_key
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_template__afk_name_key
+msgid "Name Key"
+msgstr "مفتاح الاسم"
+
+#. module: afkary_smart_search
+#: model:afkary.search.popular,name:afkary_smart_search.popular_new_arrivals
+msgid "New arrivals"
+msgstr "وصل حديثاً"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__zero_result
+msgid "No Results"
+msgstr "بدون نتائج"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "No products found for “"
+msgstr "لا توجد منتجات لـ “"
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_search
+msgid "No results"
+msgstr "بدون نتائج"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "No results for “"
+msgstr "لا توجد نتائج لـ “"
+
+#. module: afkary_smart_search
+#: model_terms:ir.actions.act_window,help:afkary_smart_search.afkary_search_log_action
+msgid "No searches recorded yet"
+msgstr "لا توجد عمليات بحث مسجّلة بعد"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__normalized_term
+msgid "Normalized"
+msgstr "الصيغة الموحّدة"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,help:afkary_smart_search.field_product_public_category__afk_search_key
+msgid ""
+"Normalized category names in every installed language (Afkary smart search)."
+msgstr ""
+"أسماء الفئات بصيغة موحّدة بكل اللغات المثبّتة (البحث الذكي من أفكاري)."
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,help:afkary_smart_search.field_product_product__afk_name_key
+#: model:ir.model.fields,help:afkary_smart_search.field_product_template__afk_name_key
+msgid "Normalized product names, one line per language (relevance ranking)."
+msgstr "أسماء المنتجات بصيغة موحّدة، سطر لكل لغة (لترتيب النتائج حسب الصلة)."
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,help:afkary_smart_search.field_product_product__afk_search_key
+#: model:ir.model.fields,help:afkary_smart_search.field_product_template__afk_search_key
+msgid ""
+"Normalized product, category and visible tag names in every installed "
+"language, plus internal references and barcodes. Used by the Afkary smart "
+"search."
+msgstr ""
+"أسماء المنتجات والفئات والوسوم الظاهرة بصيغة موحّدة بكل اللغات المثبّتة، مع "
+"المراجع الداخلية والباركود. يستخدمها البحث الذكي."
+
+#. module: afkary_smart_search
+#: model:afkary.search.popular,name:afkary_smart_search.popular_offers
+msgid "Offers"
+msgstr "العروض"
+
+#. module: afkary_smart_search
+#. odoo-python
+#: code:addons/afkary_smart_search/models/product_template.py:0
+msgid "Out of stock"
+msgstr "نفدت الكمية"
+
+#. module: afkary_smart_search
+#: model:ir.actions.act_window,name:afkary_smart_search.afkary_search_popular_action
+#: model:ir.ui.menu,name:afkary_smart_search.menu_afkary_search_popular
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_popular_view_list
+msgid "Popular Searches"
+msgstr "عمليات البحث الشائعة"
+
+#. module: afkary_smart_search
+#: model:ir.model,name:afkary_smart_search.model_afkary_search_popular
+msgid "Popular search link"
+msgstr "رابط بحث شائع"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.shop_zero_results
+msgid "Popular searches"
+msgstr "عمليات بحث شائعة"
+
+#. module: afkary_smart_search
+#: model:ir.model,name:afkary_smart_search.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Recent searches"
+msgstr "عمليات البحث الأخيرة"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__result_count
+msgid "Results"
+msgstr "النتائج"
+
+#. module: afkary_smart_search
+#: model:ir.ui.menu,name:afkary_smart_search.menu_afkary_search_config
+msgid "Search"
+msgstr "البحث"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_product__afk_search_key
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_public_category__afk_search_key
+#: model:ir.model.fields,field_description:afkary_smart_search.field_product_template__afk_search_key
+msgid "Search Key"
+msgstr "مفتاح البحث"
+
+#. module: afkary_smart_search
+#: model:ir.actions.act_window,name:afkary_smart_search.afkary_search_synonym_action
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_synonym_view_list
+msgid "Search Synonyms"
+msgstr "مرادفات البحث"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Search for products, categories or item codes."
+msgstr "ابحث عن المنتجات أو الفئات أو رموز المنتجات."
+
+#. module: afkary_smart_search
+#: model:ir.model,name:afkary_smart_search.model_afkary_search_synonym
+msgid "Search synonym group"
+msgstr "مجموعة مرادفات البحث"
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_search
+msgid "Search term"
+msgstr "عبارة البحث"
+
+#. module: afkary_smart_search
+#: model:ir.actions.act_window,name:afkary_smart_search.afkary_search_log_action
+#: model:ir.ui.menu,name:afkary_smart_search.menu_afkary_search_log
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_graph
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_pivot
+msgid "Searches"
+msgstr "عمليات البحث"
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Searching..."
+msgstr "جارٍ البحث..."
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "See all results"
+msgstr "عرض كل النتائج"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__sequence
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid "Shop by category"
+msgstr "تسوّق حسب الفئة"
+
+#. module: afkary_smart_search
+#: model:ir.ui.menu,name:afkary_smart_search.menu_afkary_search_synonym
+msgid "Synonyms"
+msgstr "المرادفات"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__term
+msgid "Term"
+msgstr "العبارة"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__term_count
+msgid "Term Count"
+msgstr "عدد الكلمات"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_synonym__terms
+msgid "Terms"
+msgstr "الكلمات"
+
+#. module: afkary_smart_search
+#. odoo-python
+#: code:addons/afkary_smart_search/models/search_popular.py:0
+msgid "The link must be a page of this website and start with a single '/'."
+msgstr "يجب أن يكون الرابط صفحة من هذا الموقع وأن يبدأ بعلامة '/' واحدة."
+
+#. module: afkary_smart_search
+#: model_terms:ir.actions.act_window,help:afkary_smart_search.afkary_search_popular_action
+msgid ""
+"These links appear when a customer clicks the empty search box, and on the\n"
+"                \"no results\" page. Translate the label by switching to Arabic."
+msgstr ""
+"تظهر هذه الروابط عندما ينقر العميل على مربع البحث الفارغ، وفي صفحة \"بدون "
+"نتائج\". ترجم العنوان بالتبديل إلى العربية."
+
+#. module: afkary_smart_search
+#: model:ir.model,name:afkary_smart_search.model_website
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_log__website_id
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__website_id
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: afkary_smart_search
+#: model:ir.model,name:afkary_smart_search.model_product_public_category
+msgid "Website Product Category"
+msgstr "فئة منتج الموقع الإلكتروني"
+
+#. module: afkary_smart_search
+#: model:ir.model,name:afkary_smart_search.model_afkary_search_log
+msgid "Website search"
+msgstr "بحث الموقع"
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_log_view_search
+msgid "With results"
+msgstr "مع نتائج"
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_synonym_view_list
+msgid "Words"
+msgstr "الكلمات"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,help:afkary_smart_search.field_afkary_search_synonym__terms
+msgid ""
+"Words or short phrases that mean the same thing, separated by commas, for "
+"example: bottle, قارورة, زجاجة. A search for any of them also finds products"
+" matching the others."
+msgstr ""
+"كلمات أو عبارات قصيرة لها المعنى نفسه، مفصولة بفواصل، مثل: bottle, قارورة, "
+"زجاجة. البحث عن أي منها يعرض أيضاً المنتجات المطابقة للكلمات الأخرى."
+
+#. module: afkary_smart_search
+#: model_terms:ir.actions.act_window,help:afkary_smart_search.afkary_search_synonym_action
+msgid ""
+"Write the words separated by commas, in English and Arabic, for example\n"
+"                <i>bottle, قارورة, زجاجة</i>. A search for any of them also finds the\n"
+"                products matching the others. Spelling variants such as أ/ا or ة/ه are\n"
+"                handled automatically and do not need a synonym."
+msgstr ""
+"اكتب الكلمات مفصولة بفواصل، بالعربية والإنجليزية، مثل <i>bottle, قارورة, "
+"زجاجة</i>. البحث عن أي منها يعرض أيضاً المنتجات المطابقة للكلمات الأخرى. "
+"الفروق الإملائية مثل أ/ا أو ة/ه تُعالَج تلقائياً ولا تحتاج إلى مرادف."
+
+#. module: afkary_smart_search
+#: model_terms:ir.ui.view,arch_db:afkary_smart_search.afkary_search_synonym_view_list
+msgid "bottle, قارورة, زجاجة"
+msgstr ""
+
+#. module: afkary_smart_search
+#. odoo-javascript
+#: code:addons/afkary_smart_search/static/src/xml/smart_search.xml:0
+msgid ""
+"”. Showing results for\n"
+"        “"
+msgstr "”. نعرض نتائج “"
+
+#. module: afkary_smart_search
+#: model:afkary.search.popular,name:afkary_smart_search.popular_best_sellers
+msgid "Best sellers"
+msgstr "الأكثر مبيعاً"
+
+#. module: afkary_smart_search
+#. odoo-python
+#: code:addons/afkary_smart_search/models/website.py:0
+msgid "Best Selling"
+msgstr "الأكثر مبيعاً"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__category_id
+msgid "Category"
+msgstr "الفئة"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__date_from
+msgid "Show From"
+msgstr "يظهر من"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__date_to
+msgid "Show Until"
+msgstr "يظهر حتى"
+
+#. module: afkary_smart_search
+#: model:ir.model.fields,field_description:afkary_smart_search.field_afkary_search_popular__repeat_yearly
+msgid "Every Year"
+msgstr "كل سنة"
+
+#. module: afkary_smart_search
+#. odoo-python
+#: code:addons/afkary_smart_search/models/search_popular.py:0
+msgid "The end date must be after the start date."
+msgstr "يجب أن يكون تاريخ النهاية بعد تاريخ البداية."
+
+#. module: afkary_smart_search
+#. odoo-python
+#: code:addons/afkary_smart_search/models/search_popular.py:0
+msgid ""
+"A link shown every year needs a start and an end date less than a year "
+"apart."
+msgstr "الرابط الذي يظهر كل سنة يحتاج إلى تاريخ بداية وتاريخ نهاية بينهما أقل من سنة."

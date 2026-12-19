@@ -1,0 +1,361 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_modern
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 09:06+0000\n"
+"PO-Revision-Date: 2026-12-12 09:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+"Plural-Forms: \n"
+
+#. module: pos_modern
+#: model:ir.module.module,description:base.module_pos_modern
+msgid ""
+"\n"
+"Restyles the Odoo Point of Sale product screen: dark navy header, category\n"
+"sidebar, modern product cards with price / stock / favourite, and a redesigned\n"
+"cart panel. Purely a UI layer: every action goes through standard POS logic.\n"
+msgstr ""
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/category_sidebar/category_sidebar.xml:0
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "All Products"
+msgstr "كل المنتجات"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Amount Received"
+msgstr "المبلغ المستلم"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/header/navbar_patch.xml:0
+msgid "Cashier"
+msgstr "الكاشير"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/category_sidebar/category_sidebar.xml:0
+msgid "Categories"
+msgstr "الفئات"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Change"
+msgstr "الباقي"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Clear"
+msgstr "مسح"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/header/navbar_patch.xml:0
+msgid "Connection status"
+msgstr "حالة الاتصال"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Current Order"
+msgstr "الطلب الحالي"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/cart/order_summary_patch.xml:0
+msgid "Decrease quantity"
+msgstr "إنقاص الكمية"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Discount"
+msgstr "خصم"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "Discount on all lines (%)"
+msgstr "خصم على كل البنود (%)"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "Discount on selected line (%)"
+msgstr "خصم على البند المحدد (%)"
+
+#. module: pos_modern
+#: model:ir.model.fields,field_description:pos_modern.field_product_template__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "Enter a percentage between 0 and 100."
+msgstr "أدخل نسبة بين 0 و 100."
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Exact"
+msgstr "المبلغ بالضبط"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/product_card/product_card_patch.xml:0
+msgid "Favourite"
+msgstr "مفضل"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/category_sidebar/category_sidebar.xml:0
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "Favourites"
+msgstr "المفضلة"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Grid view"
+msgstr "عرض شبكي"
+
+#. module: pos_modern
+#: model:ir.model.fields,field_description:pos_modern.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/cart/order_summary_patch.xml:0
+msgid "Increase quantity"
+msgstr "زيادة الكمية"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "Invalid discount"
+msgstr "خصم غير صالح"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "List view"
+msgstr "عرض القائمة"
+
+#. module: pos_modern
+#: model:ir.module.module,summary:base.module_pos_modern
+msgid "Modern premium redesign of the Point of Sale interface (Afkary Expo)"
+msgstr "تصميم عصري مميز لواجهة نقطة البيع (أفكاري إكسبو)"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/product_card/product_card_patch.xml:0
+msgid "Offer"
+msgstr "عرض"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/header/navbar_patch.xml:0
+msgid "Offline"
+msgstr "غير متصل"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/header/navbar_patch.xml:0
+msgid "Online"
+msgstr "متصل"
+
+#. module: pos_modern
+#. odoo-python
+#: code:addons/pos_modern/models/product_template.py:0
+msgid "Only Point of Sale users can do this."
+msgstr "هذا الإجراء متاح لمستخدمي نقطة البيع فقط."
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/product_card/product_card_patch.xml:0
+msgid "Out of stock"
+msgstr "نفد من المخزون"
+
+#. module: pos_modern
+#: model:ir.module.module,shortdesc:base.module_pos_modern
+msgid "POS Modern"
+msgstr "نقطة البيع العصرية"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Pay Now"
+msgstr "ادفع الآن"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: pos_modern
+#: model:ir.model,name:pos_modern.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/category_sidebar/category_sidebar.xml:0
+msgid "Product categories"
+msgstr "فئات المنتجات"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Product view"
+msgstr "طريقة عرض المنتجات"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/cart/order_summary_patch.xml:0
+msgid "Remove"
+msgstr "إزالة"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/cart/order_summary_patch.xml:0
+msgid "Remove product"
+msgstr "إزالة المنتج"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "Results for \"%s\""
+msgstr "نتائج البحث عن \"%s\""
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Select"
+msgstr "اختيار"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Select a payment method to start"
+msgstr "اختر طريقة دفع للبدء"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/header/navbar_patch.xml:0
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/product_card/product_card_patch.xml:0
+msgid "Several variants"
+msgstr "عدة متغيرات"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/category_sidebar/category_sidebar.xml:0
+msgid "Special"
+msgstr "مميز"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/category_sidebar/category_sidebar.xml:0
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.js:0
+msgid "Special Offers"
+msgstr "العروض الخاصة"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Tap a method to add a payment; add several to split"
+msgstr "اضغط على طريقة لإضافة دفعة، وأضف أكثر من طريقة لتقسيم الدفع"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Tap a product or scan a barcode to start"
+msgstr "اضغط على منتج أو امسح الباركود للبدء"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Tap to select a customer"
+msgstr "اضغط لاختيار عميل"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Tax"
+msgstr "الضريبة"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Total Amount"
+msgstr "المبلغ الإجمالي"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/payment_screen/payment_screen_patch.xml:0
+msgid "Validate Payment"
+msgstr "تأكيد الدفع"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Walk-in Customer"
+msgstr "عميل نقدي"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "Your cart is empty"
+msgstr "السلة فارغة"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/components/product_card/product_card_patch.xml:0
+msgid "in stock"
+msgstr "في المخزون"
+
+#. module: pos_modern
+#. odoo-javascript
+#: code:addons/pos_modern/static/src/screens/product_screen/product_screen_patch.xml:0
+msgid "products"
+msgstr "منتج"

@@ -1,0 +1,68 @@
+// Reusable carousel behaviour: add the class "afk_carousel" to the element that
+// directly contains the cards (or "afk_products_carousel" to a Products grid
+// block, see products.scss). Nothing here sets a card's size or look.
+// Written left-to-right: Odoo's rtlcss mirrors it for Arabic.
+
+// Room around the cards so that hover lifts and focus rings are not cut by the
+// scrolling box. The negative margin cancels it: the layout does not move.
+$afk-carousel-room: 0.375rem;
+
+.afk_carousel,
+.afk_products_carousel .s_dynamic_snippet_grid_container {
+    display: flex;
+    flex-wrap: nowrap;
+    margin: (-$afk-carousel-room);
+    padding: $afk-carousel-room;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain; // no browser "back" gesture at the ends
+    scroll-padding-inline: $afk-carousel-room;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+
+    > * { scroll-snap-align: start; }
+
+    // The classes below are set by carousel.js on the public site only.
+    &.afk_carousel_scrollable {
+        user-select: none;
+        &, > * { cursor: grab; }
+    }
+    // While the script moves the row, snapping would fight it.
+    &.afk_carousel_moving { scroll-snap-type: none; }
+    &.afk_carousel_dragging {
+        &, * { cursor: grabbing !important; }
+    }
+}
+
+.afk_carousel_frame { position: relative; }
+
+.afk_carousel_arrow {
+    --afk-carousel-arrow-size: 2.5rem;
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--afk-carousel-arrow-size);
+    height: var(--afk-carousel-arrow-size);
+    margin-top: calc(var(--afk-carousel-arrow-size) / -2);
+    padding: 0;
+    border: 1px solid #e6dad0;
+    border-radius: 50%;
+    background: #fff;
+    color: #6b4a33;
+    box-shadow: 0 2px 8px rgba(43, 33, 27, 0.1);
+    transition: opacity 0.2s ease, visibility 0.2s ease, background-color 0.2s ease;
+    @media (hover: none) and (pointer: coarse) { display: none; } // phones, tablets: swipe
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+
+    svg { width: 1.1rem; height: 1.1rem; }
+    &:hover { background: #f4ece5; }
+    &:focus-visible { outline: 2px solid #6b4a33; outline-offset: 2px; }
+
+    &.afk_carousel_prev { left: 0; }
+    &.afk_carousel_next { right: 0; }
+    &.afk_carousel_arrow_off { opacity: 0; visibility: hidden; }
+}
+html[dir="rtl"] .afk_carousel_arrow svg { transform: scaleX(-1); }

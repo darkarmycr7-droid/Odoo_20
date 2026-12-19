@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="afkary_advanced_reports.FilterBar">
+        <form class="afk-filterbar" t-on-submit.prevent="() => this.apply()" role="search">
+            <t t-foreach="this.props.filters" t-as="filter" t-key="filter.name">
+                <t t-if="filter.type === 'period'">
+                    <div class="afk-filter afk-filter-period">
+                        <label class="afk-filter-label" for="afk_period" t-out="filter.label"/>
+                        <select id="afk_period" class="form-select form-select-sm"
+                                t-on-change="(ev) => this.setPeriod(ev.target.value)">
+                            <t t-foreach="this.props.periods" t-as="period" t-key="period[0]">
+                                <option t-att-value="period[0]" t-att-selected="this.state.period === period[0]"
+                                        t-out="period[1]"/>
+                            </t>
+                        </select>
+                    </div>
+                    <t t-if="this.state.period === 'custom'">
+                        <div class="afk-filter afk-filter-date">
+                            <label class="afk-filter-label" for="afk_date_from">From</label>
+                            <input id="afk_date_from" type="date" class="form-control form-control-sm"
+                                   t-att-value="this.state.date_from or ''"
+                                   t-on-change="(ev) => this.setValue('date_from', ev.target.value)"/>
+                        </div>
+                        <div class="afk-filter afk-filter-date">
+                            <label class="afk-filter-label" for="afk_date_to">To</label>
+                            <input id="afk_date_to" type="date" class="form-control form-control-sm"
+                                   t-att-value="this.state.date_to or ''"
+                                   t-on-change="(ev) => this.setValue('date_to', ev.target.value)"/>
+                        </div>
+                    </t>
+                </t>
+                <t t-elif="filter.type === 'many2one'">
+                    <div class="afk-filter afk-filter-m2o">
+                        <span class="afk-filter-label" t-out="filter.label"/>
+                        <MultiRecordSelector
+                            resModel="filter.model"
+                            resIds="this.ids(filter.field)"
+                            domain="filter.domain or []"
+                            fieldString="filter.label"
+                            placeholder="filter.label"
+                            update="(ids) => this.setIds(filter.field, ids)"/>
+                    </div>
+                </t>
+                <t t-elif="filter.type === 'selection'">
+                    <div class="afk-filter afk-filter-selection">
+                        <label class="afk-filter-label" t-att-for="'afk_sel_' + filter.name" t-out="filter.label"/>
+                        <select t-att-id="'afk_sel_' + filter.name" class="form-select form-select-sm"
+                                t-on-change="(ev) => this.setValue(filter.field, ev.target.value || false)">
+                            <option t-if="filter.allow_empty" value="">Any</option>
+                            <t t-foreach="filter.options" t-as="option" t-key="option[0]">
+                                <option t-att-value="option[0]"
+                                        t-att-selected="(this.state[filter.field] or filter.default) === option[0]"
+                                        t-out="option[1]"/>
+                            </t>
+                        </select>
+                    </div>
+                </t>
+            </t>
+            <div class="afk-filter-actions">
+                <button type="submit" class="btn btn-primary btn-sm" t-att-class="{'afk-pulse': this.dirty}">
+                    <i class="oi me-1" data-icon="filter_alt" aria-hidden="true"/>Apply Filters
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" t-on-click="() => this.reset()">
+                    <i class="oi me-1" data-icon="undo" aria-hidden="true"/>Reset
+                </button>
+            </div>
+        </form>
+    </t>
+</templates>

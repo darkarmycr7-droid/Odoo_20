@@ -1,0 +1,1180 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* afkary_ai_product_finder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "%(name)s doesn't come in %(value)s."
+msgstr "%(name)s غير متوفر بـ%(value)s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "%s has options to choose on its page."
+msgstr "يحتاج %s إلى اختيار الخيارات من صفحته."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "%s is out of stock."
+msgstr "%s غير متوفر حاليًا."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "%s: no exact match, closest products"
+msgstr "%s: لا يوجد تطابق تام، وهذه أقرب المنتجات"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_res_config_settings__afk_ai_threshold
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_website__afk_ai_threshold
+msgid ""
+"0 to 100. Products below it are left out. 40 is a word found only in a "
+"description, 60 in a category, 100 in the name of the product."
+msgstr ""
+"من 0 إلى 100. تُستبعد المنتجات الأقل منه. 40 تعني كلمة وُجدت في الوصف فقط، "
+"و60 في الفئة، و100 في اسم المنتج."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.finder
+msgid ""
+"<i class=\"oi\" data-icon=\"search\" aria-hidden=\"true\"/>\n"
+"                    <span>Search</span>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"search\" aria-hidden=\"true\"/>\n"
+"                    <span>بحث</span>"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__source__ai
+msgid "AI"
+msgstr "الذكاء الاصطناعي"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__source__ai_cached
+msgid "AI (remembered answer)"
+msgstr "الذكاء الاصطناعي (إجابة محفوظة)"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_api_key
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_api_key
+msgid "AI API Key"
+msgstr "مفتاح واجهة الذكاء الاصطناعي"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_model
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_model
+msgid "AI Model"
+msgstr "نموذج الذكاء الاصطناعي"
+
+#. module: afkary_ai_product_finder
+#: model:ir.actions.act_window,name:afkary_ai_product_finder.afkary_ai_overview_action
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_enabled
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_enabled
+#: model:ir.actions.act_window,name:afkary_ai_product_finder.website_action_ai_switch
+#: model:ir.ui.menu,name:afkary_ai_product_finder.menu_afkary_ai
+#: model:ir.ui.menu,name:afkary_ai_product_finder.menu_afkary_ai_switch
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_overview_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_list_ai_switch
+msgid "AI Product Finder"
+msgstr "مساعد البحث الذكي عن المنتجات"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/res_config_settings.py:0
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_form_ai_texts
+msgid "AI Product Finder Texts"
+msgstr "نصوص المساعد الذكي"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_provider
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_provider
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "AI Provider"
+msgstr "مزود الذكاء الاصطناعي"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_daily_limit
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_daily_limit
+msgid "AI Requests per Day"
+msgstr "طلبات الذكاء الاصطناعي في اليوم"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_suggestions
+msgid "AI Suggested Questions"
+msgstr "الأسئلة المقترحة للمساعد"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_welcome
+msgid "AI Welcome Message"
+msgstr "رسالة ترحيب المساعد"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.finder
+msgid "AI product finder"
+msgstr "مساعد البحث الذكي عن المنتجات"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "API key"
+msgstr "مفتاح API"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Above your budget"
+msgstr "أعلى من ميزانيتك"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__intent__related
+msgid "Accessories"
+msgstr "الملحقات"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_event_view_search
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+msgid "Add one"
+msgstr "زيادة واحد"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+msgid "Add to Cart"
+msgstr "أضف إلى السلة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__intent__add_to_cart
+msgid "Add to cart"
+msgstr "إضافة إلى السلة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_event__type__cart
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_event_view_search
+msgid "Added to cart"
+msgstr "أُضيف إلى السلة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Added to your cart: %s."
+msgstr "أُضيف إلى سلتك: %s."
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__order_count
+msgid "Assisted orders"
+msgstr "طلبات بمساعدة المساعد"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Availability"
+msgstr "التوفر"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Available"
+msgstr "متوفر"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Available to order"
+msgstr "متاح للطلب"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Below your price range"
+msgstr "أقل من نطاق السعر المطلوب"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_keyword__category_id
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_keyword_view_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/afkary_ai_provider_claude.py:0
+msgid "Claude (Anthropic)"
+msgstr "Claude (Anthropic)"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.finder
+msgid "Clear conversation"
+msgstr "مسح المحادثة"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.finder
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Close, but not an exact match"
+msgstr "قريب من طلبك، لكنه ليس مطابقًا تمامًا"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Comes in: %s"
+msgstr "يتوفر بـ: %s"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__intent__compare
+msgid "Comparison"
+msgstr "مقارنة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_event__conversation
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__conversation
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_search
+msgid "Conversation"
+msgstr "المحادثة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_memory
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_memory
+msgid "Conversation Memory"
+msgstr "ذاكرة المحادثة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__conversation_count
+msgid "Conversations"
+msgstr "المحادثات"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_afkary_ai_overview__conversion_rate
+msgid ""
+"Conversations in which a product was added to the cart and the order was "
+"confirmed"
+msgstr "المحادثات التي أُضيف فيها منتج إلى السلة وتم تأكيد الطلب"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__conversion_rate
+msgid "Conversion Rate"
+msgstr "معدل التحويل"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_event_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_event_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_keyword_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_keyword_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_list
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.finder
+msgid "Describe the product you're looking for"
+msgstr "صف المنتج الذي تبحث عنه"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.finder
+msgid "Describe the product you're looking for..."
+msgstr "صف المنتج الذي تبحث عنه..."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Description"
+msgstr "الوصف"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Different brand"
+msgstr "علامة تجارية مختلفة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Different colour"
+msgstr "لون مختلف"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Different material"
+msgstr "خامة مختلفة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Different pack size"
+msgstr "عدد قطع مختلف"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Different size"
+msgstr "مقاس مختلف"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/res_config_settings.py:0
+msgid "Enter the API key and save the settings first."
+msgstr "أدخل مفتاح API واحفظ الإعدادات أولًا."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.actions.act_window,help:afkary_ai_product_finder.afkary_ai_search_action
+msgid ""
+"Every message sent to the assistant is recorded here without the customer's identity.\n"
+"           Phone numbers and email addresses are removed. Records are deleted after a year."
+msgstr ""
+"تُسجل هنا كل رسالة تُرسل إلى المساعد دون هوية العميل. تُحذف أرقام الهواتف "
+"وعناوين البريد الإلكتروني، وتُحذف السجلات بعد سنة."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.finder
+msgid "Find Your Perfect Product"
+msgstr "اعثر على المنتج المناسب لك"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/website.py:0
+msgid "Find the best-selling products"
+msgstr "اعرض المنتجات الأكثر مبيعًا"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Frequently bought together"
+msgstr "تُشترى معًا غالبًا"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Here are some popular products instead."
+msgstr "إليك بعض المنتجات الرائجة بدلًا من ذلك."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Here is what I found for each product on your list."
+msgstr "إليك ما وجدته لكل منتج في قائمتك."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Here is what I found."
+msgstr "إليك ما وجدته."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Here they are side by side."
+msgstr "إليك المقارنة بينها."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"I can help you find products in this shop. Describe what you need: the "
+"product, its colour, its size, your budget, or who it is for."
+msgstr ""
+"يمكنني مساعدتك في العثور على منتجات هذا المتجر. صف ما تحتاجه: المنتج أو لونه"
+" أو مقاسه أو ميزانيتك أو لمن تريده."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "I couldn't find a product similar to %s."
+msgstr "لم أجد منتجًا مشابهًا لـ%s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"I couldn't find an exact match for “%s”. These are the closest products; "
+"each one says what differs."
+msgstr ""
+"لم أجد تطابقًا تامًا مع «%s». هذه أقرب المنتجات، ومع كل منها بيان الاختلاف."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "I found one product that matches."
+msgstr "وجدت منتجًا واحدًا مطابقًا."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "I searched for “%s”."
+msgstr "بحثت عن «%s»."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "In stock"
+msgstr "متوفر في المخزون"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__intent
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_search
+msgid "Intent"
+msgstr "الغرض"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_keyword__name
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__keyword_ids
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_keyword_view_search
+msgid "Keyword"
+msgstr "الكلمة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__source__rules
+msgid "Keyword search"
+msgstr "البحث بالكلمات"
+
+#. module: afkary_ai_product_finder
+#: model:ir.actions.act_window,name:afkary_ai_product_finder.afkary_ai_keyword_action
+#: model:ir.ui.menu,name:afkary_ai_product_finder.menu_afkary_ai_keyword
+msgid "Keywords"
+msgstr "الكلمات"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__lang
+msgid "Language"
+msgstr "اللغة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_overview__period__30
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_overview__period__365
+msgid "Last 365 days"
+msgstr "آخر 365 يومًا"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_overview__period__7
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_overview__period__90
+msgid "Last 90 days"
+msgstr "آخر 90 يومًا"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_form_ai_texts
+msgid ""
+"Leave a text empty to use the standard one. Use the language button at the end\n"
+"                of a field to write it in each language."
+msgstr ""
+"اترك النص فارغًا لاستخدام النص الافتراضي. استخدم زر اللغة في نهاية الحقل "
+"لكتابته بكل لغة."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Let customers refine their request, for example “only the blue ones”"
+msgstr "اسمح للعملاء بتضييق طلبهم، مثل «الأزرق فقط»"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+msgid "Load More"
+msgstr "عرض المزيد"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+msgid "Looking through our products"
+msgstr "نبحث بين منتجاتنا"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Maximum products per search"
+msgstr "الحد الأقصى للمنتجات في كل بحث"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__message
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_keyword_view_list
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.actions.act_window,name:afkary_ai_product_finder.afkary_ai_search_action
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__search_count
+#: model:ir.ui.menu,name:afkary_ai_product_finder.menu_afkary_ai_search
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Model"
+msgstr "النموذج"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/afkary_ai_overview.py:0
+msgid "Most added to cart"
+msgstr "الأكثر إضافة إلى السلة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/afkary_ai_overview.py:0
+msgid "Most requested categories"
+msgstr "الفئات الأكثر طلبًا"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/afkary_ai_overview.py:0
+msgid "Most searched"
+msgstr "الأكثر بحثًا"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/afkary_ai_overview.py:0
+msgid "Most viewed products"
+msgstr "المنتجات الأكثر مشاهدة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/afkary_ai_provider.py:0
+msgid "No AI (keyword search only)"
+msgstr "بدون ذكاء اصطناعي (بحث بالكلمات فقط)"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_keyword__no_match
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__no_match
+msgid "No Match"
+msgstr "بلا تطابق"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"No accessories are listed for %s, and it has too few orders to see what "
+"customers buy with it."
+msgstr ""
+"لا توجد ملحقات مسجلة لـ%s، وطلباته قليلة بحيث لا يمكن معرفة ما يشتريه "
+"العملاء معه."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_keyword_view_search
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_search
+msgid "No match"
+msgstr "بلا تطابق"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.actions.act_window,help:afkary_ai_product_finder.afkary_ai_search_action
+msgid "No messages yet"
+msgstr "لا توجد رسائل بعد"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_afkary_ai_search__no_match
+msgid "No product matched the request exactly"
+msgstr "لم يتطابق أي منتج تمامًا مع الطلب"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "None of these products has customer reviews yet."
+msgstr "لا توجد تقييمات من العملاء لهذه المنتجات بعد."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "None of these products has enough recent sales to say."
+msgstr "لا توجد مبيعات حديثة كافية لهذه المنتجات لتحديد ذلك."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Not exactly as described"
+msgstr "ليس مطابقًا تمامًا للوصف"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Not on sale"
+msgstr "ليس عليه تخفيض"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.overview_tables
+msgid "Nothing yet"
+msgstr "لا شيء بعد"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_website__afk_ai_suggestions
+msgid "One per line"
+msgstr "سؤال واحد في كل سطر"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_form_ai_texts
+msgid ""
+"One question per line, up to 6. Leave empty to suggest your fullest "
+"categories, best sellers and a budget."
+msgstr ""
+"سؤال واحد في كل سطر، حتى 6 أسئلة. اتركه فارغًا لاقتراح أكثر الفئات منتجات "
+"والأكثر مبيعًا وميزانية."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Only %s left"
+msgstr "بقي %s فقط"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_event__order_id
+msgid "Order"
+msgstr "الطلب"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_event__order_state
+msgid "Order Status"
+msgstr "حالة الطلب"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__intent__chat
+msgid "Other"
+msgstr "أخرى"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Out of stock"
+msgstr "غير متوفر حاليًا"
+
+#. module: afkary_ai_product_finder
+#: model:ir.ui.menu,name:afkary_ai_product_finder.menu_afkary_ai_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__ai_count
+msgid "Paid AI requests"
+msgstr "طلبات الذكاء الاصطناعي المدفوعة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_res_config_settings__afk_ai_daily_limit
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_website__afk_ai_daily_limit
+msgid ""
+"Past this number, the keyword search answers until the next day. 0 means no "
+"limit."
+msgstr "بعد هذا العدد يجيب البحث بالكلمات حتى اليوم التالي. 0 تعني بلا حد."
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__period
+msgid "Period"
+msgstr "الفترة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Popular products"
+msgstr "منتجات رائجة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Price"
+msgstr "السعر"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_event__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_event_view_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: afkary_ai_product_finder
+#: model:ir.actions.act_window,name:afkary_ai_product_finder.afkary_ai_event_action
+#: model:ir.ui.menu,name:afkary_ai_product_finder.menu_afkary_ai_event
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__result_count
+msgid "Products Found"
+msgstr "المنتجات الموجودة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__view_count
+msgid "Products opened"
+msgstr "المنتجات المفتوحة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_max_results
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_max_results
+msgid "Products per Search"
+msgstr "المنتجات في كل بحث"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/website.py:0
+msgid "Products per search must be between 1 and 48."
+msgstr "يجب أن يكون عدد المنتجات في كل بحث بين 1 و48."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Provider"
+msgstr "المزود"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"Quantities are set to one each for %s people, counting the pieces of each "
+"set. Change them as you like."
+msgstr ""
+"الكميات محسوبة على أساس قطعة لكل شخص من %s، مع احتساب قطع كل طقم. غيّرها كما"
+" تشاء."
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_event__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__intent__pick
+msgid "Question on results"
+msgstr "سؤال عن النتائج"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,help:afkary_ai_product_finder.field_afkary_ai_search__conversation
+msgid "Random code shared by the messages of one visit"
+msgstr "رمز عشوائي مشترك بين رسائل الزيارة الواحدة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Rating"
+msgstr "التقييم"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_recommend
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_recommend
+msgid "Recommendations"
+msgstr "التوصيات"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "Related product"
+msgstr "منتج ذو صلة"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_res_config_settings__afk_ai_threshold
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_website__afk_ai_threshold
+msgid "Relevance Threshold"
+msgstr "حد الصلة"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Relevance threshold (0 to 100)"
+msgstr "حد الصلة (من 0 إلى 100)"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+msgid "Remove one"
+msgstr "إنقاص واحد"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Requests per day"
+msgstr "الطلبات في اليوم"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_overview_view_form
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_keyword__search_id
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__intent__search
+msgid "Search"
+msgstr "بحث"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Search Results"
+msgstr "نتائج البحث"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/afkary_ai_overview.py:0
+msgid "Searched with no exact match"
+msgstr "بُحث عنها دون تطابق تام"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_overview_view_form
+msgid "Searches"
+msgstr "عمليات البحث"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__no_match_count
+msgid "Searches with no match"
+msgstr "عمليات بحث بلا تطابق"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/website.py:0
+msgid "Show me %s"
+msgstr "أرني %s"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+msgid "Show similar"
+msgstr "عرض المشابه"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Show the shopping assistant button on every page of this website"
+msgstr "إظهار زر مساعد التسوق في كل صفحات هذا الموقع"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_search__intent__similar
+msgid "Similar products"
+msgstr "منتجات مشابهة"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+#: code:addons/afkary_ai_product_finder/static/src/interactions/ai_finder.js:0
+msgid "Similar to %s"
+msgstr "مشابه لـ%s"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/website.py:0
+msgid "Something under %s"
+msgstr "منتجات بأقل من %s"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/interactions/ai_finder.js:0
+msgid "Something went wrong. Please try again in a moment."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى بعد قليل."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid ""
+"Suggest popular products when nothing matches, and accessories or products "
+"bought together after an addition to the cart"
+msgstr ""
+"اقتراح منتجات رائجة عند عدم وجود تطابق، وملحقات أو منتجات تُشترى معًا بعد "
+"الإضافة إلى السلة"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_form_ai_texts
+msgid "Suggested questions"
+msgstr "الأسئلة المقترحة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"Tell me what you are looking for first, then I can compare the results for "
+"you."
+msgstr "أخبرني أولًا بما تبحث عنه، ثم أقارن لك النتائج."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/website.py:0
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_form_ai_texts
+msgid ""
+"Tell us what you're looking for. Our AI shopping assistant will help you "
+"find it."
+msgstr "أخبرنا بما تبحث عنه، وسيساعدك مساعد التسوق الذكي في العثور عليه."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Test the connection"
+msgstr "اختبار الاتصال"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/controllers/main.py:0
+msgid "That's a lot of messages at once. Please wait a minute and try again."
+msgstr ""
+"هذه رسائل كثيرة في وقت واحد. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "That's everything I found for this request."
+msgstr "هذا كل ما وجدته لهذا الطلب."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid ""
+"The AI only reads what the customer writes. Products and prices always come "
+"from Odoo."
+msgstr ""
+"يقرأ الذكاء الاصطناعي ما يكتبه العميل فقط. المنتجات والأسعار تأتي دائمًا من "
+"أودو."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/res_config_settings.py:0
+msgid "The AI provider answered correctly."
+msgstr "أجاب مزود الذكاء الاصطناعي بشكل صحيح."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/res_config_settings.py:0
+msgid ""
+"The AI provider answered, but did not understand a simple request. Try "
+"another model."
+msgstr ""
+"أجاب مزود الذكاء الاصطناعي لكنه لم يفهم طلبًا بسيطًا. جرّب نموذجًا آخر."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/res_config_settings.py:0
+msgid "The AI provider did not answer: %s"
+msgstr "لم يُجب مزود الذكاء الاصطناعي: %s"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "The best rated is %(name)s at %(price)s."
+msgstr "الأعلى تقييمًا هو %(name)s بسعر %(price)s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "The best seller is %(name)s at %(price)s."
+msgstr "الأكثر مبيعًا هو %(name)s بسعر %(price)s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "The cheapest is %(name)s at %(price)s."
+msgstr "الأرخص هو %(name)s بسعر %(price)s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "The most expensive is %(name)s at %(price)s."
+msgstr "الأعلى سعرًا هو %(name)s بسعر %(price)s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/website.py:0
+msgid "The number of AI requests per day cannot be negative."
+msgstr "لا يمكن أن يكون عدد طلبات الذكاء الاصطناعي في اليوم سالبًا."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/website.py:0
+msgid "The relevance threshold must be between 0 and 100."
+msgstr "يجب أن يكون حد الصلة بين 0 و100."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"There are too few recent sales to rank these products, so here is the "
+"selection."
+msgstr ""
+"المبيعات الحديثة قليلة بحيث لا يمكن ترتيب هذه المنتجات، لذا إليك التشكيلة."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "These are our best sellers of the last 90 days."
+msgstr "هذه منتجاتنا الأكثر مبيعًا في آخر 90 يومًا."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "These are similar to %s."
+msgstr "هذه منتجات مشابهة لـ%s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "These products are no longer available."
+msgstr "لم تعد هذه المنتجات متوفرة."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/finder.py:0
+msgid "This combination is not available"
+msgstr "هذه التركيبة غير متوفرة"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/interactions/ai_finder.js:0
+msgid "This could not be added to your cart."
+msgstr "تعذرت الإضافة إلى سلتك."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "This goes with %s."
+msgstr "هذا يناسب %s."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "This product is no longer available."
+msgstr "لم يعد هذا المنتج متوفرًا."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_event_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Try describing it another way."
+msgstr "جرّب وصفه بطريقة أخرى."
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_event__type
+msgid "Type"
+msgstr "النوع"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__source
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_search
+msgid "Understood by"
+msgstr "فُهمت بواسطة"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_search_view_search
+msgid "Understood by AI"
+msgstr "فهمها الذكاء الاصطناعي"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__cart_count
+msgid "Units added to cart"
+msgstr "الوحدات المضافة إلى السلة"
+
+#. module: afkary_ai_product_finder
+#. odoo-javascript
+#: code:addons/afkary_ai_product_finder/static/src/xml/ai_finder.xml:0
+msgid "View Product"
+msgstr "عرض المنتج"
+
+#. module: afkary_ai_product_finder
+#: model:ir.model.fields.selection,name:afkary_ai_product_finder.selection__afkary_ai_event__type__view
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.afkary_ai_event_view_search
+msgid "Viewed"
+msgstr "شوهد"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "We don't have “%s” in the shop at the moment."
+msgstr "لا يتوفر لدينا «%s» في المتجر حاليًا."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "We don’t have these in the shop: %s."
+msgstr "لا يتوفر لدينا في المتجر: %s."
+
+#. module: afkary_ai_product_finder
+#: model:ir.model,name:afkary_ai_product_finder.model_website
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_event__website_id
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_keyword__website_id
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_overview__website_id
+#: model:ir.model.fields,field_description:afkary_ai_product_finder.field_afkary_ai_search__website_id
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_list_ai_switch
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_form_ai_texts
+msgid "Welcome message"
+msgstr "رسالة الترحيب"
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Welcome message and suggested questions"
+msgstr "رسالة الترحيب والأسئلة المقترحة"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "What I showed you is already the cheapest for this request."
+msgstr "ما عرضته عليك هو الأرخص لهذا الطلب."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "What the assistant shows"
+msgstr "ما يعرضه المساعد"
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Which one should I add? Tell me its number, or use its button."
+msgstr "أي منتج أضيف؟ أخبرني برقمه أو استخدم زره."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"Which product do you mean? Give me its number or name, for example “similar "
+"to number 1”."
+msgstr "أي منتج تقصد؟ أعطني رقمه أو اسمه، مثل «مشابه لرقم 1»."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid "Which product do you mean? Give me its number or name."
+msgstr "أي منتج تقصد؟ أعطني رقمه أو اسمه."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"Which product should I add? Tell me its number, for example “add 2 of number"
+" 1”."
+msgstr "أي منتج أضيف؟ أخبرني برقمه، مثل «أضف 2 من رقم 1»."
+
+#. module: afkary_ai_product_finder
+#. odoo-python
+#: code:addons/afkary_ai_product_finder/models/assistant.py:0
+msgid ""
+"Which products should I compare? Give me their numbers or names, for example"
+" “compare 1 and 2”."
+msgstr "أي منتجات أقارن؟ أعطني أرقامها أو أسماءها، مثل «قارن رقم 1 ورقم 2»."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.res_config_settings_view_form
+msgid "Without an API key, the built-in keyword search answers customers."
+msgstr "بدون مفتاح API يجيب البحث المدمج بالكلمات على العملاء."
+
+#. module: afkary_ai_product_finder
+#: model_terms:ir.ui.view,arch_db:afkary_ai_product_finder.website_view_list_ai_switch
+msgid "Show the assistant"
+msgstr "إظهار المساعد"

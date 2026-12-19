@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_check_alerts" model="ir.cron">
+        <field name="name">Product Alerts: check prices and availability</field>
+        <field name="model_id" ref="model_afkary_product_alert"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_alerts()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="priority">8</field>
+    </record>
+
+    <record id="ir_cron_send_notifications" model="ir.cron">
+        <field name="name">Product Alerts: send notifications</field>
+        <field name="model_id" ref="model_afkary_product_alert_notification"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_notifications()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="priority">8</field>
+    </record>
+
+    <record id="ir_cron_send_digest" model="ir.cron">
+        <field name="name">Product Alerts: weekly deal digest</field>
+        <field name="model_id" ref="model_afkary_product_alert_notification"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_digest()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <!-- Thursday 07:00 UTC = 10:00 in Kuwait -->
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(weekday=3, hour=7, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="ir_cron_price_history" model="ir.cron">
+        <field name="name">Product Alerts: record website price history</field>
+        <field name="model_id" ref="model_afkary_product_price_history"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_snapshot()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1, hour=21, minute=5, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+    <record id="ir_cron_cleanup" model="ir.cron">
+        <field name="name">Product Alerts: clean up</field>
+        <field name="model_id" ref="model_afkary_product_alert"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cleanup()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>
